@@ -1,0 +1,53 @@
+{
+  "fecha": "2026-12-04T20:18:54.145760+00:00",
+  "url": "https://ensaya-web.onrender.com",
+  "proveedor": "Render",
+  "plan": "Free ($0/mes según selección verificada en panel)",
+  "servicio": "srv-dc9hu2d9el5s73eom0s0",
+  "despliegue": "dep-dc9hu359el5s73eom2f0",
+  "commitDesplegado": "1eeb45386c0dd0a1e2dea6ed0faaa4934b20805d",
+  "estadoPanel": "Deploy succeeded | Live",
+  "comprobaciones": [
+    {
+      "ruta": "/",
+      "status": 200
+    },
+    {
+      "ruta": "/docs",
+      "status": 200
+    },
+    {
+      "ruta": "/api/v1/openapi",
+      "status": 200,
+      "operaciones": 26
+    },
+    {
+      "ruta": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "ruta": "/api/v1/admin/reservas",
+      "status": 401
+    }
+  ],
+  "worker": {
+    "ubicacion": "Computadora local del propietario",
+    "autorizacion": "Expresa en conversación: expirar reservas vencidas y procesar comprobantes simulados",
+    "inicio": "Comprobado proceso activo y log de arranque",
+    "comprobantesProcesadosObservados": 1,
+    "limite": "Depende de que el equipo permanezca encendido y conectado; no es un worker alojado permanentemente."
+  },
+  "pendientes": [
+    "Configurar Site URL y retorno /ingresar en Supabase; panel requiere inicio de sesión del propietario.",
+    "Validar ingreso de ambos roles y confirmación de correo desde la URL pública."
+  ],
+  "simulaciones": [
+    "Pagos",
+    "Mensajería"
+  ],
+  "privacidad": "No se incluyen variables privadas ni claves.",
+  "limites": [
+    "Web gratuita sujeta a suspensión por inactividad.",
+    "No acredita 99,9 % de disponibilidad ni capacidad de 2.000 VUs."
+  ]
+}

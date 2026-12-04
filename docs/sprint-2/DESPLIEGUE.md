@@ -1,6 +1,19 @@
 # Despliegue público de ENSAYA
 
-Preparación: 4 de diciembre de 2026. La existencia de este archivo no acredita que haya un despliegue activo; se debe registrar la URL y verificarlo después de publicar.
+Despliegue verificado el 4 de diciembre de 2026. Web pública: <https://ensaya-web.onrender.com>.
+
+## Resultado observado
+
+Render confirmó **Deploy succeeded | Live** para el commit `1eeb45386c0dd0a1e2dea6ed0faaa4934b20805d` de `main`. Se utilizó el repositorio público, sin conceder permisos adicionales de GitHub. El plan seleccionado fue Free ($0/mes); no se contrató un worker remoto.
+
+Inicio, Swagger, OpenAPI y health respondieron 200. OpenAPI contiene 26 operaciones. La consulta administrativa anónima respondió 401. El catálogo visual mostró las salas y equipos de Supabase. El propietario autorizó guardar la conexión privada en las variables de Render; no se publicó en GitHub y se eliminó el archivo temporal de importación.
+
+El worker local se inició con autorización expresa del propietario. Se verificaron su proceso activo y un comprobante procesado. Este equipo debe continuar encendido y conectado para mantener esas tareas.
+
+**Pendiente:** configurar la Site URL y el retorno `/ingresar` en Supabase (el panel requiere inicio de sesión) y comprobar cuentas y confirmación de correo en la URL pública. Las pruebas locales anteriores no sustituyen esa validación pública.
+
+[Resultados HTTP y procedencia](evidencias/despliegue-render/resumen.json).
+
 
 ## Web en Render
 
