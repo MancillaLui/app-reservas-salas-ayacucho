@@ -5,10 +5,15 @@ services:
     runtime: node
     plan: free
     branch: main
-    buildCommand: npm ci --include=dev && npm run build
+    autoDeployTrigger: off
+    buildCommand: npm ci --include=dev && node scripts/despliegue/descargar.mjs
     startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
     healthCheckPath: /api/v1/health
     envVars:
+      - key: RELEASE_SHA
+        sync: false
+      - key: ASSET_PREFIX
+        sync: false
       - key: NODE_VERSION
         value: 24.22.1
       - key: NEXT_PUBLIC_SUPABASE_URL
@@ -21,3 +26,21 @@ services:
         value: require
       - key: DATABASE_SSL_CA_FILE
         value: certs/supabase-prod-ca-2021.crt
+
+  - type: web
+    name: ensayaya-assets
+    runtime: static
+    branch: main
+    autoDeployTrigger: off
+    buildCommand: node scripts/despliegue/descargar.mjs --assets
+    staticPublishPath: cdn-public
+    envVars:
+      - key: RELEASE_SHA
+        sync: false
+    headers:
+      - path: /_next/static/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /*
+        name: Access-Control-Allow-Origin
+        value: '*'
