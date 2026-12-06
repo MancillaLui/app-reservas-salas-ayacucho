@@ -11,10 +11,17 @@ export async function detenerProceso(child?: ChildProcess) {
       killer.once('exit', code => code === 0 || child.exitCode !== null ? resolve() : reject(new Error('No se pudo cerrar el proceso temporal ' + child.pid)));
     });
   } else child.kill('SIGTERM');
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  try {
-    await Promise.race([exited, new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('Timeout cerrando proceso temporal')), 15000); })]);
-  } finally { clearTimeout(timer); }
+  const esperar=async(ms:number)=>{
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try { await Promise.race([exited,new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(new Error('Timeout cerrando proceso temporal')),ms);})]); }
+    finally { clearTimeout(timer); }
+  };
+  try { await esperar(15000); }
+  catch(error) {
+    if(process.platform==='win32')throw error;
+    // Next.js can keep draining requests after stress. Bound shutdown to this child.
+    child.kill('SIGKILL');await esperar(5000);
+  }
 }
 
 export async function detenerPostgres(pg: EmbeddedPostgres) {

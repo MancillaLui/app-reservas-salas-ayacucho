@@ -1,4 +1,5 @@
 import { NextRequest,NextResponse } from 'next/server';
+import {registrarErrorApi} from '../../../../servidor/infraestructura/observabilidad/errores';
 import { ZodError,z } from 'zod';
 import { servicios } from '../../../../servidor/composicion';
 import { AppError,exigir } from '../../../../compartido/dominio/errores';
@@ -87,7 +88,7 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
     if(error instanceof AppError) return NextResponse.json({error:{code:error.code,message:error.message}},{status:error.status});
     const code=(error as {code?:string})?.code;
     if(code==='23P01') return NextResponse.json({error:{code:'SALA_OCUPADA',message:'El horario se superpone con una reserva o bloqueo.'}},{status:409});
-    console.error('Error API',{code,message:error instanceof Error?error.message:'Desconocido'});
+    registrarErrorApi(error);
     return NextResponse.json({error:{code:'SERVICIO_NO_DISPONIBLE',message:'No fue posible completar la operación. Revisa la conexión y configuración del servidor.'}},{status:503});
   }
 }
