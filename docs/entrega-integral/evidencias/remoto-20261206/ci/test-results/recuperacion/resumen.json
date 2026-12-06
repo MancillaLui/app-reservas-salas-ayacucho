@@ -1,0 +1,45 @@
+{
+  "fecha": "2026-12-06T20:51:45.935Z",
+  "entorno": "PostgreSQL 17 en contenedor efímero local; datos sintéticos",
+  "backupMs": 354.64970300000004,
+  "restoreMs": 2311.442803,
+  "coinciden": true,
+  "tablas": [
+    {
+      "tabla": "perfiles",
+      "cantidad": 200,
+      "hash": "981e629d7cdba4e429fd11b5a4208506"
+    },
+    {
+      "tabla": "salas",
+      "cantidad": 20,
+      "hash": "3d53b6d401e3a65c96850322db6ae357"
+    },
+    {
+      "tabla": "equipos",
+      "cantidad": 100,
+      "hash": "c1e3ed558383cafb924a28dce96bf352"
+    },
+    {
+      "tabla": "reservas",
+      "cantidad": 100000,
+      "hash": "04e5d6f887f46653144138d062723890"
+    },
+    {
+      "tabla": "alquileres",
+      "cantidad": 10000,
+      "hash": "cee679d4244cbf0c3aeee6371e3122ec"
+    },
+    {
+      "tabla": "alquiler_items",
+      "cantidad": 10000,
+      "hash": "eee4f60b011c7e72d24fc9a0d9cb20e5"
+    },
+    {
+      "tabla": "schema_migrations",
+      "cantidad": 5,
+      "hash": "884696c7c3570e9b2e467b66bc9dd5bc"
+    }
+  ],
+  "limite": "Tiempo de restauración técnico; no acredita RTO/RPO de producción."
+}

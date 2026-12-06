@@ -1,0 +1,2 @@
+# Conservar los bytes originales para comprobar hashes de artefactos remotos.
+docs/entrega-integral/evidencias/** -text

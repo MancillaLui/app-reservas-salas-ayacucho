@@ -17,4 +17,5 @@ if(names.some(n=>n.startsWith('/')||n.split('/').includes('..')||/\.env/.test(n)
 const target=kind==='assets'?'cdn-public':'.';await mkdir(target,{recursive:true});execFileSync('tar',['-xzf',file,'-C',target]);
 if(kind==='web'&&(await readFile('.next/BUILD_ID','utf8')).trim()!==sha)throw new Error('Build no coincide');
 await writeFile((kind==='assets'?'cdn-public/':'')+'release-manifest.json',JSON.stringify(manifest));
+if(kind==='web'){await mkdir('public',{recursive:true});await writeFile('public/release-manifest.json',JSON.stringify(manifest));}
 console.log('Compilación aprobada descargada:',sha,kind);
