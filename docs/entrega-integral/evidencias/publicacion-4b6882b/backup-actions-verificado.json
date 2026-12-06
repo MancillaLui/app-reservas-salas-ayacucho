@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-06T21:34:59.543Z",
+  "sha": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+  "workflow": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47702985569",
+  "gcmAutenticado": true,
+  "formatoPostgresCustom": true,
+  "cipherBytes": 529428,
+  "cipherSha256": "0ff88c46db7fb20091901dd45b8d99cdf1d0172cf2eee8b5fb24e4d418bab9a5",
+  "limite": "Integridad criptográfica comprobada; no se restauraron datos de operación. Clave conservada en secreto de GitHub y archivo local ignorado."
+}

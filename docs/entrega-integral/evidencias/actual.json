@@ -1,7 +1,8 @@
 {
   "fecha": "2026-12-06",
-  "directorio": "docs/entrega-integral/evidencias/remoto-20261206",
-  "procedencia": "remoto-20261206/procedencia.json",
-  "operacion": "operacion-20261206",
-  "limite": "CI, carga y operación tienen revisiones y entornos identificados; no equivalen entre sí."
+  "shaPublicado": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+  "directorio": "docs/entrega-integral/evidencias/publicacion-4b6882b",
+  "procedencia": "publicacion-4b6882b/procedencia.json",
+  "carga": "remoto-20261206/carga",
+  "limites": "Datos de carga corresponden al runner, no al hosting. Usabilidad, defensa oral y redirects de Auth requieren validación adicional."
 }

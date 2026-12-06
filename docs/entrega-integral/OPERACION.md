@@ -33,6 +33,10 @@ La conexión Render permite publicar manualmente mediante sus herramientas. El w
 
 ## Recuperación y estado real
 
+Para repetir las comprobaciones de solo lectura, configurar `RELEASE_SHA`, `DEPLOY_URL` y `ASSET_PREFIX`, y ejecutar `node --import tsx scripts/despliegue/verificar.ts` y `node scripts/despliegue/comprobar-publico.mjs`. El primer comando comprueba identidad de web/CDN, HTTPS, DNS y cabeceras; el segundo verifica los assets enlazados desde el inicio, rutas públicas y rechazo de rutas protegidas sin token. Los JSON quedan en `test-results/despliegue`.
+
+Entrega comprobada: SHA `4b6882b7c20fce1697041feaecb5f1ac1fbf7360`, [release y paquetes](https://github.com/MancillaLui/app-reservas-salas-ayacucho/releases/tag/entrega-4b6882b7c20fce1697041feaecb5f1ac1fbf7360), [CI de main](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47702315926), [publicación manual](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47702985569) y [worker](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47702454320). La misma revisión está en web y CDN; los commits posteriores de documentación registran la comprobación, sin cambiar la aplicación desplegada. El backup de Actions está cifrado; no asumir que un artefacto de este repositorio público es privado. Mantener la clave separada.
+
 `npm run db:restore:test` compara cantidades y hashes de siete grupos de datos tras restaurar 100.000 reservas y 10.000 alquileres sintéticos. El tiempo técnico medido no constituye RTO/RPO de operación.
 
 La infraestructura y los workflows preparados no equivalen a un despliegue ejecutado. El estado comprobado se registra en [matriz](MATRIZ.md) y en los manifests de evidencia. Las validaciones con participantes, la exposición oral y el uptime mensual requieren observación humana o tiempo adicional.

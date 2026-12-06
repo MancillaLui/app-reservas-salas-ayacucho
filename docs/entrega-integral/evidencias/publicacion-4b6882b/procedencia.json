@@ -1,0 +1,63 @@
+{
+  "shaPublicado": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+  "ci": {
+    "url": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47702315926",
+    "estado": "success"
+  },
+  "publicacion": {
+    "url": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47702985569",
+    "modo": "manual",
+    "estado": "success",
+    "limite": "Workflow publica paquetes, respalda y migra. Despliegue Render separado y verificable."
+  },
+  "worker": {
+    "url": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47702454320",
+    "estado": "success"
+  },
+  "carga": {
+    "sha": "0b4b53eb1a356a1137ccdb483aa63e6ef609ff25",
+    "url": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47697881052",
+    "fuentesYDependenciasIguales": {
+      "src": "77dff04efcd882ffcb955271db6f320df0f51479",
+      "tests/load": "86206fe907623277ea3604d9641f6d36f9cb5d95",
+      "scripts/carga": "8b3199ef5ebc5799110991cfbbbaae2e57bf047a",
+      "package-lock.json": "07b0849ac6462b5fc7e30f3fc9072da8deed1cee",
+      "next.config.ts": "7f7695807dce1e0dee683df0ae4135a7cba42d8e",
+      "supabase/migrations": "ee251e74368e5d3238d7966db688b21fb35acaa0"
+    },
+    "limite": "Las fuentes de la aplicación, carga, migraciones y lockfile coinciden exactamente; no son la misma ejecución ni el mismo entorno que Render."
+  },
+  "hashes": {
+    "auth-publico.json": "e7f126cf8e7a486b21f0d2289be8120a8cc7e6ce9f869d9453138c8e6dfe6ba2",
+    "backup-actions-verificado.json": "c814b9b181b43480087c21bf16e42f5a43a2d3e9633080ffb4e86d7a695f64e0",
+    "release-manifest.json": "b479d3580246ca1e46a075faca97b743eb6f41232361235905cd37c58c350a24",
+    "resumen.json": "76ecb9b57a94e156e03d74af326f1cc94a3e1d1f02b3c7da0ddea2048d1b9423",
+    "rutas-publicas.json": "49e0bb0294ee561d0536d54b0fc54c39d5b3bcb6dc3b94c7e598c6ff950f1c35",
+    "worker.json": "99761ccd9c12a00d087e7f26f6133e10a500af62994cff06f0147aac7fd345d1",
+    "ci/test-results/browser.json": "a79b4b474f241ea8d66c74676634415a40c374507a71dc35688c0a0a6767b76e",
+    "ci/test-results/e2e.json": "04993a1a8064d0f3768ee246a9e86d2d29adcc28ced3f07839d4f8b824216462",
+    "ci/test-results/jest-integral.json": "643567268e37a50b152d6748840b9beb6d94b9848a28b6bd98e8160d81c4d680",
+    "ci/test-results/openapi.json": "8d9c4de1fb5dce273bd10c96433f6e864f103eac4513d78e951d12a4bc1f2add",
+    "ci/test-results/recuperacion/resumen.json": "9f3f6bb84a3852ea1dcaeab5712a6b3a1c61bf222ef38a4e8727c9fe774c9531",
+    "ci/coverage/complete/coverage-summary.json": "2dc546904d2898350b3bd6ae41facac96b5f950b5be6c68b08e877314494f498"
+  },
+  "fechaVerificacion": "2026-12-06T21:38:14.846Z",
+  "render": {
+    "web": "https://ensaya-web.onrender.com",
+    "cdn": "https://ensayaya-assets.onrender.com",
+    "webDeploy": "dep-dcat9ljrjlhs73b7ae4g",
+    "cdnDeploy": "dep-dcat2iivcj2c73b658j0",
+    "ambosEnLinea": true,
+    "planes": "Web free y static site",
+    "verificacion": "resumen.json",
+    "comprobacionesAdicionales": "rutas-publicas.json"
+  },
+  "presentacion": {
+    "archivo": "docs/entrega-integral/presentacion/EnsayaYa-entrega-integral.pptx",
+    "sha256": "22f61da7501524b20d10c5aa79d27f81d111d2e3a9325ee2c7a480a767ca5421",
+    "diapositivas": 17,
+    "principales": 14,
+    "anexos": 3,
+    "validacion": "Integridad, geometría y fuentes aprobadas; render inspeccionado."
+  }
+}

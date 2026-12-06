@@ -1,0 +1,12 @@
+import {writeFile} from 'node:fs/promises';
+const base=process.env.DEPLOY_URL||'https://ensaya-web.onrender.com',cdn=process.env.ASSET_PREFIX||'https://ensayaya-assets.onrender.com';
+const sha=process.env.RELEASE_SHA;if(!/^[0-9a-f]{40}$/.test(sha||''))throw new Error('Configura RELEASE_SHA esperado');
+if(![base,cdn].every(u=>new URL(u).protocol==='https:'))throw new Error('Se exige HTTPS');
+const get=url=>fetch(url,{signal:AbortSignal.timeout(20000)});
+const home=await get(base);if(!home.ok)throw new Error('Inicio HTTP '+home.status);const html=await home.text();
+const assets=[...new Set([...html.matchAll(/(?:src|href)="(https:\/\/[^"]+)"/g)].map(m=>m[1]).filter(u=>new URL(u).origin===new URL(cdn).origin&&new URL(u).pathname.startsWith('/_next/static/')))];if(!assets.length)throw new Error('Inicio no usa la CDN configurada');
+const results=await Promise.allSettled(assets.map(async url=>{const r=await get(url);await r.arrayBuffer();if(!r.ok)throw new Error('Asset HTTP '+r.status);return {url,status:r.status,type:r.headers.get('content-type')};}));
+if(results.some(r=>r.status==='rejected'))throw new Error('Hay assets fallidos');
+const routes=[];for(const [path,expected] of [['/ingresar',200],['/instrumentos',200],['/docs',200],['/api/v1/salas',200],['/api/v1/equipos',200],['/api/v1/instrumentos',200],['/api/v1/reservas',401],['/api/v1/alquileres',401],['/api/v1/admin/operacion',401]]){const r=await get(base+path);await r.arrayBuffer();routes.push({path,status:r.status,expected});if(r.status!==expected)throw new Error('Ruta inesperada '+path+' '+r.status);}
+const api=await (await get(base+'/api/v1/openapi')).json();const operations=Object.values(api.paths).reduce((n,p)=>n+Object.keys(p).filter(k=>['get','post','put','patch','delete'].includes(k)).length,0);if(operations!==43)throw new Error('Contrato inesperado');
+const manifest=await (await get(base+'/release-manifest.json')).json();if(manifest.sha!==sha)throw new Error('Web no corresponde al SHA esperado');const result={fecha:new Date().toISOString(),sha:manifest.sha,inicio:home.status,operacionesOpenapi:operations,assets:results.map(r=>r.value),rutas:routes,limite:'Comprobaciones HTTP de solo lectura; no sustituyen un recorrido con cuenta pública y confirmación de correo.'};await writeFile('test-results/despliegue/rutas-publicas.json',JSON.stringify(result,null,2));console.log(JSON.stringify({sha:result.sha,assets:assets.length,rutas:routes.length,operacionesOpenapi:operations,estado:'aprobado'}));

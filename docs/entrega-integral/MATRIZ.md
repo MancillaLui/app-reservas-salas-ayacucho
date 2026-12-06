@@ -8,14 +8,14 @@ Fecha de preparación: 6 de diciembre de 2026, Lima. La referencia ejecutable se
 | 2 | Análisis y diseño | Arquitectura, decisiones y modelo de datos | Implementado; revisar cambios mediante Git |
 | 3 | Alto y bajo nivel | C4 en docs/arquitectura y secuencia transaccional | Cinco módulos y coordinación por recurso |
 | 4 | Desarrollo SDD | ESPECIFICACION.md y commit previo a mejoras | Secuencia comprobable; sin atribuir metodología al pasado |
-| 5 | Unitarias e integración | test:verify y jest-integral.json | Resultados y cobertura en manifest; excluye React/scripts |
-| 6 | E2E | test:e2e y e2e.json | Auth/API/BD locales reales; proveedores simulados por alcance |
+| 5 | Unitarias e integración | test:verify y jest-integral.json | CI de 4b6882b aprobado: 137/137; 98,63 % líneas; excluye React/scripts |
+| 6 | E2E | test:e2e y e2e.json | 2/2 con Auth/API/BD locales reales; proveedores simulados por alcance |
 | 7 | Interfaz y UX | test:ui, capturas, USABILIDAD.md | Teclado/contraste/responsividad; participantes pendientes |
 | 8 | Escalabilidad frontend/backend | entrega.integration, páginas, locks y perfiles k6 | Dos instancias de servicios; capacidad de hosting pendiente |
 | 9 | Escalabilidad BD | carga/entorno.json, planes y restauración | Dataset 100k/10k; medir y justificar nuevos índices |
-| 10 | DNS y CDN | render.yaml, paquetes de mismo build y verificar.ts | Configuración preparada; activación y medición pública pendientes |
+| 10 | DNS y CDN | render.yaml, paquetes de mismo build y verificar.ts | Web/CDN 4b6882b en línea: HTTPS, DNS y HIT de CDN observados |
 | 11 | Caché | cache.unit y entrega.integration | TTL 30 s, single-flight, NOTIFY y fallback por TTL |
-| 12 | CI/CD | validacion.yml/publicar.yml/worker.yml y ejecuciones GitHub | Solo se acredita éxito del SHA comprobado |
+| 12 | CI/CD | validacion.yml/publicar.yml/worker.yml y ejecuciones GitHub | CI, publicación manual y worker aprobados; Render verificado; modo API requiere clave adicional |
 | 13 | k6 | load:local y carga.yml | 20/50 VUs sostenidos y estrés; conservar umbrales fallidos |
 | 14 | Código y BD en GitHub | Rama codex/entrega-integral, migraciones y seed | Esquema reproducible; sin datos/credenciales de operación |
 | 15 | Informe final | INFORME.md y manifests | Resultados disponibles separados de pendientes |
@@ -29,4 +29,6 @@ Los resultados históricos del Sprint 2 no se sustituyen. En particular, 82,97 %
 
 ## Pendientes externos que impiden afirmar 5/5 completo
 
-Configurar servicios gratuitos y secretos de publicación; verificar CDN/DNS/SHA y operación pública. Completar cinco sesiones de usabilidad reales y ensayar la defensa con el estudiante. Confirmar con el docente el peso de cada criterio y si 2.000 VUs es obligatorio. Observar uptime prolongado antes de afirmar un porcentaje mensual. No se garantiza una nota académica.
+La [evidencia de publicación](evidencias/publicacion-4b6882b/procedencia.json) identifica CI, workflow, worker y revisión desplegada. La web es https://ensaya-web.onrender.com y la CDN https://ensayaya-assets.onrender.com. Se comprobaron doce assets, nueve rutas, las 43 operaciones OpenAPI y la coincidencia de manifests. La publicación de Render se realizó por conexión manual después del workflow, sin API key.
+
+Falta comprobar Site URL y retorno `/ingresar` en el proyecto real de Supabase: la conexión de gestión disponible no tiene acceso a ese proyecto. La API pública de Auth responde, pero esa respuesta no revela su lista de redirects. Faltan cinco sesiones de usabilidad y la defensa oral. Confirmar con el docente si 2.000 VUs es obligatorio; el estrés ejecutado no cumple. No existe una línea base anterior equivalente ni serie temporal de espera del pool durante la carga; no se atribuye un porcentaje causal de mejora. La programación del worker está configurada y su ejecución manual aprobada; no se acredita puntualidad del cron ni uptime mensual. No se garantiza una nota académica.

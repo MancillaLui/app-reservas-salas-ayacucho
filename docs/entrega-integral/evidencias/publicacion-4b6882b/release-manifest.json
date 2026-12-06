@@ -1,0 +1,17 @@
+{
+  "sha": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+  "buildId": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+  "assetPrefix": "https://ensayaya-assets.onrender.com",
+  "fecha": "2026-12-06T21:18:28.851Z",
+  "files": {
+    "web.tar.gz": {
+      "sha256": "29fe2ec6fd6b1e53e39777500c30697e5c7a67a011c10a8073e0432832e558eb",
+      "bytes": 1098327
+    },
+    "assets.tar.gz": {
+      "sha256": "f2452b49f4b3598e168624f8fa1a830094788e0dc9bb3e1dceadd7a23266a4c9",
+      "bytes": 407930
+    }
+  },
+  "probe": "/_next/static/chunks/1020-94bd26a03091762a.js"
+}

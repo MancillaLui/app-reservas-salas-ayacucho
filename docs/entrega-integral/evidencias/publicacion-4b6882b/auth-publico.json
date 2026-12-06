@@ -1,0 +1,8 @@
+{
+  "fecha": "2026-12-06T21:14:29.568Z",
+  "status": 200,
+  "emailHabilitado": true,
+  "signupDeshabilitado": false,
+  "confirmacionAutomatica": false,
+  "limite": "No expone Site URL ni lista de redirects; estas opciones requieren acceso de gestión del proyecto real."
+}

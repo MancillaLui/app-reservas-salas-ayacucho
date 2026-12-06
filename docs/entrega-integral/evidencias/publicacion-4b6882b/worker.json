@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-06T21:38:14.846Z",
+  "soloLectura": true,
+  "worker": [
+    {
+      "nombre": "principal",
+      "ultimo_inicio": "2026-12-06T21:13:07.801Z",
+      "ultimo_exito": "2026-12-06T21:13:08.270Z",
+      "tiene_error": false,
+      "tareas": 0
+    }
+  ],
+  "limite": "Heartbeat real. El pool pertenece al cliente de diagnóstico, no al proceso web ni al perfil k6.",
+  "poolConexionDiagnostico": {
+    "total": 1,
+    "libres": 1,
+    "esperando": 0
+  }
+}
