@@ -25,6 +25,12 @@ Variables GitHub production: `ASSET_PREFIX`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_P
 
 El servicio web gratuito puede suspenderse. CDN cubre JS/CSS bajo `/_next/static`, con caché inmutable de archivos versionados. `assetPrefix` no cambia automáticamente las URLs de public. El script verificar registra cabeceras reales y no interpreta la ausencia de una cabecera HIT como acierto demostrado.
 
+### Adopción inicial del servicio existente
+
+Primero se revisa y aprueba el plan de Render que desactiva el autodespliegue. Si main todavía es la revisión histórica sin descargador, el comando conserva su compilación habitual y el estático muestra un marcador; ese marcador no acredita entrega mediante CDN. Después se integra una revisión aprobada por CI, se publica su release y se despliegan los paquetes verificables en orden CDN/web. Las revisiones nuevas que incluyen el descargador fallan si falta la release; no compilan silenciosamente otra versión.
+
+La conexión Render permite publicar manualmente mediante sus herramientas. El workflow automático sigue requiriendo `RENDER_API_KEY`, que esa conexión no permite generar. No confundir ambas autorizaciones ni presentar el workflow como ejecutado antes de configurar ese secreto.
+
 ## Recuperación y estado real
 
 `npm run db:restore:test` compara cantidades y hashes de siete grupos de datos tras restaurar 100.000 reservas y 10.000 alquileres sintéticos. El tiempo técnico medido no constituye RTO/RPO de operación.

@@ -6,7 +6,8 @@ services:
     plan: free
     branch: main
     autoDeployTrigger: off
-    buildCommand: npm ci --include=dev && node scripts/despliegue/descargar.mjs
+    # Solo main histórico, sin descargador, conserva su compilación anterior.
+    buildCommand: npm ci --include=dev && if [ -f scripts/despliegue/descargar.mjs ]; then node scripts/despliegue/descargar.mjs; else npm run build; fi
     startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
     healthCheckPath: /api/v1/health
     envVars:
@@ -32,7 +33,7 @@ services:
     runtime: static
     branch: main
     autoDeployTrigger: off
-    buildCommand: node scripts/despliegue/descargar.mjs --assets
+    buildCommand: if [ -f scripts/despliegue/descargar.mjs ]; then node scripts/despliegue/descargar.mjs --assets; else mkdir -p cdn-public && printf 'Assets pendientes de publicación' > cdn-public/index.html; fi
     staticPublishPath: cdn-public
     envVars:
       - key: RELEASE_SHA
