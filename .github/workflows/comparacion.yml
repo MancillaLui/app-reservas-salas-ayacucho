@@ -1,0 +1,44 @@
+name: Comparación aislada antes y después
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/entrega-integral]
+permissions:
+  contents: read
+jobs:
+  comparar:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[comparacion]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 05b5bf0a3488dfb4e3cb5a667420aa901d8c19b5
+          path: tmp/baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: grafana/setup-k6-action@v1
+      - name: Compartir dependencias fijadas entre ambas revisiones
+        run: ln -s "$GITHUB_WORKSPACE/node_modules" tmp/baseline/node_modules
+      - name: Medir versión anterior con datos sintéticos
+        continue-on-error: true
+        env:
+          CARGA_APP_DIR: tmp/baseline
+          CARGA_RESULT_DIR: test-results/comparacion/antes
+        run: npm run load:local -- --comparison
+      - name: Medir versión actual en el mismo runner
+        env:
+          CARGA_RESULT_DIR: test-results/comparacion/despues
+        run: npm run load:local -- --comparison
+      - run: node --import tsx scripts/carga/comparar.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparacion-${{ github.sha }}
+          path: test-results/comparacion/
+          retention-days: 14
