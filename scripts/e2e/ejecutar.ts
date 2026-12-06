@@ -17,7 +17,7 @@ async function main(){
  const sb=async(args:string[],capture=false)=>run([npm,'exec','--','supabase',...args],capture);
  let started=false;
  try{
-  await sb(['start'],true);started=true;
+  await sb(['start','--exclude','mailpit,studio,logflare,vector,edge-runtime,imgproxy,postgres-meta,supavisor'],true);started=true;
   const local=JSON.parse(await sb(['status','-o','json'],true));
   if(!['localhost','127.0.0.1'].includes(new URL(local.API_URL).hostname)||!['localhost','127.0.0.1'].includes(new URL(local.DB_URL).hostname))throw new Error('Supabase E2E debe ser local.');
   await sb(['db','reset','--local']);
