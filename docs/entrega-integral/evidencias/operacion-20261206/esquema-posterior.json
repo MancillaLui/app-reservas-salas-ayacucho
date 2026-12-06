@@ -1,0 +1,73 @@
+{
+  "fecha": "2026-12-06T20:59:45.459Z",
+  "soloLectura": true,
+  "tablas": [
+    {
+      "table_name": "alquiler_historial"
+    },
+    {
+      "table_name": "alquiler_items"
+    },
+    {
+      "table_name": "alquileres"
+    },
+    {
+      "table_name": "equipos"
+    },
+    {
+      "table_name": "notificaciones"
+    },
+    {
+      "table_name": "ocupaciones_equipos"
+    },
+    {
+      "table_name": "operacion_worker"
+    },
+    {
+      "table_name": "pagos"
+    },
+    {
+      "table_name": "perfiles"
+    },
+    {
+      "table_name": "reserva_equipos"
+    },
+    {
+      "table_name": "reserva_historial"
+    },
+    {
+      "table_name": "reservas"
+    },
+    {
+      "table_name": "salas"
+    },
+    {
+      "table_name": "schema_migrations"
+    }
+  ],
+  "migraciones": [
+    {
+      "nombre": "202611260001_sprint2.sql",
+      "checksum": "187b803ca54e59727c683cb74a50bce5f5b4847d373cb5dc03858b7ce4949b9f"
+    },
+    {
+      "nombre": "202612040001_reprogramacion.sql",
+      "checksum": "b8b3da10b8f3f126cf1d2a84696f7a5eef684bdb9fded759999a99d22a392171"
+    },
+    {
+      "nombre": "202612050001_alquileres.sql",
+      "checksum": "dc202880ed415a0737281a51a69f4868291e0d82bfe3ecb390d50d6688a8d66f"
+    },
+    {
+      "nombre": "202612050002_catalogo_sala.sql",
+      "checksum": "9874390520c2e24280fe423b085e0d0116256ac91837a7de8481d72df823dd78"
+    },
+    {
+      "nombre": "202612060001_operacion.sql",
+      "checksum": "0cd206f3002fcf8d4a828f3bcfe5950ff18ff800437adda4da8291094b0c5ef8"
+    }
+  ],
+  "compromisosSalaDemoSecundaria": {
+    "cantidad": 0
+  }
+}

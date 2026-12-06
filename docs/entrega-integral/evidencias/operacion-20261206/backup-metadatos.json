@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-06T20:58:39.275Z",
+  "sha": "8f7a08f778d66da2e3c3e4e93697d6b3f6d027c9",
+  "backupMs": 70274,
+  "dumpBytes": 515606,
+  "cipherBytes": 515643,
+  "cipherSha256": "a528783de0f04317a85a9388c0e5e7a96c8ae87c99bc0eef702874f224bd917c",
+  "tls": "verify-full",
+  "cifrado": "AES-256-GCM"
+}

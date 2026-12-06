@@ -1,0 +1,11 @@
+{
+  "rama": "codex/entrega-integral",
+  "headSha": "7fa2619ed87fa5cfdf01d8b02033d7d8d969b6b3",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47694619571",
+  "ciConclusion": "success",
+  "ciTipo": "pull_request: checkout del merge de prueba, identificado también en el nombre del artefacto",
+  "artefactoCI": "validacion-9ae86f356a33317ee0a6fe37d20770a6ebdef760",
+  "carga": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47694615277",
+  "cargaConclusion": "failure",
+  "motivo": "Estrés supera umbral de errores; cierre Linux superó espera de 15 s. Resultados de 20/50 VUs se evalúan por separado."
+}

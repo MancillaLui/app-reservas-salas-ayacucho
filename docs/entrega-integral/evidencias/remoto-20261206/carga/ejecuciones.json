@@ -1,0 +1,14 @@
+[
+  {
+    "perfil": "20",
+    "exitCode": 0
+  },
+  {
+    "perfil": "50",
+    "exitCode": 0
+  },
+  {
+    "perfil": "stress",
+    "exitCode": 99
+  }
+]

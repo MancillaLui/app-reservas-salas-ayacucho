@@ -1,6 +1,12 @@
 name: Publicar compilación aprobada
 on:
   workflow_dispatch:
+    inputs:
+      deployment:
+        description: Publicación de Render por conexión manual o por API key
+        type: choice
+        options: [manual, api]
+        default: manual
 permissions:
   contents: write
   actions: read
@@ -33,7 +39,7 @@ jobs:
       - run: npm run release:package
       - name: Publicar los dos paquetes de la misma compilación
         run: gh release create "entrega-$RELEASE_SHA" output/release/web.tar.gz output/release/assets.tar.gz output/release/release-manifest.json --target "$RELEASE_SHA" --title "EnsayaYa $RELEASE_SHA" --notes "Compilación aprobada por CI. Pago y mensajería simulados."
-      - name: Desplegar primero CDN y luego web
+      - name: Respaldar y migrar; desplegar por API únicamente si se eligió
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
           RENDER_CDN_SERVICE: ${{ vars.RENDER_CDN_SERVICE }}
@@ -43,7 +49,14 @@ jobs:
           DATABASE_SSL: require
           DATABASE_SSL_CA_FILE: certs/supabase-prod-ca-2021.crt
           DEPLOY_URL: ${{ vars.DEPLOY_URL }}
-        run: node --import tsx scripts/despliegue/publicar.ts
+          DEPLOYMENT_MODE: ${{ inputs.deployment }}
+        run: |
+          if [ "$DEPLOYMENT_MODE" = api ]; then
+            node --import tsx scripts/despliegue/publicar.ts
+          else
+            node --import tsx scripts/despliegue/publicar.ts --prepare-only
+            echo 'Paquetes publicados y migraciones preparadas. Falta desplegar CDN y web mediante la conexión Render y verificar SHA/HTTPS.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

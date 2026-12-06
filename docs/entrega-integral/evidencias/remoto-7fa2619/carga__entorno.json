@@ -1,0 +1,150 @@
+{
+  "fecha": "2026-12-06T19:59:25.943Z",
+  "sha": "7fa2619ed87fa5cfdf01d8b02033d7d8d969b6b3",
+  "arbol": "",
+  "node": "v24.22.3",
+  "os": "linux",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "hilos": 4,
+  "memoria": 16759431168,
+  "dataset": {
+    "reservas": 100000,
+    "alquileres": 10000,
+    "salas": 20,
+    "instrumentos": 100,
+    "usuarios": 200,
+    "estadosHistoricos": {
+      "CONFIRMADA": 60000,
+      "CANCELADA": 20000,
+      "EXPIRADA": 20000
+    }
+  },
+  "planes": {
+    "reservas": [
+      {
+        "QUERY PLAN": [
+          {
+            "Plan": {
+              "Node Type": "Limit",
+              "Parallel Aware": false,
+              "Async Capable": false,
+              "Startup Cost": 3.96,
+              "Total Cost": 96.9,
+              "Plan Rows": 26,
+              "Plan Width": 24,
+              "Actual Startup Time": 0.041,
+              "Actual Total Time": 0.062,
+              "Actual Rows": 26,
+              "Actual Loops": 1,
+              "Shared Hit Blocks": 30,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0,
+              "Plans": [
+                {
+                  "Node Type": "Incremental Sort",
+                  "Parent Relationship": "Outer",
+                  "Parallel Aware": false,
+                  "Async Capable": false,
+                  "Startup Cost": 3.96,
+                  "Total Cost": 1787.6,
+                  "Plan Rows": 499,
+                  "Plan Width": 24,
+                  "Actual Startup Time": 0.04,
+                  "Actual Total Time": 0.041,
+                  "Actual Rows": 26,
+                  "Actual Loops": 1,
+                  "Sort Key": [
+                    "creada_en DESC",
+                    "id DESC"
+                  ],
+                  "Presorted Key": [
+                    "creada_en"
+                  ],
+                  "Full-sort Groups": {
+                    "Group Count": 1,
+                    "Sort Methods Used": [
+                      "quicksort"
+                    ],
+                    "Sort Space Memory": {
+                      "Average Sort Space Used": 26,
+                      "Peak Sort Space Used": 26
+                    }
+                  },
+                  "Shared Hit Blocks": 30,
+                  "Shared Read Blocks": 0,
+                  "Shared Dirtied Blocks": 0,
+                  "Shared Written Blocks": 0,
+                  "Local Hit Blocks": 0,
+                  "Local Read Blocks": 0,
+                  "Local Dirtied Blocks": 0,
+                  "Local Written Blocks": 0,
+                  "Temp Read Blocks": 0,
+                  "Temp Written Blocks": 0,
+                  "Plans": [
+                    {
+                      "Node Type": "Index Scan",
+                      "Parent Relationship": "Outer",
+                      "Parallel Aware": false,
+                      "Async Capable": false,
+                      "Scan Direction": "Forward",
+                      "Index Name": "reservas_cliente",
+                      "Relation Name": "reservas",
+                      "Alias": "reservas",
+                      "Startup Cost": 0.42,
+                      "Total Cost": 1765.15,
+                      "Plan Rows": 499,
+                      "Plan Width": 24,
+                      "Actual Startup Time": 0.01,
+                      "Actual Total Time": 0.032,
+                      "Actual Rows": 27,
+                      "Actual Loops": 1,
+                      "Index Cond": "(cliente_id = '483c24a7-7a28-450d-8774-a7d57716e9f3'::uuid)",
+                      "Rows Removed by Index Recheck": 0,
+                      "Shared Hit Blocks": 30,
+                      "Shared Read Blocks": 0,
+                      "Shared Dirtied Blocks": 0,
+                      "Shared Written Blocks": 0,
+                      "Local Hit Blocks": 0,
+                      "Local Read Blocks": 0,
+                      "Local Dirtied Blocks": 0,
+                      "Local Written Blocks": 0,
+                      "Temp Read Blocks": 0,
+                      "Temp Written Blocks": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            "Planning": {
+              "Shared Hit Blocks": 55,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            },
+            "Planning Time": 0.173,
+            "Triggers": [],
+            "Execution Time": 0.08
+          }
+        ]
+      }
+    ]
+  },
+  "limites": [
+    "Generador, aplicación y BD comparten equipo; no acredita capacidad del alojamiento público."
+  ],
+  "buildId": "7fa2619ed87fa5cfdf01d8b02033d7d8d969b6b3",
+  "perfilDataset": "Histórico mixto: 60.000 confirmadas, 20.000 canceladas y 20.000 expiradas; sin compromisos futuros preexistentes."
+}

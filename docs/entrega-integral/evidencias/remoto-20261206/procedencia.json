@@ -1,0 +1,28 @@
+{
+  "fecha": "2026-12-06",
+  "ci": {
+    "sha": "7e115f175dd333367a700d512213c46f3bbbe47a",
+    "run": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47699603040",
+    "checkoutArtefacto": "validacion-dda1bb3339367f62bd225d081e853a68f523ac1d",
+    "resultado": "success"
+  },
+  "carga": {
+    "sha": "0b4b53eb1a356a1137ccdb483aa63e6ef609ff25",
+    "run": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47697881052",
+    "resultado": "failure por umbrales de estrés; perfiles 20 y 50 aprobados, limpieza completada"
+  },
+  "hashes": {
+    "ci\\test-results\\browser.json": "5d78816273b91182a0a0f9e42032fac988665164fe2e3896156346d5b39201f5",
+    "ci\\test-results\\e2e.json": "738269cff9e51e7adba33e7344f8a160fea4e514deac9fa64d063e0848379ce6",
+    "ci\\test-results\\jest-integral.json": "cfead61e9c8fd2c7eba4e88918378d2e92e564d2dcf96e52662c57bd8273ab28",
+    "ci\\test-results\\openapi.json": "ba0bd5b729374938855039ba4d7dab7f8eef933cbf64d1c1bba1ef9b55bf187c",
+    "ci\\test-results\\recuperacion\\resumen.json": "6a5547f8a920474afd79ef2aa11d8b9f9484d6cb50b34af360b601e9b832a2df",
+    "ci\\coverage\\complete\\coverage-summary.json": "2dc546904d2898350b3bd6ae41facac96b5f950b5be6c68b08e877314494f498",
+    "carga\\ejecuciones.json": "8d2d857567c89d9e32a3af7e85ae72f24ce273be08d8b7d7e32d5adf806e2093",
+    "carga\\entorno.json": "83e639e64da18b1b19957b26883c6d36c0027bd29b5ab1721bfd4a5da50b94b3",
+    "carga\\k6-20.json": "14f50ab26bdba6e4f875f1b40fc9e7de25da0b09eeff594187923d19b5aa6f07",
+    "carga\\k6-50.json": "ffc1a73eb684f0eaa08e91e00be7945390ac94bb8ed6f61df76cd1e7653bc2c2",
+    "carga\\k6-stress.json": "15a5407f7303506d8adb611dcb055da637b1f820c61fa96db9dd7ea5015d9cbb"
+  },
+  "limite": "Ejecuciones diferentes identificadas por SHA; no atribuirlas a un SHA posterior ni al hosting público."
+}

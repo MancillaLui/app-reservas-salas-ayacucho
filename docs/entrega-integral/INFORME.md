@@ -20,6 +20,12 @@ Las suites cubren reglas, permisos, aislamiento arquitectónico, transacciones, 
 
 ## Entrega y operación
 
+Resultados remotos del 6 de diciembre de 2026, con [procedencia y hashes](evidencias/remoto-20261206/procedencia.json): CI `7e115f1` aprobó 137/137 pruebas Jest, 38/38 de interfaz y 2/2 E2E con Auth/API/PostgreSQL reales. Cobertura del alcance backend medido: 98,63 % líneas, 96,04 % sentencias, 95,42 % funciones y 92,17 % ramas. La restauración sintética comparó cantidades y hashes de siete tablas: backup 354,65 ms y restauración 2.311,44 ms, sin atribuir estos tiempos a recuperación de operación.
+
+Carga sobre `0b4b53e`, runner Linux con cuatro hilos AMD EPYC y 16 GB compartidos por k6, Next.js y Supabase local: 100.000 reservas históricas (60.000 confirmadas, 20.000 canceladas y 20.000 expiradas), 10.000 alquileres, 20 salas, 100 instrumentos y 200 usuarios. Durante diez minutos por nivel, 20 VUs produjeron 43.107 solicitudes, p95 96,39 ms; 50 VUs, 47.036 solicitudes, p95 1.115,17 ms. Ambos registraron 0 % de errores inesperados y cero violaciones observadas en las comprobaciones instrumentadas.
+
+El estrés progresivo hasta 2.000 VUs produjo 86.029 solicitudes, p95 2.105,35 ms y **65,14 % de errores inesperados**: no cumple el objetivo. El p95 incluye respuestas fallidas y no demuestra capacidad útil de 2.000 usuarios. El nivel sostenido más alto validado en esta ejecución es 50 VUs. Los procesos temporales cerraron correctamente. La corrida anterior `7fa2619` se conserva por separado; la variación de los runners y la ausencia de una línea base equivalente anterior al cambio impiden afirmar un porcentaje causal de mejora.
+
 [Operación y publicación](OPERACION.md) describe instalación, variables, migraciones protegidas, backup cifrado, artefactos de la misma compilación para CDN/web y verificaciones posteriores. Los workflows definidos se distinguen de ejecuciones remotas verificadas. El plan gratuito admite suspensión y cron con retrasos; no acredita 99,9 % mensual.
 
 [Demostración y defensa](DEFENSA.md) y [evaluación de usabilidad](USABILIDAD.md) completan la preparación académica. La presentación breve de esta entrega reemplaza las cifras antiguas para exposición; el PPTX de Sprint 2 se conserva como histórico.

@@ -29,7 +29,7 @@ El servicio web gratuito puede suspenderse. CDN cubre JS/CSS bajo `/_next/static
 
 Primero se revisa y aprueba el plan de Render que desactiva el autodespliegue. Si main todavía es la revisión histórica sin descargador, el comando conserva su compilación habitual y el estático muestra un marcador; ese marcador no acredita entrega mediante CDN. Después se integra una revisión aprobada por CI, se publica su release y se despliegan los paquetes verificables en orden CDN/web. Las revisiones nuevas que incluyen el descargador fallan si falta la release; no compilan silenciosamente otra versión.
 
-La conexión Render permite publicar manualmente mediante sus herramientas. El workflow automático sigue requiriendo `RENDER_API_KEY`, que esa conexión no permite generar. No confundir ambas autorizaciones ni presentar el workflow como ejecutado antes de configurar ese secreto.
+La conexión Render permite publicar manualmente mediante sus herramientas. El workflow ofrece `deployment=manual` (predeterminado): publica los paquetes, respalda y migra, pero deja explícitamente pendiente el despliegue y su verificación. `deployment=api` automatiza también Render y requiere `RENDER_API_KEY`, que la conexión no permite generar. No confundir una preparación aprobada con un despliegue verificado.
 
 ## Recuperación y estado real
 
