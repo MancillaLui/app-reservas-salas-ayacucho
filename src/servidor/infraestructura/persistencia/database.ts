@@ -16,8 +16,6 @@ export class Database {
     this.capacidad();const client = await this.pool.connect();
     try {
       await client.query('BEGIN');
-      // Single local business: one allocation lock. Every resource/state mutation uses it.
-      await client.query('SELECT pg_advisory_xact_lock(48802)');
       const result = await work(client);
       await client.query('COMMIT');
       return result;

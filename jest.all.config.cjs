@@ -4,5 +4,5 @@ module.exports = {
   collectCoverageFrom: [...require('./jest.config.cjs').collectCoverageFrom,'src/app/api/v1/**/*.ts','src/servidor/documentacion/openapi.ts'],
   coverageDirectory:'coverage/complete',
   coverageReporters:['text','lcov','json-summary','json'],
-  coverageThreshold:{global:{lines:85,statements:85,functions:80,branches:70}}
+  coverageThreshold:{global:{lines:90,statements:90,functions:85,branches:80}}
 };

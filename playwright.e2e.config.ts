@@ -1,0 +1,8 @@
+import {defineConfig} from '@playwright/test';
+export default defineConfig({
+ testDir:'tests/e2e',workers:1,timeout:45000,
+ use:{baseURL:'http://127.0.0.1:3108',headless:true,channel:process.env.CI?undefined:'chrome',trace:'retain-on-failure',screenshot:'only-on-failure'},
+ webServer:{command:'node node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3108',url:'http://127.0.0.1:3108/api/v1/health',reuseExistingServer:false,timeout:90000},
+ reporter:[['list'],['json',{outputFile:'test-results/e2e.json'}],['html',{outputFolder:'test-results/e2e-html',open:'never'}]],
+ outputDir:'test-results/e2e-artifacts'
+});

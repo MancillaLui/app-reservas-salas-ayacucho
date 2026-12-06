@@ -1,6 +1,9 @@
+import type {ConsultaPagina,Pagina} from '../../../../compartido/contratos/tipos';
 import type { Actor, EquipoSolicitado, EscenarioMensaje, EscenarioPago, Reserva } from '../../../../compartido/contratos/tipos';
 export type CrearReserva = { salaId: string; inicio: string; fin: string; equipos: EquipoSolicitado[] };
 export interface ReservaRepository {
+ pagina(actor:Actor,q:ConsultaPagina):Promise<Pagina<Reserva>>;
+  reprogramar(actor:Actor,id:string,input:import('../../../../compartido/contratos/tipos').Reprogramacion):Promise<Reserva>;
   crear(actor: Actor, input: CrearReserva): Promise<Reserva>;
   listar(actor: Actor): Promise<Reserva[]>;
   obtener(id: string): Promise<Reserva>;

@@ -1,3 +1,4 @@
+import {detenerPostgres,detenerProceso} from './procesos';
 import EmbeddedPostgres from 'embedded-postgres';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -19,9 +20,11 @@ async function main() {
     const code=await new Promise<number>(res=>{
       const args=process.argv.slice(2),all=args.includes('--all');
       const child=spawn(process.execPath,['node_modules/jest/bin/jest.js','--config',all?'jest.all.config.cjs':'jest.integration.config.cjs','--runInBand',...args.filter(a=>a!=='--all')],{stdio:'inherit',env:{...process.env,TEST_DATABASE_URL:`postgresql://postgres:${password}@127.0.0.1:${port}/sprint2_test`,TEST_DATABASE_SSL:'disable'},windowsHide:true});
+      const timeout=setTimeout(()=>{console.error('Timeout de pruebas (5 minutos)');void detenerProceso(child).catch(console.error);},300000);
+      child.on('exit',()=>clearTimeout(timeout));
       child.on('error',error=>{console.error(error.message);res(1);});child.on('exit',code=>res(code??1));
     });
     process.exitCode=code;
-  } finally {if(started)await pg.stop();}
+  } finally {if(started)await detenerPostgres(pg);}
 }
 main().catch(error=>{console.error('No fue posible ejecutar PostgreSQL temporal:',error.message);process.exitCode=1;});

@@ -1,59 +1,41 @@
-# App Web de Reservas de Salas de Ensayo y Equipos - Ayacucho
+# EnsayaYa: reservas y alquiler de instrumentos en Ayacucho
 
-Web pública: **[ENSAYA](https://ensaya-web.onrender.com)**. [Estado del despliegue y límites del worker local](docs/sprint-2/DESPLIEGUE.md). Pagos y mensajería simulados.
+Aplicación académica con Next.js, TypeScript, Supabase Auth y PostgreSQL. Reserva de sala por duración real y alquiler externo independiente, con aprobación, pago manual, entrega y devolución. Pago de sala y mensajería simulados.
 
+La documentación vigente está en [la entrega integral](docs/entrega-integral/INFORME.md), su [matriz de 16 criterios](docs/entrega-integral/MATRIZ.md) y la [especificación previa a las mejoras](docs/entrega-integral/ESPECIFICACION.md). Las evidencias de Sprint 1 y Sprint 2 conservan fecha, alcance y resultados históricos; no certifican automáticamente esta revisión.
 
-## Prototipo e interfaz aprobada
+## Inicio
 
-Ejecuta `npm run prototipo` y abre <http://127.0.0.1:4173>. El [prototipo independiente](prototipos/interfaz-ensaya/README.md) permite explorar músico y administrador con datos ficticios. Su diseño aprobado se adaptó a la aplicación real: [navegación, pruebas y evidencias](docs/sprint-2/INTERFAZ-INTUITIVA.md). El selector de rol permanece exclusivamente en el prototipo.
+Requisitos: Node 24, npm y una cuenta/proyecto Supabase para operación. Copiar `.env.example` a `.env.local` y completar la configuración privada. No versionar credenciales. `npm ci`, `npm run db:migrate`, `npm run db:seed`, `npm run dev`. Ejecutar migraciones de operación solo después de revisar backup y compromisos existentes. El seed no inventa tarifas de alquiler ni sobrescribe las configuradas.
 
-## Organización del repositorio
+Público: `/`, `/reservar`, `/instrumentos`. Acceso: `/ingresar`. Cliente: `/cliente`. Administrador: `/admin`. API REST: `/api/v1`. OpenAPI y Swagger: `/api/v1/openapi` y `/docs`. El rol ADMIN se asigna en el servidor, nunca por metadatos editables del usuario.
 
-La propuesta de reorganización está en `codex/organizacion-proyecto`. Consultar [estructura y equivalencias](docs/sprint-2/ORGANIZACION.md): rutas en `src/app`, frontend en `src/cliente`, backend en `src/servidor`, contratos puros en `src/compartido` y arquitectura en `docs/arquitectura`. Los comandos npm existentes se mantienen.
+## Verificación
 
-## Sprint 2: aplicación ejecutable
+| Comando | Alcance |
+|---|---|
+| `npm run typecheck` | Tipos de todo el proyecto |
+| `npm run test:unit` | Unitarias con dependencias controladas |
+| `npm run test:verify -- --json --outputFile=test-results/jest-integral.json` | Unitarias e integración con PostgreSQL temporal local |
+| `npm run test:ui` | Compilación e interfaz Playwright; fixtures privados identificados |
+| `npm run test:e2e` | Supabase local en Docker, Auth/API/BD reales, datos desechables |
+| `npm run api:validate` | OpenAPI y referencias |
+| `npm run repo:validate` | Enlaces, estructura y evidencias históricas protegidas |
+| `npm run db:restore:test` | Backup/restauración en contenedor PostgreSQL desechable |
+| `npm run load:local -- --smoke` | Dataset grande y carga breve local |
+| `npm run load:local` | 20/50 VUs durante diez minutos y estrés hasta 2.000 VUs |
+| `npm run evidence:delivery` | Manifest con hashes y copias de reportes disponibles |
 
-Consultar los [resultados finales por documentos](docs/sprint-2/resultados-finales/README.md): trabajo realizado, 53 pruebas unitarias, 36 de integración, 21 de navegador, cobertura y objetivos de calidad aprobados, no cumplidos o pendientes.
+Docker debe funcionar para E2E, restauración y carga. E2E y carga comparten el proyecto local `ensayaya-e2e`: ejecutarlos secuencialmente. Los runners no cargan `.env.local` y obtienen las conexiones de la CLI local. Nunca apuntar pruebas destructivas al proyecto de operación. En Windows la interfaz usa Chrome instalado; CI instala sus navegadores.
 
-Entrega publicada en la rama `codex/sprint-2-entrega`. [Validación remota aprobada del commit funcional](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/45933818473).
+## Arquitectura y operación
 
-Consulta primero el [estado de entrega y los pasos restantes](docs/sprint-2/ENTREGA.md).
+Monolito modular: Usuarios, Catálogo, Reservas, Pagos y Alquileres. Separación de dominio, aplicación e infraestructura verificada por pruebas. Consultar [arquitectura](docs/sprint-2/ARQUITECTURA.md), [SDD](docs/sprint-2/SDD.md) y [trazabilidad](docs/sprint-2/TRAZABILIDAD.md).
 
-Para presentar: [cierre contra la consigna](docs/sprint-2/CIERRE.md) y [guion actualizado del Sprint 2](docs/sprint-2/EXPOSICION.md). `npm run delivery:prepare` genera un paquete local sin configuración privada.
+La coordinación de inventario bloquea recursos afectados en orden determinista. Las lecturas no toman un bloqueo global. El catálogo tiene TTL de 30 s, cargas compartidas e invalidación entre instancias por PostgreSQL NOTIFY. Disponibilidad e importes finales consultan la base.
 
-La web tiene un [sitio musical y paneles separados por rol](docs/sprint-2/INTERFACES.md): `/reservar`, `/ingresar`, `/registro`, `/cliente` y `/admin`. El frontend consume la misma API y conserva la autorización y reglas del backend.
+Listados paginados `{items,nextCursor}`: límite predeterminado 25, máximo 100, filtros antes de paginar. El historial completo queda en el detalle. Los indicadores de inicio describen una página; Reportes agrega el período completo.
 
-La presentación usa una [estética de estudio musical oscuro](docs/sprint-2/TEMA-OSCURO.md), con controles accesibles, capturas a tres anchos y verificaciones de contraste. Swagger mantiene su esquema claro independiente.
+`npm run worker` ejecuta procesamiento continuo local; `npm run worker:once` permite ejecuciones periódicas remotas. Consultar [operación y publicación](docs/entrega-integral/OPERACION.md). El alojamiento gratuito y los cron de GitHub no acreditan un SLA. La URL histórica de Render no se presenta como despliegue de esta revisión hasta verificar SHA y migraciones.
 
-La implementación está en `src/`: Next.js y TypeScript, monolito modular con Clean Architecture, PostgreSQL/Supabase Auth, API REST y Swagger. Los pagos y el envío de comprobantes son **simulados**; las reservas y la asignación de inventario se persisten transaccionalmente.
-
-- [Configuración y ejecución local](docs/sprint-2/INICIO.md).
-- [Especificaciones SDD](docs/sprint-2/SDD.md), [arquitectura y datos](docs/sprint-2/ARQUITECTURA.md), [trazabilidad](docs/sprint-2/TRAZABILIDAD.md) y [validación](docs/sprint-2/VALIDACION.md).
-- API: `/api/v1`; Swagger: `/docs`.
-- Verificación: `npm run typecheck`, `npm run test:verify` y `npm run build`.
-
-Antes de iniciar, completa `.env.local`, ejecuta `npm run db:migrate` y `npm run db:seed`. Usa `npm run dev` para la web y, en otra terminal, `npm run worker` para expiración y envío. No se incluyen credenciales ni usuarios preconfigurados. La guía de inicio describe las cuentas y el rol administrador.
-
-Los documentos de arquitectura y C4 se actualizaron con el código real. Las versiones locales previas se conservaron en `docs/sprint-1-referencia` para mantener el trabajo del Sprint 1 y distinguir propuestas de implementación.
-
-## Autor
-* MANCILLA APCHO, Luis Alejandro
-
-## Descripción
-
-Este proyecto consiste en el diseño y desarrollo de una plataforma web integral orientada a modernizar y profesionalizar la escena musical en la ciudad de Ayacucho. Tradicionalmente, la coordinación para reservar espacios de ensayo y alquilar equipos se realiza de forma manual (vía mensajes de texto o llamadas), lo que frecuentemente genera cruces de horarios, tiempos de espera prolongados y desinformación sobre el stock real de los instrumentos.
-
-Para resolver esta problemática, la aplicación web centraliza toda la operación del negocio en un entorno digital disponible 24/7, destacando las siguientes características principales:
-
-*   **Motor de Reservas Anti-Overbooking:** Un calendario interactivo en tiempo real que permite a las bandas y músicos solistas visualizar los horarios disponibles, bloqueando automáticamente los espacios confirmados para eliminar cualquier cruce de horarios.
-*   **Catálogo Digital Integrado:** Módulo donde los usuarios pueden explorar y añadir a su "carrito de reserva" instrumentos o equipos de sonido adicionales (amplificadores, platillos, micrófonos, etc.), conociendo sus especificaciones y tarifas exactas antes de llegar al local.
-*   **Experiencia Mobile-First:** Interfaz de usuario optimizada para smartphones, garantizando que los clientes puedan estructurar su ensayo, registrar sus datos y procesar su pago (vía Yape, Plin o tarjeta) en pocos clics desde cualquier lugar.
-*   **Panel de Administración Centralizado:** Un entorno seguro y exclusivo para el propietario del local, diseñado para gestionar el inventario (operaciones CRUD de salas y equipos), aprobar o cancelar solicitudes y visualizar métricas básicas de ocupación.
-
-A nivel estructural, el proyecto aplica patrones de arquitectura de software en tres capas (Presentación, Lógica de Negocio y Datos), comunicadas a través de una API REST. Además, contempla la integración con sistemas externos para delegar de forma segura la autenticación de usuarios y el procesamiento de pagos.
-
-## Caso de estudio
-Gestión, automatización y optimización de reservas para locales de ensayo musical y alquiler de equipos de sonido.
-
-## Curso
-Arquitectura de Software
+Autor: Luis Alejandro Mancilla Apcho. Curso: Arquitectura de Software.

@@ -1,6 +1,6 @@
 import {test,expect,type Page,type Locator} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
-import {preparar,RESERVA} from './fixtures';
+import {preparar,RESERVA,SALA,ALQUILER} from './fixtures';
 
 async function contraste(elementos:Locator){
   const ratios=await elementos.evaluateAll(nodes=>{
@@ -29,7 +29,8 @@ test('tema oscuro: público y autenticación en escritorio, tableta y móvil',as
     await expect(page.locator('body')).toHaveCSS('background-color','rgb(11, 16, 32)');await expect(page.locator('html')).toHaveCSS('color-scheme','dark');await ancho(page);
     await contraste(page.locator('.cabecera-publica .boton,.sala-contenido .enlace,.titulo-seccion>p,.sala-contenido small,.cinta-musical'));
     await captura(page,'inicio-'+width);
-    for(const path of ['/ingresar','/registro']){await page.goto(path);await expect(page.getByLabel('Correo electrónico')).toBeVisible();await ancho(page);await contraste(page.locator('.auth-caja p,.auth-caja label,.auth-caja input,.auth-caja .boton'));}
+    for(const path of ['/salas/'+SALA,'/ingresar','/registro']){await page.goto(path);if(path.startsWith('/salas/')){await expect(page.getByRole('heading',{name:'Sala principal',exact:true})).toBeVisible();await ancho(page);await contraste(page.locator('.sala-detalle p,.sala-detalle .boton,.sala-condiciones p'));continue;}await expect(page.getByLabel('Correo electrónico')).toBeVisible();await ancho(page);await contraste(page.locator('.auth-caja p,.auth-caja label,.auth-caja input,.auth-caja .boton'));}
+    await page.goto('/instrumentos');await expect(page.getByRole('heading',{name:'Alquila instrumentos'})).toBeVisible();await ancho(page);await contraste(page.locator('.instrumento-card p,.instrumento-card label,.instrumento-card input,.instrumento-precio,.instrumento-precio small,.alquiler-total p,.alquiler-total .boton'));
     await page.goto('/reservar');await expect(page.getByLabel('Inicio',{exact:true})).not.toHaveValue('');await ancho(page);await contraste(page.locator('.reserva-paso label,.reserva-paso input,.reserva-paso p,.resumen-reserva p,.pasos-reserva li'));
     const input=page.getByLabel('Inicio',{exact:true});await input.focus();await expect(input).toHaveCSS('outline-style','solid');await expect(input).toHaveCSS('outline-width','3px');
     await captura(page,'reserva-'+width);
@@ -39,12 +40,12 @@ test('tema oscuro: público y autenticación en escritorio, tableta y móvil',as
 for(const rol of ['CLIENTE','ADMIN'] as const){
   test(`tema oscuro: páginas de ${rol} y contraste a tres anchos`,async({page})=>{
     test.setTimeout(90000);await preparar(page,rol);const root=rol==='ADMIN'?'/admin':'/cliente';
-    const paginas=rol==='ADMIN'?['','/reservas','/catalogo','/bloqueos','/pagos','/comprobantes','/reservas/'+RESERVA]:['','/reservas','/reservas/'+RESERVA];
+    const paginas=rol==='ADMIN'?['','/alquileres','/alquileres/'+ALQUILER,'/reportes','/reservas','/catalogo','/bloqueos','/pagos','/comprobantes','/reservas/'+RESERVA]:['','/alquileres','/alquileres/'+ALQUILER,'/reservas','/reservas/'+RESERVA];
     const ratios:unknown[]=[];
     for(const width of [1365,768,390]){
       await page.setViewportSize({width,height:1000});
       for(const path of paginas){
-        await page.goto(root+path);await expect(page.locator('.contenido-panel h1')).toBeVisible();await cargado(page);await ancho(page);
+        await page.goto(root+path);await expect(page.locator('.contenido-panel h1')).toBeVisible();await cargado(page);await ancho(page);if(path.includes('/reservas/')&&rol==='CLIENTE'){await page.getByRole('button',{name:'Reprogramar ensayo'}).click();await contraste(page.locator('.formulario-reprogramacion p,.formulario-reprogramacion input,.formulario-reprogramacion textarea,.formulario-reprogramacion .boton'));}
         ratios.push({width,path:root+path,resultados:await contraste(page.locator('.contenido-panel h1,.contenido-panel .ceja,.contenido-panel .nota,.contenido-panel td,.contenido-panel td small,.contenido-panel .estado,.contenido-panel .boton,.contenido-panel label,.contenido-panel input,.contenido-panel select,.contenido-panel .cabecera-pagina p'))});
         if(!path)await captura(page,rol.toLowerCase()+'-'+width);
       }
@@ -63,14 +64,14 @@ test('tema oscuro: modal, confirmación, vacío y error mantienen legibilidad',a
 
 test('tema oscuro: carga, pago pendiente, vencimiento y cancelación tienen estados legibles',async({page})=>{
   await preparar(page,'CLIENTE');let liberar!:()=>void;const barrera=new Promise<void>(r=>{liberar=r;});
-  await page.route('**/api/v1/reservas',async route=>{if(route.request().method()==='GET')await barrera;await route.fallback();});
+  await page.route('**/api/v1/reservas?*',async route=>{if(route.request().method()==='GET')await barrera;await route.fallback();});
   await page.goto('/cliente');await expect(page.locator('.cargando')).toBeVisible();await contraste(page.locator('.cargando'));liberar();await cargado(page);
-  await page.goto('/reservar');await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Reservar mi horario'}).click();await expect(page.getByRole('button',{name:'Confirmar pago simulado'})).toBeEnabled();
+  await page.goto('/reservar');await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Reservar mi horario'}).click();await expect(page.getByRole('button',{name:'Confirmar pago simulado'})).toBeEnabled();
   await contraste(page.locator('.reloj,.pago-reserva .boton,.simulacion span'));await captura(page,'pago-pendiente');
   await page.clock.install();await page.clock.fastForward(601000);await expect(page.getByRole('button',{name:'Confirmar pago simulado'})).toBeDisabled();await contraste(page.locator('.reloj,.pago-reserva .boton'));await captura(page,'pago-vencido');
   await page.goto('/cliente/reservas/'+RESERVA);await page.getByRole('button',{name:'Cancelar reserva',exact:true}).click();await page.getByLabel('Motivo de cancelación').fill('Demostración controlada');await page.getByRole('button',{name:'Confirmar cancelación'}).click();await expect(page.locator('.estado-cancelada')).toBeVisible();await contraste(page.locator('.estado-cancelada,.aviso.exito'));await captura(page,'cancelacion-cliente');
 });
 
 test('Swagger conserva esquema claro independiente del tema oscuro',async({page})=>{
-  await page.goto('/docs');await expect(page.locator('.swagger-ui .opblock')).toHaveCount(26);await expect(page.locator('.documentacion-api')).toHaveCSS('background-color','rgb(255, 255, 255)');await expect(page.locator('.documentacion-api')).toHaveCSS('color-scheme','light');
+  await page.goto('/docs');await expect(page.locator('.swagger-ui .opblock')).toHaveCount(43);await expect(page.locator('.documentacion-api')).toHaveCSS('background-color','rgb(255, 255, 255)');await expect(page.locator('.documentacion-api')).toHaveCSS('color-scheme','light');
 });

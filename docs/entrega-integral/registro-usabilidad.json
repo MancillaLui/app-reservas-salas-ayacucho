@@ -1,0 +1,245 @@
+{
+  "estado": "pendiente_observacion",
+  "participantes": [
+    {
+      "id": "P01",
+      "fecha": null,
+      "sha": null,
+      "dispositivo": null,
+      "tareas": {
+        "T1": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T2": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T3": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T4": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T5": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        }
+      }
+    },
+    {
+      "id": "P02",
+      "fecha": null,
+      "sha": null,
+      "dispositivo": null,
+      "tareas": {
+        "T1": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T2": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T3": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T4": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T5": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        }
+      }
+    },
+    {
+      "id": "P03",
+      "fecha": null,
+      "sha": null,
+      "dispositivo": null,
+      "tareas": {
+        "T1": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T2": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T3": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T4": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T5": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        }
+      }
+    },
+    {
+      "id": "P04",
+      "fecha": null,
+      "sha": null,
+      "dispositivo": null,
+      "tareas": {
+        "T1": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T2": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T3": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T4": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T5": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        }
+      }
+    },
+    {
+      "id": "P05",
+      "fecha": null,
+      "sha": null,
+      "dispositivo": null,
+      "tareas": {
+        "T1": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T2": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T3": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T4": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        },
+        "T5": {
+          "exito": null,
+          "segundos": null,
+          "errores": null,
+          "ayudas": null,
+          "facilidad_1_7": null,
+          "comentario": null
+        }
+      }
+    }
+  ]
+}

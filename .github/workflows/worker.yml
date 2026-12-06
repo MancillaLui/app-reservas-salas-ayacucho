@@ -1,0 +1,29 @@
+name: Worker periódico
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '2-57/5 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: worker-operacion
+  cancel-in-progress: false
+jobs:
+  procesar:
+    # Enable only after migrations and production secrets have been configured.
+    if: vars.WORKER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: production
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      DATABASE_SSL: require
+      DATABASE_SSL_CA_FILE: certs/supabase-prod-ca-2021.crt
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run worker -- --once

@@ -5,7 +5,7 @@ test('músico encuentra pestañas e instrucciones sin consultar administración'
  const f=await preparar(page,'CLIENTE');await page.goto('/cliente/reservas');
  await expect(page.getByRole('button',{name:'Próximas',exact:true})).toHaveAttribute('aria-pressed','true');
  await page.getByRole('button',{name:'Pendientes de pago',exact:true}).click();await expect(page.getByRole('heading',{name:'No hay coincidencias'})).toBeVisible();
- await page.goto('/cliente/ayuda');await expect(page.getByRole('heading',{name:'ENSAYA, paso a paso'})).toBeVisible();await expect(page.getByText('¿Cómo reservo una sala?',{exact:true})).toBeVisible();
+ await page.goto('/cliente/ayuda');await expect(page.getByRole('heading',{name:'EnsayaYa, paso a paso'})).toBeVisible();await expect(page.getByText('¿Cómo reservo una sala?',{exact:true})).toBeVisible();
  expect(f.pedidos.some(x=>x.path.startsWith('admin/'))).toBe(false);
 });
 
@@ -13,7 +13,7 @@ test('agenda diaria conserva listado y filtros sobre las reservas devueltas',asy
  await preparar(page,'ADMIN');await page.goto('/admin/reservas');await expect(page.getByRole('button',{name:'Agenda diaria',exact:true})).toHaveAttribute('aria-pressed','true');
  await expect(page.getByText('Sin ensayos activos para esta fecha y filtros.',{exact:true})).toBeVisible();
  await page.getByRole('button',{name:'Listado',exact:true}).click();await expect(page.getByRole('link',{name:'Ver detalle',exact:true})).toBeVisible();
- await page.route('**/api/v1/admin/reservas',r=>r.fulfill({json:[{id:'noche',sala_id:'sala-noche',sala_nombre:'Sala nocturna',inicio:'2030-01-01T23:00:00-05:00',fin:'2030-01-02T01:00:00-05:00',estado:'CONFIRMADA',total_centimos:6000}]}));await page.reload();await page.getByLabel('Fecha del ensayo').fill('2030-01-02');await expect(page.locator('.agenda-evento')).toHaveCount(1);await page.getByLabel('Fecha del ensayo').fill('2030-01-03');await expect(page.locator('.agenda-evento')).toHaveCount(0);
+ await page.route('**/api/v1/admin/reservas?*',r=>r.fulfill({json:{items:[{id:'noche',sala_id:'sala-noche',sala_nombre:'Sala nocturna',inicio:'2030-01-01T23:00:00-05:00',fin:'2030-01-02T01:00:00-05:00',estado:'CONFIRMADA',total_centimos:6000}],nextCursor:null}}));await page.reload();await page.getByLabel('Fecha del ensayo').fill('2030-01-02');await expect(page.locator('.agenda-evento')).toHaveCount(1);await page.getByLabel('Fecha del ensayo').fill('2030-01-03');await expect(page.locator('.agenda-evento')).toHaveCount(0);
  await page.goto('/admin/ayuda');await expect(page.getByText('¿Los indicadores son totales del negocio?',{exact:true})).toBeVisible();
 });
 

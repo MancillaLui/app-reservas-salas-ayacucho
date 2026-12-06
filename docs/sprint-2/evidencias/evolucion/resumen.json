@@ -1,0 +1,127 @@
+{
+  "alcance": "Evolución académica local; PostgreSQL temporal. Escenarios privados de navegador con fixtures, no Supabase Auth real. Pagos y mensajes simulados.",
+  "navegador": {
+    "startTime": "2026-12-05T03:46:29.578Z",
+    "duration": 100977.607,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "jest": {
+    "aprobadas": 109,
+    "suites": 8,
+    "fallidas": 0,
+    "procedencia": "Salida observada de npm run test:verify, última ejecución completa; no reporte Jest JSON."
+  },
+  "cobertura_backend_contratos": {
+    "lines": {
+      "total": 405,
+      "covered": 403,
+      "skipped": 0,
+      "pct": 99.5
+    },
+    "statements": {
+      "total": 520,
+      "covered": 512,
+      "skipped": 0,
+      "pct": 98.46
+    },
+    "functions": {
+      "total": 117,
+      "covered": 115,
+      "skipped": 0,
+      "pct": 98.29
+    },
+    "branches": {
+      "total": 257,
+      "covered": 237,
+      "skipped": 0,
+      "pct": 92.21
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "openapi": {
+    "valido": true,
+    "version": "3.0.3",
+    "operaciones": 28,
+    "fecha": "2026-12-05T03:37:11.120Z"
+  },
+  "fuentes_sha256": {
+    "test-results/browser.json": "c1c492c4dd08ebe19ffa193713006c5761636570a46b3251157ed9370b54a0fb",
+    "coverage/complete/coverage-summary.json": "0dd04f731633777ffe2b3627bca894c790438558b1f9f787c625eb7abe39399a",
+    "test-results/openapi.json": "acc805dd8c22fd019cd755e000f1426d1e2c44b03653002fcf2e74ba1863039d"
+  },
+  "capturas": [
+    {
+      "archivo": "evolucion-reportes-1365.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "858af50eb511ad16a91c0f05e8fafa88fd58dd5d0a27819703529336615eb21f"
+    },
+    {
+      "archivo": "evolucion-reportes-390.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "0ee061ee646b85a502dbd6b4efbba8d56e4b523a7faba541f3f8f8813da93e3c"
+    },
+    {
+      "archivo": "evolucion-reportes-768.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "bb8738d1109a892b72e770605cc5b64beadb94820826c3514bf99c9c29db21b1"
+    },
+    {
+      "archivo": "evolucion-reprogramacion-1365.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "0455e39992fdcd2efbcf7336eed11571649bd2d1ccc2c768b1b778a6177bb9c0"
+    },
+    {
+      "archivo": "evolucion-reprogramacion-390.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "96ca4b7abceedd82e1f467bc0f480768867c849fe48e29f24463773de161dd5c"
+    },
+    {
+      "archivo": "evolucion-reprogramacion-768.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "c1128d8d3d24ea7f9b7b7d6ca256e8fddc42d17f8a66e8cec999753bc29b4fbb"
+    },
+    {
+      "archivo": "evolucion-sala-1365.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "2f8b19ca139546284086a2b01c05fdefd712b476909e3d91bd82528b377208bc"
+    },
+    {
+      "archivo": "evolucion-sala-390.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "dc5fdb1e9c2cb6bf6a5f18e626e23a0e1ac6ba6a4ff84e24f819ec9fc031acb0"
+    },
+    {
+      "archivo": "evolucion-sala-768.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "b02a7ff51b2bac94038b6bebe182c0c4a4029e727e8edea4512114f0090089ad"
+    },
+    {
+      "archivo": "inicio-1365.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "ef97bd6d1c858f081e6f992323278ebecb4d934d19c1b214c4f25ba4e73926e3"
+    },
+    {
+      "archivo": "cliente-1365.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "d7c5159748ed317cc3c27fc7a85e7e494e0ae634d0a20126534eeef9a5cfdc68"
+    },
+    {
+      "archivo": "admin-1365.png",
+      "procedencia": "Playwright con fixtures controlados",
+      "sha256": "7a1e0b764c60fc877a2d100792cafb00dc69b160ec0b6ebcf6f7a629cbdb35ab"
+    }
+  ],
+  "limites": [
+    "No se aplicaron migraciones a Supabase.",
+    "No se repitió k6 ni se acredita 99,9 % de disponibilidad.",
+    "Contraste automatizado y teclado no equivalen a una auditoría de accesibilidad completa."
+  ]
+}

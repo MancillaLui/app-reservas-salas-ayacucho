@@ -1,3 +1,6 @@
+import {consultarPagina} from '../../../infraestructura/persistencia/paginacion';
+import type {ConsultaPagina} from '../../../../compartido/contratos/tipos';
+import {bloquearRecursos,bloquearReserva} from '../../../infraestructura/persistencia/bloqueos';
 import { randomUUID } from 'node:crypto';
 import type { PoolClient } from 'pg';
 import type { Database } from '../../../infraestructura/persistencia/database';
@@ -9,7 +12,8 @@ import type { CrearReserva, ReservaRepository } from '../dominio/puertos';
 
 export const normalizar = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 export async function leerReserva(client: PoolClient, id: string): Promise<Reserva> {
-  const { rows } = await client.query(`SELECT r.*,s.nombre AS sala_nombre,
+  const { rows } = await client.query(`SELECT r.*,CASE WHEN r.estado='PENDIENTE' AND r.vence_en<=now() THEN 'EXPIRADA' ELSE r.estado END AS estado,s.nombre AS sala_nombre,
+    coalesce((SELECT jsonb_agg(to_jsonb(h) - 'reserva_id' ORDER BY h.creada_en,h.id) FROM reserva_historial h WHERE h.reserva_id=r.id),'[]'::jsonb) AS historial,
     coalesce((SELECT jsonb_agg(jsonb_build_object('equipo_id',re.equipo_id,'cantidad',re.cantidad,'precio_centimos',re.precio_centimos,'nombre',e.nombre))
     FROM reserva_equipos re JOIN equipos e ON e.id=re.equipo_id WHERE re.reserva_id=r.id),'[]'::jsonb) AS equipos
     FROM reservas r JOIN salas s ON s.id=r.sala_id WHERE r.id=$1`, [id]);
@@ -18,39 +22,57 @@ export async function leerReserva(client: PoolClient, id: string): Promise<Reser
 }
 export class PgReservaRepository implements ReservaRepository {
   constructor(private readonly db: Database) {}
+  reprogramar(actor:Actor,id:string,input:import('../../../../compartido/contratos/tipos').Reprogramacion) {
+    return this.db.transaction(async client=>{
+      await bloquearReserva(client,id);
+      await expirar(client);
+      const r=await leerReserva(client,id);puedeVer(actor,r);
+      const ahora=(await client.query('SELECT clock_timestamp() AS ahora')).rows[0].ahora.getTime();
+      exigir(r.tipo==='RESERVA'&&r.estado==='CONFIRMADA',409,'NO_REPROGRAMABLE','Solo pueden reprogramarse reservas confirmadas.');
+      exigir(Date.parse(r.inicio)>ahora,409,'ENSAYO_INICIADO','El ensayo ya comenzó.');
+      validarIntervalo(input.inicio,input.fin);
+      exigir(Date.parse(input.inicio)>ahora,400,'INTERVALO_INVALIDO','El nuevo horario debe ser futuro.');
+      exigir(Date.parse(input.fin)-Date.parse(input.inicio)===Date.parse(r.fin)-Date.parse(r.inicio),400,'DURACION_DISTINTA','Conserva la duración del ensayo.');
+      exigir(Date.parse(input.inicio)!==Date.parse(r.inicio),400,'SIN_CAMBIO','Elige un horario diferente.');
+      exigir(input.motivo.trim().length>=3&&input.motivo.trim().length<=300,400,'MOTIVO_INVALIDO','Indica un motivo de 3 a 300 caracteres.');
+      const cruce=await client.query("SELECT 1 FROM reservas WHERE id<>$1 AND sala_id=$2 AND estado IN ('PENDIENTE','PROCESANDO','CONFIRMADA') AND inicio<$4 AND fin>$3",[id,r.sala_id,input.inicio,input.fin]);
+      exigir(!cruce.rowCount,409,'SALA_OCUPADA','La sala está ocupada en el nuevo horario.');
+      for(const item of r.equipos??[]) {
+        const equipo=(await client.query('SELECT stock,nombre FROM equipos WHERE id=$1',[item.equipo_id])).rows[0];
+        const usados=await ocupado(client,item.equipo_id,input.inicio,input.fin,id);
+        exigir(equipo&&equipo.stock-usados>=item.cantidad,409,'STOCK_INSUFICIENTE','Los equipos no están disponibles en el nuevo horario.');
+      }
+      await client.query('UPDATE reservas SET inicio=$2,fin=$3 WHERE id=$1',[id,input.inicio,input.fin]);
+      await client.query('INSERT INTO reserva_historial(id,reserva_id,actor_id,inicio_anterior,fin_anterior,inicio_nuevo,fin_nuevo,motivo) VALUES($1,$2,$3,$4,$5,$6,$7,$8)',[randomUUID(),id,actor.id,r.inicio,r.fin,input.inicio,input.fin,input.motivo.trim()]);
+      return leerReserva(client,id);
+    });
+  }
   async crear(actor: Actor, input: CrearReserva) {
     return this.db.transaction(async client => {
+      await bloquearRecursos(client,['sala:'+input.salaId]);
       await expirar(client);
-      validarIntervalo(input.inicio,input.fin); validarEquipos(input.equipos);
+      validarIntervalo(input.inicio,input.fin); validarEquipos(input.equipos);exigir(input.equipos.length===0,400,'ALQUILER_SEPARADO','Los instrumentos se alquilan por separado.');
       const sala = (await client.query('SELECT * FROM salas WHERE id=$1 AND activo=true',[input.salaId])).rows[0];
       exigir(sala,404,'SALA_NO_ENCONTRADA','Sala no disponible.');
       const cruce = await client.query("SELECT 1 FROM reservas WHERE sala_id=$1 AND estado IN ('PENDIENTE','PROCESANDO','CONFIRMADA') AND inicio<$3 AND fin>$2",[input.salaId,input.inicio,input.fin]);
       exigir(!cruce.rowCount,409,'SALA_OCUPADA','La sala está reservada o bloqueada en ese horario.');
-      const extras: {equipoId:string;cantidad:number;precio_centimos:number}[] = [];
-      for (const item of input.equipos) {
-        const equipo = (await client.query('SELECT * FROM equipos WHERE id=$1 AND activo=true',[item.equipoId])).rows[0];
-        exigir(equipo,404,'EQUIPO_NO_ENCONTRADO','Equipo no disponible.');
-        const usados = await ocupado(client,item.equipoId,input.inicio,input.fin);
-        exigir(equipo.stock-usados>=item.cantidad,409,'STOCK_INSUFICIENTE',`Stock insuficiente de ${equipo.nombre}.`);
-        extras.push({...item,precio_centimos:equipo.precio_centimos});
-      }
-      const total = calcularTotal(input.inicio,input.fin,sala.precio_centimos,extras);
+      const total = calcularTotal(input.inicio,input.fin,sala.precio_centimos,[]);
       const id = randomUUID();
       await client.query("INSERT INTO reservas(id,cliente_id,sala_id,inicio,fin,estado,total_centimos,vence_en) VALUES($1,$2,$3,$4,$5,'PENDIENTE',$6,now()+interval '10 minutes')",[id,actor.id,input.salaId,input.inicio,input.fin,total]);
-      for (const item of extras) await client.query('INSERT INTO reserva_equipos VALUES($1,$2,$3,$4)',[id,item.equipoId,item.cantidad,item.precio_centimos]);
       return leerReserva(client,id);
     });
   }
+  pagina(actor:Actor,q:ConsultaPagina){return consultarPagina<Reserva>(this.db,"SELECT r.*,CASE WHEN r.estado='PENDIENTE' AND r.vence_en<=now() THEN 'EXPIRADA' ELSE r.estado END AS estado,s.nombre AS sala_nombre FROM reservas r JOIN salas s ON s.id=r.sala_id",'r','inicio',actor,q);}
   async listar(actor: Actor): Promise<Reserva[]> {
     return this.db.transaction(async client => {
-      await expirar(client);
       const { rows } = await client.query("SELECT r.*,s.nombre AS sala_nombre FROM reservas r JOIN salas s ON s.id=r.sala_id WHERE r.tipo='RESERVA' AND ($1='ADMIN' OR r.cliente_id=$2) ORDER BY r.inicio DESC LIMIT 200",[actor.role,actor.id]);
       return normalizar(rows);
     });
   }
-  obtener(id: string) { return this.db.transaction(async c => { await expirar(c); return leerReserva(c,id); }); }
+  obtener(id: string) { return this.db.transaction(async c => { return leerReserva(c,id); }); }
   cancelar(actor: Actor,id: string,motivo: string) {
     return this.db.transaction(async client => {
+      await bloquearReserva(client,id);
       await expirar(client);
       const reserva = await leerReserva(client,id); validarCancelacion(actor,reserva);
       await client.query("UPDATE reservas SET estado='CANCELADA',vence_en=NULL,motivo=$2 WHERE id=$1",[id,motivo]);
@@ -61,6 +83,7 @@ export class PgReservaRepository implements ReservaRepository {
   }
   iniciarPago(actor: Actor,id: string,clave: string) {
     return this.db.transaction(async client => {
+      await bloquearReserva(client,id);
       await expirar(client);
       const reserva = await leerReserva(client,id); puedeVer(actor,reserva);
       exigir(reserva.tipo==='RESERVA',400,'TIPO_INVALIDO','No se puede pagar un bloqueo.');
@@ -79,6 +102,7 @@ export class PgReservaRepository implements ReservaRepository {
   }
   terminarPago(id: string,pagoId: string,aprobado: boolean,referencia: string,mensaje:EscenarioMensaje='normal') {
     return this.db.transaction(async client => {
+      await bloquearReserva(client,id);
       const pago = (await client.query('SELECT * FROM pagos WHERE id=$1 AND reserva_id=$2',[pagoId,id])).rows[0];
       exigir(pago && ['PROCESANDO','INCIERTO'].includes(pago.estado),409,'ESTADO_INVALIDO','El intento ya fue resuelto.');
       const reserva = await leerReserva(client,id);

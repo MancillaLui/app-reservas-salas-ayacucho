@@ -1,0 +1,32 @@
+# Operación, instalación y publicación
+
+## Entornos y límites
+
+Operación utiliza Supabase gestionado. Pruebas y carga utilizan el proyecto Docker local `ensayaya-e2e`, sin enlace al proyecto remoto. No ejecutar simultáneamente E2E y carga: cada runner restablece esa base local. Integración usa PostgreSQL temporal independiente. Restauración crea un contenedor efímero con nombres origen_test y destino_test y lo elimina al finalizar.
+
+Node 24 y `npm ci` instalan versiones del lockfile. Operación requiere `.env.local` a partir de `.env.example`, TLS verificado y rol ADMIN asignado por SQL autorizado. No proyectar ni versionar credenciales. Consultar [README](../../README.md) para comandos.
+
+## Worker
+
+`npm run worker:once` procesa un lote, escribe heartbeat y termina con código significativo y timeout de 55 s. `npm run worker` conserva el modo continuo local. Outbox reclama filas con SKIP LOCKED; dos workers no reclaman el mismo lote. `/api/v1/admin/operacion` requiere ADMIN y devuelve heartbeat y estado del pool de esa instancia, sin credenciales.
+
+GitHub Actions programa el worker cada cinco minutos con `concurrency` y timeout. Solo se activa al establecer `WORKER_ENABLED=true` después de desplegar migraciones y configurar `DATABASE_URL` en el entorno production. Una programación de GitHub puede retrasarse o no ejecutarse; no se promete entrega puntual ni SLA. La disponibilidad ignora pendientes vencidas independientemente del scheduler.
+
+## Publicación de la misma compilación
+
+1. CI valida el SHA de main: tipos, OpenAPI, Jest/PostgreSQL, interfaz, E2E/Supabase local, carga breve y restauración. Reportes disponibles como artefactos.
+2. El workflow manual publicar exige éxito de CI para ese SHA. Compila una vez con claves públicas y ASSET_PREFIX del entorno de producción. BUILD_ID es el SHA.
+3. Empaqueta web y assets desde la misma carpeta `.next`. La CDN recibe exclusivamente estáticos; nunca `.next/server`, configuración privada ni `.env`. Publica archivos tar.gz y manifest con hashes en una release identificada por SHA.
+4. Antes de migrar operación, pg_dump PostgreSQL 17 verifica TLS y produce un backup cifrado AES-256-GCM. Solo el archivo cifrado se guarda como artefacto durante siete días. Conservar BACKUP_ENCRYPTION_KEY de 32 bytes base64 fuera del repositorio. Formato: cabecera ENSAYAYA1, IV de 12 bytes, tag de 16 bytes y ciphertext.
+5. Migrador serializado con bloqueo de sesión, checksum y transacción por archivo. Un fallo impide desplegar. Las migraciones son aditivas para mantener operable la revisión anterior; no automatizar reversión destructiva.
+6. Configurar ambos servicios Render gratuitos con autodespliegue desactivado. El workflow actualiza RELEASE_SHA y despliega CDN primero. Descarga y verifica los hashes de la release, después despliega web y comprueba HTTP/DNS/HTTPS.
+
+Variables GitHub production: `ASSET_PREFIX`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `DEPLOY_URL`, `RENDER_CDN_SERVICE`, `RENDER_WEB_SERVICE`. Secretos: `DATABASE_URL`, `RENDER_API_KEY`, `BACKUP_ENCRYPTION_KEY`. El token de Render se guarda únicamente como secreto. Render necesita RELEASE_SHA en ambos servicios, ASSET_PREFIX y conexión privada en web. No crear servicios que tengan un plan distinto de free/static.
+
+El servicio web gratuito puede suspenderse. CDN cubre JS/CSS bajo `/_next/static`, con caché inmutable de archivos versionados. `assetPrefix` no cambia automáticamente las URLs de public. El script verificar registra cabeceras reales y no interpreta la ausencia de una cabecera HIT como acierto demostrado.
+
+## Recuperación y estado real
+
+`npm run db:restore:test` compara cantidades y hashes de siete grupos de datos tras restaurar 100.000 reservas y 10.000 alquileres sintéticos. El tiempo técnico medido no constituye RTO/RPO de operación.
+
+La infraestructura y los workflows preparados no equivalen a un despliegue ejecutado. El estado comprobado se registra en [matriz](MATRIZ.md) y en los manifests de evidencia. Las validaciones con participantes, la exposición oral y el uptime mensual requieren observación humana o tiempo adicional.

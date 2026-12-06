@@ -2,8 +2,9 @@ import { NextRequest,NextResponse } from 'next/server';
 import { ZodError,z } from 'zod';
 import { servicios } from '../../../../servidor/composicion';
 import { AppError,exigir } from '../../../../compartido/dominio/errores';
-import { intervalo,reservaSchema,recursoSchema,pagoSchema,motivoSchema,bloqueoSchema,uuid } from '../../../../servidor/modulos/reservas/presentacion/schemas';
+import { intervalo,reservaSchema,recursoSchema,pagoSchema,motivoSchema,bloqueoSchema,reprogramacionSchema,reporteSchema,paginaReservas,paginaAlquileres,uuid } from '../../../../servidor/modulos/reservas/presentacion/schemas';
 import { openapi } from '../../../../servidor/documentacion/openapi';
+import {solicitudAlquilerSchema,accionAlquilerSchema,observacionesSchema} from '../../../../servidor/modulos/alquileres/presentacion/schemas';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
 async function body(req:NextRequest) {
@@ -30,15 +31,22 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       const input=z.object({salaId:uuid,fecha:z.iso.date()}).strict().parse(Object.fromEntries(req.nextUrl.searchParams));
       return ok(await s.catalogo.calendario(input.salaId,input.fecha));
     }
+    if(method==='GET'&&path==='instrumentos')return ok(await s.alquileres.instrumentos());
+    if(method==='GET'&&path==='instrumentos/disponibilidad'){const i=intervalo.parse(Object.fromEntries(req.nextUrl.searchParams));return ok(await s.alquileres.disponibilidad(i.inicio,i.fin));}
     const actor=await s.usuarios.autenticar(req.headers.get('authorization'));
     if(method==='GET'&&path==='yo') return ok(actor);
+    if(path==='alquileres'&&method==='GET')return ok(await s.alquileres.pagina(actor,paginaAlquileres.parse(Object.fromEntries(req.nextUrl.searchParams))));
+    if(path==='alquileres'&&method==='POST')return ok(await s.alquileres.crear(actor,solicitudAlquilerSchema.parse(await body(req))),201);
+    if(ruta[0]==='alquileres'&&ruta.length===2&&method==='GET')return ok(await s.alquileres.obtener(actor,uuid.parse(ruta[1])));
+    if(ruta[0]==='alquileres'&&ruta.length===3&&ruta[2]==='cancelar'&&method==='POST')return ok(await s.alquileres.actuar(actor,uuid.parse(ruta[1]),'cancelar',observacionesSchema.parse(await body(req)).observaciones));
     if(path==='reservas') {
-      if(method==='GET') return ok(await s.reservas.listar(actor));
+      if(method==='GET') return ok(await s.reservas.pagina(actor,paginaReservas.parse(Object.fromEntries(req.nextUrl.searchParams))));
       if(method==='POST') return ok(await s.reservas.crear(actor,reservaSchema.parse(await body(req))),201);
     }
     if(ruta[0]==='reservas'&&ruta[1]) {
       const id=uuid.parse(ruta[1]);
       if(ruta.length===2&&method==='GET') return ok(await s.reservas.obtener(actor,id));
+      if(ruta.length===3&&ruta[2]==='reprogramacion'&&method==='POST') return ok(await s.reservas.reprogramar(actor,id,reprogramacionSchema.parse(await body(req))));
       if(ruta.length===3&&ruta[2]==='cancelacion'&&method==='POST') return ok(await s.reservas.cancelar(actor,id,motivoSchema.parse(await body(req)).motivo));
       if(ruta.length===3&&ruta[2]==='pago'&&method==='POST') {
         const clave=z.string().min(8).max(120).parse(req.headers.get('idempotency-key'));
@@ -48,6 +56,13 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
     }
     if(ruta[0]==='admin') {
       exigir(actor.role==='ADMIN',403,'PROHIBIDO','Se requiere administrador.');
+      if(path==='admin/operacion'&&method==='GET') {
+        const worker=(await s.db.query('SELECT ultimo_inicio,ultimo_exito,tareas FROM operacion_worker WHERE nombre=$1',['principal'])).rows[0]??null;
+        return ok({worker,pool:{total:s.db.pool.totalCount,libres:s.db.pool.idleCount,esperando:s.db.pool.waitingCount,maximo:10},fecha:new Date().toISOString()});
+      }
+      if(path==='admin/alquileres'&&method==='GET')return ok(await s.alquileres.pagina(actor,paginaAlquileres.parse(Object.fromEntries(req.nextUrl.searchParams))));
+      if(ruta[1]==='alquileres'&&ruta.length===4&&method==='POST')return ok(await s.alquileres.actuar(actor,uuid.parse(ruta[2]),accionAlquilerSchema.parse(ruta[3]),observacionesSchema.parse(await body(req)).observaciones));
+      if(path==='admin/reportes'&&method==='GET') {const input=reporteSchema.parse(Object.fromEntries(req.nextUrl.searchParams));return ok(await s.admin.reportes(actor,input.desde,input.hasta));}
       if(ruta[1]==='salas'||ruta[1]==='equipos') {
         const tipo=ruta[1];
         if(ruta.length===2&&method==='GET') return ok(await s.catalogo.listar(tipo,undefined,true));
@@ -58,7 +73,7 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
           if(method==='DELETE') { await s.catalogo.eliminar(actor,tipo,id); return new NextResponse(null,{status:204}); }
         }
       }
-      if(path==='admin/reservas'&&method==='GET') return ok(await s.reservas.listar(actor));
+      if(path==='admin/reservas'&&method==='GET') return ok(await s.reservas.pagina(actor,paginaReservas.parse(Object.fromEntries(req.nextUrl.searchParams))));
       if(path==='admin/bloqueos'&&method==='GET') return ok(await s.admin.bloqueos(actor));
       if(path==='admin/bloqueos'&&method==='POST') return ok(await s.admin.crearBloqueo(actor,bloqueoSchema.parse(await body(req))),201);
       if(ruta[1]==='bloqueos'&&ruta.length===3&&method==='DELETE') { await s.admin.desbloquear(actor,uuid.parse(ruta[2])); return new NextResponse(null,{status:204}); }

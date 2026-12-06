@@ -1,0 +1,76 @@
+import {randomUUID} from 'node:crypto';
+import {Database} from '../../src/servidor/infraestructura/persistencia/database';
+import {bloquearRecursos} from '../../src/servidor/infraestructura/persistencia/bloqueos';
+import {crearServicios} from '../../src/servidor/composicion';
+import {tick} from '../../src/servidor/infraestructura/tareas/worker';
+import {esquemaPruebas} from './esquema';
+import {paginaReservas,paginaAlquileres} from '../../src/servidor/modulos/reservas/presentacion/schemas';
+import type {Actor} from '../../src/compartido/contratos/tipos';
+let db:Database;
+const cliente:Actor={id:'30000000-0000-4000-8000-000000000001',role:'CLIENTE'};
+const otro:Actor={id:'30000000-0000-4000-8000-000000000002',role:'CLIENTE'};
+const sala='10000000-0000-4000-8000-000000000001';
+const segunda='10000000-0000-4000-8000-000000000002';
+beforeAll(async()=>{const url=process.env.TEST_DATABASE_URL;if(!url||!new URL(url).pathname.endsWith('_test'))throw new Error('Base _test requerida');db=new Database(url,process.env.TEST_DATABASE_SSL);await esquemaPruebas(db);});
+afterAll(async()=>{await db.pool.end();});
+beforeEach(async()=>{
+ await db.query('TRUNCATE alquiler_historial,alquiler_items,alquileres,reserva_historial,notificaciones,pagos,reserva_equipos,reservas,equipos,salas,perfiles CASCADE');
+ for(const a of [cliente,otro])await db.query('INSERT INTO perfiles(id) VALUES($1)',[a.id]);
+ await db.query("INSERT INTO salas(id,nombre,precio_centimos) VALUES($1,'Principal',2000),($2,'Segunda',2500)",[sala,segunda]);
+});
+function entrada(salaId=sala){const t=Date.now()+3*86400000;return {salaId,inicio:new Date(t).toISOString(),fin:new Date(t+3600000).toISOString(),equipos:[]};}
+test('dos instancias asignan una sola sala e idempotencia evita duplicar el pago',async()=>{
+ const a=crearServicios(db),b=crearServicios(db),input=entrada();
+ const rs=await Promise.allSettled([a.reservas.crear(cliente,input),b.reservas.crear(otro,input)]);
+ expect(rs.filter(r=>r.status==='fulfilled')).toHaveLength(1);
+ const reserva=rs.find(r=>r.status==='fulfilled')! as PromiseFulfilledResult<{id:string;cliente_id:string}>;
+ const actor=reserva.value.cliente_id===cliente.id?cliente:otro;
+ await Promise.allSettled([a.reservas.pagar(actor,reserva.value.id,'misma-clave','aprobado','normal'),b.reservas.pagar(actor,reserva.value.id,'misma-clave','aprobado','normal')]);
+ expect((await db.query('SELECT count(*)::int AS n FROM pagos')).rows[0].n).toBe(1);
+ await Promise.all([tick(db),tick(db)]);
+ expect((await db.query('SELECT estado,intentos FROM notificaciones')).rows).toEqual([{estado:'ENVIADA',intentos:1}]);
+});
+test('bloquear una sala no bloquea asignaciones independientes',async()=>{
+ const lock=await db.pool.connect();await lock.query('BEGIN');
+ try{
+  await bloquearRecursos(lock,['sala:'+sala]);
+  const result=await crearServicios(db).reservas.crear(cliente,entrada(segunda));
+  expect(result.estado).toBe('PENDIENTE');
+ }finally{await lock.query('ROLLBACK');lock.release();}
+});
+test('paginación estable sin duplicados, con permisos y filtros antes del límite',async()=>{
+ await db.query("INSERT INTO reservas(id,cliente_id,sala_id,inicio,fin,estado,total_centimos,creada_en) SELECT gen_random_uuid(),$1,$2,now()-g*interval '2 hours',now()-g*interval '2 hours'+interval '1 hour','CANCELADA',2000,'2026-01-01 00:00:00.123456+00' FROM generate_series(1,31) g",[cliente.id,sala]);
+ const s=crearServicios(db),first=await s.reservas.pagina(cliente,{limit:25,estado:'CANCELADA',salaId:sala,desde:'2000-01-01',hasta:'2099-01-01'});
+ expect(first.items).toHaveLength(25);expect(first.nextCursor).not.toBeNull();
+ const second=await s.reservas.pagina(cliente,{limit:25,cursor:first.nextCursor!});
+ expect(second.items).toHaveLength(6);expect(second.nextCursor).toBeNull();
+ expect(new Set([...first.items,...second.items].map(x=>x.id)).size).toBe(31);
+ expect((await s.reservas.pagina(otro,{})).items).toEqual([]);
+ await expect(s.reservas.pagina(cliente,{cursor:'invalid'})).rejects.toMatchObject({status:400});
+ await expect(s.reservas.pagina(cliente,{cursor:Buffer.from(JSON.stringify({fecha:'invalid',id:randomUUID()})).toString('base64url')})).rejects.toMatchObject({status:400});
+ expect(paginaReservas.safeParse({limit:101}).success).toBe(false);
+ expect(paginaReservas.safeParse({desde:'2026-02-02',hasta:'2026-01-01'}).success).toBe(false);
+ expect(paginaAlquileres.safeParse({salaId:sala}).success).toBe(false);
+ expect(paginaAlquileres.safeParse({desde:'2026-01-01',hasta:'2026-02-02'}).success).toBe(true);
+});
+test('NOTIFY invalida catálogos de dos instancias antes de vencer el TTL',async()=>{
+ const a=crearServicios(db,true),b=crearServicios(db,true);
+ try{
+  await new Promise(r=>setTimeout(r,100));
+  await Promise.all([a.catalogo.listar('salas'),b.catalogo.listar('salas')]);
+  await db.query('UPDATE salas SET precio_centimos=3333 WHERE id=$1',[sala]);
+  let precio=0;
+  for(let n=0;n<30;n++){precio=(await b.catalogo.listar('salas')).find(x=>x.id===sala)!.precio_centimos;if(precio===3333)break;await new Promise(r=>setTimeout(r,20));}
+  expect(precio).toBe(3333);
+  expect((await a.catalogo.listar('salas')).find(x=>x.id===sala)!.precio_centimos).toBe(3333);
+ }finally{a.detenerCache();b.detenerCache();}
+});
+
+test('bloqueos normalizan UUID en mayúsculas y vencimientos lógicos no esperan al worker',async()=>{
+ const id='ABCDEFAB-0000-4000-8000-000000000001';await db.query("INSERT INTO salas(id,nombre,precio_centimos) VALUES($1,'Mayúsculas',2000)",[id]);
+ const a=crearServicios(db),b=crearServicios(db),i=entrada(id);
+ const rs=await Promise.allSettled([a.reservas.crear(cliente,i),b.reservas.crear(otro,{...i,salaId:id.toLowerCase()})]);expect(rs.filter(x=>x.status==='fulfilled')).toHaveLength(1);
+ const row=(await db.query('SELECT id FROM reservas')).rows[0];await db.query("UPDATE reservas SET vence_en=now()-interval '1 minute' WHERE id=$1",[row.id]);
+ expect((await a.reservas.pagina({...cliente,role:'ADMIN'},{estado:'ACTIVAS',orden:'proximas'})).items).toHaveLength(0);
+ expect((await a.reservas.pagina({...cliente,role:'ADMIN'},{estado:'EXPIRADA'})).items[0].estado).toBe('EXPIRADA');
+});

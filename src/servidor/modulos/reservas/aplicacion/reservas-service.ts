@@ -1,12 +1,15 @@
+import type {ConsultaPagina} from '../../../../compartido/contratos/tipos';
 import type { Actor, EscenarioMensaje, EscenarioPago } from '../../../../compartido/contratos/tipos';
-import { AppError } from '../../../../compartido/dominio/errores';
+import { AppError,exigir } from '../../../../compartido/dominio/errores';
 import { puedeVer, validarEquipos, validarIntervalo } from '../dominio/reglas';
 import type { CrearReserva, MensajeriaPort, PagoPort, ReservaRepository } from '../dominio/puertos';
 
 export class ReservasService {
   constructor(private readonly repo: ReservaRepository, private readonly pagos: PagoPort, private readonly mensajes: MensajeriaPort) {}
-  crear(actor: Actor, input: CrearReserva) { validarIntervalo(input.inicio, input.fin); validarEquipos(input.equipos); return this.repo.crear(actor, input); }
+  crear(actor: Actor, input: CrearReserva) { validarIntervalo(input.inicio, input.fin); validarEquipos(input.equipos); exigir(input.equipos.length===0,400,'ALQUILER_SEPARADO','Los instrumentos se alquilan por separado para uso externo.'); return this.repo.crear(actor, input); }
+ pagina(actor:Actor,q:ConsultaPagina){return this.repo.pagina(actor,q);}
   listar(actor: Actor) { return this.repo.listar(actor); }
+  reprogramar(actor:Actor,id:string,input:import('../../../../compartido/contratos/tipos').Reprogramacion) { validarIntervalo(input.inicio,input.fin);return this.repo.reprogramar(actor,id,input); }
   async obtener(actor: Actor, id: string) { const reserva = await this.repo.obtener(id); puedeVer(actor, reserva); return reserva; }
   cancelar(actor: Actor, id: string, motivo: string) { return this.repo.cancelar(actor, id, motivo); }
   async pagar(actor: Actor, id: string, clave: string, escenario: EscenarioPago, mensaje: EscenarioMensaje) {

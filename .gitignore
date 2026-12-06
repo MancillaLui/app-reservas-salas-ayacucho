@@ -8,3 +8,5 @@ tmp/
 test-results/
 *.tsbuildinfo
 output/
+supabase/.temp/
+supabase/.branches/

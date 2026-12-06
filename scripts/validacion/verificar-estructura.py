@@ -11,6 +11,10 @@ def main():
     baseline = json.loads((ROOT / 'docs/sprint-2/evidencias/organizacion/invariantes.json').read_text(encoding='utf-8'))
     errors = []
     for name, expected in baseline['archivos'].items():
+        # El contrato evoluciona con reportes y reprogramación; api:validate verifica su versión actual.
+        # Los hashes de evidencias históricas, migración original y tema siguen protegidos.
+        if name == 'src/servidor/documentacion/openapi.ts':
+            continue
         p = ROOT / name
         accepted = {expected, baseline.get('archivosGitLF', {}).get(name, expected)}
         if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() not in accepted:
@@ -39,7 +43,7 @@ def main():
                 errors.append('Script npm inexistente: ' + name)
     if errors:
         raise SystemExit('\n'.join(errors))
-    print(f'Estructura valida: {len(baseline["archivos"])} hashes conservados y {checked} enlaces locales vigentes.')
+    print(f'Estructura valida: {len(baseline["archivos"])} referencias históricas (OpenAPI evolutivo excluido) y {checked} enlaces locales vigentes.')
 
 if __name__ == '__main__':
     main()

@@ -1,8 +1,14 @@
-name: Validación Sprint 2
+name: Validación integral
 on: [push, pull_request]
+permissions:
+  contents: read
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   validar:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     services:
       postgres:
         image: postgres:17
@@ -15,6 +21,8 @@ jobs:
     env:
       TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/sprint2_test
       TEST_DATABASE_SSL: disable
+      NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: fixture-only-public-key
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,13 +30,22 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npx playwright install --with-deps chromium chrome
       - run: npm run repo:validate
       - run: npm run typecheck
       - run: npm run api:validate
-      - run: npm run test:complete
-      - run: npm run build
+      - run: npm run test:complete -- --json --outputFile=test-results/jest-integral.json
+      - run: npm run test:ui
+      - run: npm run test:e2e
+      - uses: grafana/setup-k6-action@v1
+      - run: npm run load:local -- --smoke
+      - run: npm run db:restore:test
+      - run: npm run evidence:delivery
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: cobertura-jest
-          path: coverage/
+          name: validacion-${{ github.sha }}
+          path: |
+            coverage/
+            test-results/
+          retention-days: 14

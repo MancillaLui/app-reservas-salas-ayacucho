@@ -1,0 +1,52 @@
+name: Publicar compilación aprobada
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publicar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_SHA: ${{ github.sha }}
+      ASSET_PREFIX: ${{ vars.ASSET_PREFIX }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Exigir CI de esta revisión
+        run: |
+          STATUS=$(gh run list --workflow validacion.yml --commit "$RELEASE_SHA" --json conclusion --jq '.[0].conclusion')
+          test "$STATUS" = success
+          test -n "$ASSET_PREFIX"
+          test -n "$NEXT_PUBLIC_SUPABASE_URL"
+          test -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY"
+      - run: npm ci
+      - run: npm run build
+      - run: npm run release:package
+      - name: Publicar los dos paquetes de la misma compilación
+        run: gh release create "entrega-$RELEASE_SHA" output/release/web.tar.gz output/release/assets.tar.gz output/release/release-manifest.json --target "$RELEASE_SHA" --title "EnsayaYa $RELEASE_SHA" --notes "Compilación aprobada por CI. Pago y mensajería simulados."
+      - name: Desplegar primero CDN y luego web
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_CDN_SERVICE: ${{ vars.RENDER_CDN_SERVICE }}
+          RENDER_WEB_SERVICE: ${{ vars.RENDER_WEB_SERVICE }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_SSL: require
+          DATABASE_SSL_CA_FILE: certs/supabase-prod-ca-2021.crt
+          DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+        run: node --import tsx scripts/despliegue/publicar.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: backup-cifrado-${{ github.sha }}
+          path: output/backup/*.enc
+          retention-days: 7

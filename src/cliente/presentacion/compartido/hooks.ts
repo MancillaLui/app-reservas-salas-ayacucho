@@ -1,6 +1,16 @@
 'use client';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {api} from './api';
+import type {Pagina} from '../../../compartido/contratos/tipos';
+export function usePaginado<T>(path:string){
+  const [navegacion,setNavegacion]=useState<{path:string;cursores:string[]}>({path,cursores:['']});
+  const cursores=navegacion.path===path?navegacion.cursores:[''];
+  const cursor=cursores.at(-1)!;
+  const r=useRecurso<Pagina<T>>(path+(path.includes('?')?'&':'?')+'limit=25'+(cursor?'&cursor='+encodeURIComponent(cursor):''));
+  return {...r,datos:r.datos?.items??null,haySiguiente:!!r.datos?.nextCursor,hayAnterior:cursores.length>1,
+    siguiente:()=>{if(r.datos?.nextCursor)setNavegacion({path,cursores:[...cursores,r.datos.nextCursor]});},
+    anterior:()=>setNavegacion({path,cursores:cursores.slice(0,-1)})};
+}
 export function useRecurso<T>(path:string){
   const [datos,setDatos]=useState<T|null>(null),[cargando,setCargando]=useState(true),[error,setError]=useState('');
   const vigente=useRef(0);

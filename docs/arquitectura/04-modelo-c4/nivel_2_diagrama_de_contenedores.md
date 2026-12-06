@@ -1,25 +1,15 @@
-# C4 nivel 2 - Contenedores implementados
-
-La [reorganización de carpetas](../../sprint-2/ORGANIZACION.md) separa navegador y servidor dentro del mismo proyecto Next.js. No añade contenedores ni despliegues.
+# C4 nivel 2: contenedores vigentes
 
 ```mermaid
 flowchart TB
-    C[Cliente o administrador] --> Web[Web React - sitio público y paneles Cliente / Admin]
-    subgraph Propio[Software del proyecto]
-      API[Servidor Next.js / Node.js - API REST y contenido web]
-      W[Worker Node.js - expiración y mensajería simulada]
-    end
-    Web -->|HTTP local / JSON y Bearer| API
-    Web -->|Login email y contraseña| Auth[Supabase Auth]
-    API -->|Verifica token con getUser| Auth
-    API -->|SQL por pool de conexiones| DB[(PostgreSQL en Supabase)]
-    W -->|SQL - tareas persistidas| DB
+ Usuario[Cliente / ADMIN] --> Navegador[React en navegador]
+ Navegador -->|sesión| Auth[Supabase Auth]
+ Navegador -->|JSON + Bearer| Web[Next.js / API REST]
+ CDN[Assets estáticos de la misma compilación] --> Navegador
+ Web -->|verifica token| Auth
+ Web -->|SQL y TLS verificado| DB[(PostgreSQL gestionado)]
+ Cron[GitHub Actions programado] --> Worker[Node worker --once]
+ Worker --> DB
 ```
 
-La aplicación web y las rutas API se construyen en un proyecto Next.js. El worker es un segundo proceso del mismo repositorio, no un microservicio de negocio. En operación se usa Supabase gestionado; las pruebas automatizadas utilizan PostgreSQL temporal aislado. HTTP se limita a localhost; un despliegue público debe terminar TLS.
-
-El navegador mantiene una sesión compartida y componentes de presentación separados por rol. El detalle de rutas, guardas y componentes se documenta en [interfaces del Sprint 2](../../sprint-2/INTERFACES.md). Es una separación dentro del mismo contenedor, sin cambiar el backend ni las transacciones.
-
-El navegador accede a datos de negocio exclusivamente mediante la API. RLS y revocaciones bloquean el acceso directo a tablas. La conexión de servidor es privilegiada y la autorización se aplica en la API con rol y propiedad. Pagos y envío son simulados dentro del software propio.
-
-[Anterior: contexto](nivel_1_diagrama_de_contexto.md). [Siguiente: componentes](nivel_3_diagrama_de_componentes.md). [Vista previa conservada](../../sprint-1-referencia/04-modelo-c4/nivel_2_diagrama_de_contenedores.md).
+Web y API pertenecen al mismo monolito modular. Worker es otro proceso del repositorio. CDN entrega JS/CSS públicos de la misma compilación, sin código de servidor. El despliegue gratuito permite suspensión y ejecuciones periódicas con retraso; no acredita SLA. CI y E2E usan Supabase local en Docker y datos sintéticos. El estado real de publicación se documenta en [operación](../../entrega-integral/OPERACION.md).

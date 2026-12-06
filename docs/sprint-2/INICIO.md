@@ -1,5 +1,7 @@
 # Ejecutar el Sprint 2
 
+**Versión actual: EnsayaYa.** Consultar [sala a S/20 y alquiler externo](ENSAYAYA.md) antes de migrar el catálogo. El preview actual tiene una sala y tres instrumentos sin tarifas de alquiler publicadas; los documentos y resultados anteriores con dos salas o extras son históricos. Las tarifas externas deben configurarse por ADMIN.
+
 La [reorganización](ORGANIZACION.md) conserva los comandos de esta guía. Ejecútalos desde la raíz. Las nuevas evidencias se guardan en carpetas fechadas de `docs/sprint-2/evidencias/ejecuciones`; las existentes se conservan. `npm run repo:validate` verifica estructura, enlaces e invariantes.
 
 La aplicación usa Node.js 22 o superior, Next.js, PostgreSQL de Supabase y Supabase Auth. Pagos y mensajería son simulados y no requieren cuentas financieras. No hay contraseñas de demostración ni una vía de acceso que omita la autenticación.
@@ -76,7 +78,11 @@ npm run preview:test -- --benchmark --once
 
 El comando anterior mide 200 solicitudes HTTP de disponibilidad con 20 clientes concurrentes y escribe `test-results/http-benchmark.json`. Es una medición pequeña con Node fetch, distinta de k6 y de una prueba sobre un catálogo representativo de producción.
 
-Con esa vista activa, `npm run test:browser` verifica calendario, carrito, acceso al formulario de sesión, ancho móvil y Swagger con Chrome instalado. Guarda capturas y reporte JSON en `test-results`. Estas pruebas no completan un login real de Supabase.
+`npm run test:browser` prepara automáticamente una compilación de producción y una vista con PostgreSQL temporal en el puerto 3107, con una Sala principal a S/20 y tres instrumentos sin alquiler externo habilitado. No hace falta iniciar la web previamente. Verifica calendario, carrito, acceso al formulario de sesión, ancho móvil y Swagger con Chrome instalado. Guarda capturas y reporte JSON en `test-results`. Estas pruebas no completan un login real de Supabase.
+
+Si antes definiste `BASE_URL`, ejecuta `Remove-Item Env:BASE_URL -ErrorAction SilentlyContinue` en PowerShell para usar el entorno aislado automático. Una `BASE_URL` explícita permite probar un servidor ya iniciado, pero ese servidor debe tener el catálogo de demostración: las pruebas públicas esperan una Sala principal a S/20 y el flujo de reserva sin instrumentos. Los escenarios privados usan fixtures; las consultas públicas del entorno automático sí recorren la API y PostgreSQL reales. El inicio de sesión real se valida por separado.
+
+Regresión del 04/12/2026 (Lima): 25 pruebas de navegador aprobadas, cero fallidas y cero omitidas con PostgreSQL temporal. Se conservó la exigencia de dos salas y el importe del recorrido público; los fallos anteriores se debían a que el servidor utilizado no podía cargar el catálogo. El informe de ejecución se guarda en `test-results/browser.json`. Los fallos futuros generan capturas y trazas en `test-results/browser-artifacts`; una traza puede abrirse con `npx playwright show-trace RUTA_AL_TRACE_ZIP`. Estos resultados no acreditan acceso real a Supabase ni cambian los resultados históricos de k6. En el entorno restringido de Codex fue necesario cerrar el árbol del servidor de pruebas con permisos adicionales para completar el informe.
 
 Para verificar acceso real, ejecutar `npm run evidence:real` con la aplicación conectada a Supabase. Chrome solicitará ingreso manual de ADMIN y CLIENTE. La demostración crea una reserva futura disponible, aprueba un pago simulado y cancela la reserva al finalizar para liberar recursos. Solo usar en el entorno de demostración autorizado. Guarda capturas con correos ocultos e informe en `docs/sprint-2/evidencias/recorrido-real`; no guarda contraseñas ni sesiones. Si falla, consultar el estado en la aplicación antes de repetir para evitar reservas de prueba abandonadas.
 

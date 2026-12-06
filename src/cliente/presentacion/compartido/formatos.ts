@@ -5,8 +5,8 @@ export const localISO=(s:string)=>`${s.length===16?s+':00':s}-05:00`;
 export const manana=()=>diaLima(new Date(Date.now()+86400000));
 export function destino(role:string){return role==='ADMIN'?'/admin':'/cliente';}
 export function retornoSeguro(next:string|null,role:string){
-  if(next==='/reservar')return next;
-  if(role==='ADMIN'&&/^\/admin(?:\/(?:reservas(?:\/[a-f0-9-]{36})?|catalogo|bloqueos|pagos|comprobantes))?$/.test(next??''))return next!;
-  if(role==='CLIENTE'&&/^\/cliente(?:\/reservas(?:\/[a-f0-9-]{36})?)?$/.test(next??''))return next!;
+  if(next==='/reservar'||next==='/instrumentos')return next;
+  if(role==='ADMIN'&&/^\/admin(?:\/(?:(?:reservas|alquileres)(?:\/[a-f0-9-]{36})?|catalogo|bloqueos|pagos|comprobantes|reportes|ayuda))?$/.test(next??''))return next!;
+  if(role==='CLIENTE'&&/^\/cliente(?:\/(?:reservas|alquileres)(?:\/[a-f0-9-]{36})?)?$/.test(next??''))return next!;
   return destino(role);
 }

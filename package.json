@@ -19,7 +19,7 @@
     "test:verify": "tsx scripts/validacion/test-postgres.ts --all --coverage",
     "test:complete": "jest --config jest.all.config.cjs --runInBand --coverage",
     "preview:test": "tsx scripts/demostracion/preview-postgres.ts",
-    "test:browser": "playwright test",
+    "test:browser": "npm run build && playwright test",
     "api:validate": "tsx scripts/validacion/validar-openapi.ts",
     "evidence": "tsx scripts/entrega/evidencias.ts",
     "evidence:real": "tsx scripts/entrega/evidencia-real.ts",
@@ -27,7 +27,15 @@
     "db:migrate": "tsx scripts/base-datos/migrate.ts",
     "db:seed": "tsx scripts/base-datos/seed.ts",
     "worker": "tsx scripts/operacion/worker.ts",
-    "repo:validate": "python scripts/validacion/verificar-estructura.py"
+    "repo:validate": "python scripts/validacion/verificar-estructura.py",
+    "test:unit": "jest --runInBand",
+    "test:ui": "npm run build && playwright test",
+    "test:e2e": "tsx scripts/e2e/ejecutar.ts",
+    "worker:once": "tsx scripts/operacion/worker.ts --once",
+    "load:local": "tsx scripts/carga/local.ts",
+    "db:restore:test": "tsx scripts/base-datos/restauracion.ts",
+    "release:package": "tsx scripts/despliegue/empaquetar.ts",
+    "evidence:delivery": "tsx scripts/entrega/manifestar.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.0.0",
@@ -49,6 +57,7 @@
     "@types/react-dom": "^19.0.0",
     "embedded-postgres": "17.12.0-beta.19",
     "jest": "^30.0.0",
+    "supabase": "^3.5.0",
     "ts-jest": "^29.4.0",
     "tsx": "^4.0.0",
     "typescript": "^5.9.0"

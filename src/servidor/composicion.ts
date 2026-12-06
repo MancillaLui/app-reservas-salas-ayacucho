@@ -1,3 +1,4 @@
+import {sincronizarCatalogo} from './infraestructura/cache/sincronizacion';
 import { Database } from './infraestructura/persistencia/database';
 import { CatalogoService } from './modulos/catalogo';
 import { PgCatalogoRepository } from './modulos/catalogo/infraestructura/pg-catalogo-repository';
@@ -10,13 +11,17 @@ import { PagosService, PagoSimulado } from './modulos/pagos';
 import { UsuariosService } from './modulos/usuarios';
 import { SupabaseIdentidad } from './modulos/usuarios/infraestructura/supabase-identidad';
 import { Cache } from './infraestructura/cache/cache';
+import {AlquileresService} from './modulos/alquileres/aplicacion/alquileres-service';
+import {PgAlquilerRepository} from './modulos/alquileres/infraestructura/pg-alquiler-repository';
 import type { Recurso } from '../compartido/contratos/tipos';
-export function crearServicios(db=new Database()) {
+export function crearServicios(db=new Database(),sincronizar=false) {
   const repo=new PgReservaRepository(db);
-  return {db,catalogo:new CatalogoService(new PgCatalogoRepository(db),{salas:new Cache<Recurso[]>(),equipos:new Cache<Recurso[]>()}),
+  const caches={salas:new Cache<Recurso[]>(),equipos:new Cache<Recurso[]>()};
+  const detenerCache=sincronizar?sincronizarCatalogo(db,caches):()=>{};
+  return {db,detenerCache,alquileres:new AlquileresService(new PgAlquilerRepository(db)),catalogo:new CatalogoService(new PgCatalogoRepository(db),caches),
     reservas:new ReservasService(repo,new PagosService(new PagoSimulado()),new MensajeriaSimulada(db)),
     usuarios:new UsuariosService(new SupabaseIdentidad(db)),admin:new AdministracionService(new AdministracionReservas(db,repo))};
 }
 type Servicios=ReturnType<typeof crearServicios>;
 const state=globalThis as typeof globalThis & {serviciosReservas?:Servicios};
-export function servicios() { return state.serviciosReservas??=(crearServicios()); }
+export function servicios() { return state.serviciosReservas??=(crearServicios(undefined,true)); }
