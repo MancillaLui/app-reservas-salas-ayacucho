@@ -3,7 +3,8 @@ import {createCipheriv,randomBytes} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 async function main(){
- const required=['RENDER_API_KEY','RENDER_CDN_SERVICE','RENDER_WEB_SERVICE','DATABASE_URL','BACKUP_ENCRYPTION_KEY','ASSET_PREFIX','DEPLOY_URL','RELEASE_SHA'];
+ const prepareOnly=process.argv.includes('--prepare-only');
+ const required=['DATABASE_URL','BACKUP_ENCRYPTION_KEY','RELEASE_SHA',...(prepareOnly?[]:['RENDER_API_KEY','RENDER_CDN_SERVICE','RENDER_WEB_SERVICE','ASSET_PREFIX','DEPLOY_URL'])];
  for(const key of required)if(!process.env[key])throw new Error('Falta configuración de producción: '+key);
  const key=Buffer.from(process.env.BACKUP_ENCRYPTION_KEY!,'base64');if(key.length!==32)throw new Error('BACKUP_ENCRYPTION_KEY debe contener 32 bytes base64.');
  const sha=process.env.RELEASE_SHA!;if(!/^[0-9a-f]{40}$/.test(sha))throw new Error('SHA inválido');
@@ -17,6 +18,7 @@ async function main(){
  const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv),encrypted=Buffer.concat([cipher.update(dump),cipher.final()]);dump.fill(0);
  await mkdir('output/backup',{recursive:true});await writeFile(`output/backup/${sha}.dump.enc`,Buffer.concat([Buffer.from('ENSAYAYA1'),iv,cipher.getAuthTag(),encrypted]));
  const migration=await new Promise<number>((res,rej)=>{const p=spawn(process.execPath,['--import','tsx','scripts/base-datos/migrate.ts'],{stdio:'inherit',windowsHide:true});p.once('error',rej);p.once('exit',c=>res(c??1));});if(migration)throw new Error('Migraciones fallaron; despliegue cancelado.');
+ if(prepareOnly){console.log('Backup cifrado y migraciones completados; sin despliegue.');return;}
  for(const id of [process.env.RENDER_CDN_SERVICE!,process.env.RENDER_WEB_SERVICE!]){
   const service=await api('services/'+id);
   if(service.serviceDetails?.plan&&service.serviceDetails.plan!=='free')throw new Error('El servicio debe ser gratuito.');

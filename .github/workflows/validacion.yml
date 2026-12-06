@@ -36,6 +36,9 @@ jobs:
       - run: npm run api:validate
       - run: npm run test:complete -- --json --outputFile=test-results/jest-integral.json
       - run: npm run test:ui
+      - run: npm run release:package
+        env:
+          RELEASE_SHA: ${{ github.sha }}
       - run: npm run test:e2e
       - uses: grafana/setup-k6-action@v1
       - run: npm run load:local -- --smoke
