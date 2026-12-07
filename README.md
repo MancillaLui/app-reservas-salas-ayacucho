@@ -2,6 +2,8 @@
 
 Aplicación académica con Next.js, TypeScript, Supabase Auth y PostgreSQL. Reserva de sala por duración real y alquiler externo independiente, con aprobación, pago manual, entrega y devolución. Pago de sala y mensajería simulados.
 
+[Abrir EnsayaYa](https://ensaya-web.onrender.com). Web y CDN publicados con la revisión `4b6882b`; la [evidencia de publicación](docs/entrega-integral/evidencias/publicacion-4b6882b/procedencia.json) registra HTTPS, DNS, manifests y caché observada. La configuración de retorno de confirmación de correo aún requiere validación del propietario de Supabase.
+
 La documentación vigente está en [la entrega integral](docs/entrega-integral/INFORME.md), su [matriz de 16 criterios](docs/entrega-integral/MATRIZ.md) y la [especificación previa a las mejoras](docs/entrega-integral/ESPECIFICACION.md). Las evidencias de Sprint 1 y Sprint 2 conservan fecha, alcance y resultados históricos; no certifican automáticamente esta revisión.
 
 ## Inicio
@@ -24,9 +26,12 @@ Público: `/`, `/reservar`, `/instrumentos`. Acceso: `/ingresar`. Cliente: `/cli
 | `npm run db:restore:test` | Backup/restauración en contenedor PostgreSQL desechable |
 | `npm run load:local -- --smoke` | Dataset grande y carga breve local |
 | `npm run load:local` | 20/50 VUs durante diez minutos y estrés hasta 2.000 VUs |
+| `gh workflow run comparacion.yml --ref main` | Comparación secuencial de 5 VUs/60 s con consultas y adquisición de conexiones |
 | `npm run evidence:delivery` | Manifest con hashes y copias de reportes disponibles |
 
 Docker debe funcionar para E2E, restauración y carga. E2E y carga comparten el proyecto local `ensayaya-e2e`: ejecutarlos secuencialmente. Los runners no cargan `.env.local` y obtienen las conexiones de la CLI local. Nunca apuntar pruebas destructivas al proyecto de operación. En Windows la interfaz usa Chrome instalado; CI instala sus navegadores.
+
+La cobertura global de Jest mide módulos del servidor, infraestructura, contratos compartidos, API REST y OpenAPI. Excluye React, composición, adaptadores llamados `cliente.ts`, configuración y scripts; se complementa con interfaz, E2E y comprobaciones operativas. E2E arranca dos procesos Next.js y verifica también workers concurrentes sobre datos sintéticos.
 
 ## Arquitectura y operación
 
@@ -36,6 +41,6 @@ La coordinación de inventario bloquea recursos afectados en orden determinista.
 
 Listados paginados `{items,nextCursor}`: límite predeterminado 25, máximo 100, filtros antes de paginar. El historial completo queda en el detalle. Los indicadores de inicio describen una página; Reportes agrega el período completo.
 
-`npm run worker` ejecuta procesamiento continuo local; `npm run worker:once` permite ejecuciones periódicas remotas. Consultar [operación y publicación](docs/entrega-integral/OPERACION.md). El alojamiento gratuito y los cron de GitHub no acreditan un SLA. La URL histórica de Render no se presenta como despliegue de esta revisión hasta verificar SHA y migraciones.
+`npm run worker` ejecuta procesamiento continuo local; `npm run worker:once` permite ejecuciones periódicas remotas. Consultar [operación y publicación](docs/entrega-integral/OPERACION.md). El alojamiento gratuito y los cron de GitHub no acreditan un SLA. La revisión pública identificada y sus comprobaciones se conservan en la matriz; los commits posteriores de pruebas y documentación no cambian por sí solos el despliegue.
 
 Autor: Luis Alejandro Mancilla Apcho. Curso: Arquitectura de Software.

@@ -1,0 +1,36 @@
+{
+  "shaPruebas": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+  "shaAplicacionPublicada": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+  "workflow": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47721743137",
+  "estado": "success",
+  "componentesAplicacionIguales": {
+    "src": "77dff04efcd882ffcb955271db6f320df0f51479",
+    "next.config.ts": "7f7695807dce1e0dee683df0ae4135a7cba42d8e",
+    "package-lock.json": "07b0849ac6462b5fc7e30f3fc9072da8deed1cee",
+    "supabase/migrations": "ee251e74368e5d3238d7966db688b21fb35acaa0"
+  },
+  "servidores": [
+    "http://127.0.0.1:3108",
+    "http://127.0.0.1:3109"
+  ],
+  "workerProcesos": 2,
+  "cuentas": "Solo sintéticas en Supabase local",
+  "comprobaciones": [
+    "Dos LISTEN independientes y actualización visible antes del TTL",
+    "Reserva concurrente 201/409",
+    "Pago concurrente y reintento idempotente; un pago aprobado",
+    "Inventario de reserva histórica bloquea alquileres; cancelación libera stock",
+    "Aprobaciones concurrentes 200/409 para una unidad",
+    "Dos workers expiran pendiente y procesan outbox con un intento",
+    "Historial de reprogramación conservado",
+    "Devolución atrasada conserva unidades hasta retorno"
+  ],
+  "hashes": {
+    "ci/test-results/browser.json": "ee0a4118b713d72cab17ae028d6ac62ddc62477423cfbce1f5a5d044228262a6",
+    "ci/test-results/e2e.json": "e82494b80760822f6f7194e3a03e2ce2b21a11f23f880ba0501494d7f2754584",
+    "ci/test-results/jest-integral.json": "b7c0ac0d3bd371521565315b2a020fb7447e0b3be183cdbe6ba0d4e0da3434aa",
+    "ci/test-results/openapi.json": "53c504b27caa4bd88825a58e778a926cd55250209295b1061aede6c34730f8fc",
+    "ci/test-results/recuperacion/resumen.json": "1604da31d4d187b0b16b9bcb536bde5772415d55d8862a430ecd4016d4e446bb",
+    "ci/coverage/complete/coverage-summary.json": "2dc546904d2898350b3bd6ae41facac96b5f950b5be6c68b08e877314494f498"
+  }
+}

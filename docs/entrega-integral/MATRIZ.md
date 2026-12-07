@@ -9,9 +9,9 @@ Fecha de preparación: 6 de diciembre de 2026, Lima. La referencia ejecutable se
 | 3 | Alto y bajo nivel | C4 en docs/arquitectura y secuencia transaccional | Cinco módulos y coordinación por recurso |
 | 4 | Desarrollo SDD | ESPECIFICACION.md y commit previo a mejoras | Secuencia comprobable; sin atribuir metodología al pasado |
 | 5 | Unitarias e integración | test:verify y jest-integral.json | CI de 4b6882b aprobado: 137/137; 98,63 % líneas; excluye React/scripts |
-| 6 | E2E | test:e2e y e2e.json | 2/2 con Auth/API/BD locales reales; proveedores simulados por alcance |
+| 6 | E2E | test:e2e y e2e.json | 3/3 en dfe83eb, Auth/API/BD locales reales y dos procesos; proveedores simulados por alcance |
 | 7 | Interfaz y UX | test:ui, capturas, USABILIDAD.md | Teclado/contraste/responsividad; participantes pendientes |
-| 8 | Escalabilidad frontend/backend | entrega.integration, páginas, locks y perfiles k6 | Dos instancias de servicios; capacidad de hosting pendiente |
+| 8 | Escalabilidad frontend/backend | entrega.integration, páginas, locks y perfiles k6 | Dos procesos Next y dos workers verificados; capacidad del hosting no inferida |
 | 9 | Escalabilidad BD | carga/entorno.json, planes y restauración | Dataset 100k/10k; medir y justificar nuevos índices |
 | 10 | DNS y CDN | render.yaml, paquetes de mismo build y verificar.ts | Web/CDN 4b6882b en línea: HTTPS, DNS y HIT de CDN observados |
 | 11 | Caché | cache.unit y entrega.integration | TTL 30 s, single-flight, NOTIFY y fallback por TTL |
@@ -31,4 +31,4 @@ Los resultados históricos del Sprint 2 no se sustituyen. En particular, 82,97 %
 
 La [evidencia de publicación](evidencias/publicacion-4b6882b/procedencia.json) identifica CI, workflow, worker y revisión desplegada. La web es https://ensaya-web.onrender.com y la CDN https://ensayaya-assets.onrender.com. Se comprobaron doce assets, nueve rutas, las 43 operaciones OpenAPI y la coincidencia de manifests. La publicación de Render se realizó por conexión manual después del workflow, sin API key.
 
-Falta comprobar Site URL y retorno `/ingresar` en el proyecto real de Supabase: la conexión de gestión disponible no tiene acceso a ese proyecto. La API pública de Auth responde, pero esa respuesta no revela su lista de redirects. Faltan cinco sesiones de usabilidad y la defensa oral. Confirmar con el docente si 2.000 VUs es obligatorio; el estrés ejecutado no cumple. No existe una línea base anterior equivalente ni serie temporal de espera del pool durante la carga; no se atribuye un porcentaje causal de mejora. La programación del worker está configurada y su ejecución manual aprobada; no se acredita puntualidad del cron ni uptime mensual. No se garantiza una nota académica.
+Falta comprobar Site URL y retorno `/ingresar` en el proyecto real de Supabase: la conexión de gestión disponible no tiene acceso a ese proyecto. La API pública de Auth responde, pero esa respuesta no revela su lista de redirects. Faltan cinco sesiones de usabilidad y la defensa oral. Confirmar con el docente si 2.000 VUs es obligatorio; el estrés ejecutado no cumple. La [comparación breve controlada](evidencias/comparacion-90ff7d7/procedencia.json) incluye consultas y adquisición de conexiones; no sustituye las corridas de diez minutos, que no registraron esta telemetría. No se atribuye un porcentaje causal de mejora de latencia. La programación del worker está configurada y su ejecución manual aprobada; no se acredita puntualidad del cron ni uptime mensual. No se garantiza una nota académica.

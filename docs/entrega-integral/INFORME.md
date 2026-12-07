@@ -16,6 +16,8 @@ Mejoras: coordinación por recursos, lecturas sin bloqueo global, disponibilidad
 
 La evidencia vigente se organiza en [la matriz de 16 criterios](MATRIZ.md) y `evidencias/actual.json`. Cada manifest identifica SHA base, árbol de trabajo, hashes de fuentes, fecha/entorno y artefactos disponibles. Los resultados no disponibles permanecen pendientes. Las evidencias anteriores conservan sus métricas históricas, incluido el incumplimiento de 2.000 VUs.
 
+La [validación adicional dfe83eb](evidencias/multi-instancia-dfe83eb/procedencia.json) aprobó 137/137 Jest, 38/38 de interfaz y 3/3 E2E, sin omitidas ni fallidas. Las fuentes de aplicación, migraciones y dependencias coinciden con `4b6882b`. Incluye dos procesos HTTP independientes, dos conexiones LISTEN verificadas, reservas y pagos concurrentes, inventario histórico compartido con alquileres, dos workers en procesos separados y devolución atrasada. El cambio de plazos para simular atraso se limita a fixtures de la base local; no se interceptan las API ni se alteran datos de operación.
+
 Las suites cubren reglas, permisos, aislamiento arquitectónico, transacciones, dos instancias de servicios, invalidación entre instancias, worker concurrente, paginación precisa y recorridos reales con Auth local. La cobertura configurada excluye React, composición y scripts; los E2E complementan ese alcance. Carga y restauración usan dataset grande sintético y no acceden a producción.
 
 ## Entrega y operación
@@ -24,7 +26,20 @@ Resultados remotos del 6 de diciembre de 2026, con [procedencia y hashes](eviden
 
 Carga sobre `0b4b53e`, runner Linux con cuatro hilos AMD EPYC y 16 GB compartidos por k6, Next.js y Supabase local: 100.000 reservas históricas (60.000 confirmadas, 20.000 canceladas y 20.000 expiradas), 10.000 alquileres, 20 salas, 100 instrumentos y 200 usuarios. Durante diez minutos por nivel, 20 VUs produjeron 43.107 solicitudes, p95 96,39 ms; 50 VUs, 47.036 solicitudes, p95 1.115,17 ms. Ambos registraron 0 % de errores inesperados y cero violaciones observadas en las comprobaciones instrumentadas.
 
-El estrés progresivo hasta 2.000 VUs produjo 86.029 solicitudes, p95 2.105,35 ms y **65,14 % de errores inesperados**: no cumple el objetivo. El p95 incluye respuestas fallidas y no demuestra capacidad útil de 2.000 usuarios. El nivel sostenido más alto validado en esta ejecución es 50 VUs. Los procesos temporales cerraron correctamente. La corrida anterior `7fa2619` se conserva por separado; la variación de los runners y la ausencia de una línea base equivalente anterior al cambio impiden afirmar un porcentaje causal de mejora.
+El estrés progresivo hasta 2.000 VUs produjo 86.029 solicitudes, p95 2.105,35 ms y **65,14 % de errores inesperados**: no cumple el objetivo. El p95 incluye respuestas fallidas y no demuestra capacidad útil de 2.000 usuarios. El nivel sostenido más alto validado en esta ejecución es 50 VUs. Los procesos temporales cerraron correctamente. La corrida anterior `7fa2619` se conserva por separado; las corridas sostenidas de distintos runners no permiten atribuir un porcentaje causal de mejora.
+
+Comparación breve adicional, [con datos y procedencia](evidencias/comparacion-90ff7d7/procedencia.json): cinco VUs durante 60 s por revisión, secuencialmente en el mismo runner Xeon de cuatro hilos, mismo Node, dependencias y dataset restablecido. Se compara la última versión pública anterior, `05b5bf0`, con las fuentes actuales; no se reconstruye el árbol local no registrado de aquella fecha. Los componentes de aplicación comparados coinciden con la versión publicada `4b6882b`.
+
+| Métrica de la muestra breve | Antes | Después |
+|---|---:|---:|
+| Solicitudes, incluido setup Auth | 1.320 | 1.320 |
+| p95 global | 59,16 ms | 63,54 ms |
+| Consultas del cliente PG | 5.676 | 5.042 |
+| Duración media de consulta, sin adquirir conexión | 3,088 ms | 3,733 ms |
+| Adquisición media de conexión | 0,0555 ms | 0,0572 ms |
+| Errores inesperados / timeouts de pool | 0 / 0 | 0 / 0 |
+
+La muestra registra menos consultas, pero no demuestra menor latencia: el p95 observado es mayor. La adquisición incluye establecer conexiones nuevas; el tiempo de consulta incluye red y decodificación. No se guardan SQL, parámetros ni credenciales. La cola máxima observada fue una solicitud en ambos casos. Esta comparación breve no sustituye las cargas sostenidas ni constituye una afirmación estadística; el listado anterior tiene un tope fijo de 200 y el actual solicita una página de 25. Los perfiles históricos de diez minutos no contienen esta serie de telemetría.
 
 [Operación y publicación](OPERACION.md) describe instalación, variables, migraciones protegidas, backup cifrado, artefactos de la misma compilación para CDN/web y verificaciones posteriores. Los workflows definidos se distinguen de ejecuciones remotas verificadas. El plan gratuito admite suspensión y cron con retrasos; no acredita 99,9 % mensual.
 
@@ -36,6 +51,6 @@ La versión publicada es `4b6882b7c20fce1697041feaecb5f1ac1fbf7360`. Su CI de ma
 
 La publicación usó el modo manual del workflow y la conexión Render; el modo automático por API requiere una API key adicional. El backup de Actions se conservó cifrado y su autenticidad GCM se comprobó en memoria. La clave está en un secreto y en un archivo local ignorado. Los artefactos de un repositorio público no deben considerarse un almacén privado: la confidencialidad del respaldo depende del cifrado y de conservar su clave aparte.
 
-Quedan sin comprobar los redirects de confirmación de correo del proyecto real de Supabase y las sesiones con participantes. La gestión disponible no tiene acceso a ese proyecto; no se alteró otro proyecto para suplirlo. No se reconstruye una línea base equivalente ni una medición de espera del pool durante las cargas ya terminadas. El heartbeat comprobado corresponde a una ejecución manual; la programación gratuita puede retrasarse. Estas limitaciones impiden presentar todos los puntos del plan como cerrados.
+Quedan sin comprobar los redirects de confirmación de correo del proyecto real de Supabase y las sesiones con participantes. La gestión disponible no tiene acceso a ese proyecto; no se alteró otro proyecto para suplirlo. La comparación instrumentada breve complementa las corridas sostenidas, sin reconstruir métricas que no se registraron durante ellas. El heartbeat comprobado corresponde a una ejecución manual; la programación gratuita puede retrasarse. Estas limitaciones impiden presentar todos los puntos del plan como cerrados.
 
 La corrección funcional se demuestra en los escenarios ejecutados, no como ausencia absoluta de defectos. Una medición local no acredita capacidad del hosting público. Publicación requiere configuración y acceso a cuentas, y solo se declara terminada después de comprobar SHA, migraciones y rutas. Usabilidad con cinco personas, dominio oral y observación mensual permanecen pendientes hasta realizarse. La rúbrica y la nota final pertenecen al docente.

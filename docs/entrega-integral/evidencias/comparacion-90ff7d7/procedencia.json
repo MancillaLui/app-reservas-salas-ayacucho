@@ -1,0 +1,47 @@
+{
+  "fecha": "2026-12-06T23:59:25.256Z",
+  "workflow": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47718945632",
+  "shaHarness": "90ff7d70d2ac4e91cb4b98373dea5756a3a85ff6",
+  "shaAplicacionPublicada": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+  "componentesIgualesEntreActualComparadaYPublicada": {
+    "src": "77dff04efcd882ffcb955271db6f320df0f51479",
+    "next.config.ts": "7f7695807dce1e0dee683df0ae4135a7cba42d8e",
+    "package-lock.json": "07b0849ac6462b5fc7e30f3fc9072da8deed1cee",
+    "supabase/migrations": "ee251e74368e5d3238d7966db688b21fb35acaa0",
+    "tests/load": "86206fe907623277ea3604d9641f6d36f9cb5d95"
+  },
+  "hashes": {
+    "aclaracion-listados.json": "82b1f647ab72761577133a994af9abba96367f2f2f00d048207c9904cdc35ff6",
+    "comparacion.json": "a357bfb9fa98ae2b5799d55a95e95be83a02049fa83918dc9d3b50fce9e1666a",
+    "antes/ejecuciones.json": "16efc5f13f0f72fdbc50668a465d27f9f667bd2ec6f611adb9ee35556c33c95b",
+    "antes/entorno.json": "94b643b56091a47ea817f60b82b5da2ce612f370ef32540be15e4240c84273a7",
+    "antes/k6-comparison.json": "bf0795f408e69ff0fe93e98be990f34923227b8d5320049a144f949c64bd9e27",
+    "antes/telemetria-comparison.json": "c880179987e27ad1de69306627e6c0a4e4bd882032304f8f0f4204f763c245c1",
+    "antes/telemetria.json": "36fb6f8a28f50937aabf0f23026a94b6d8051189bbd1aae324b9312f55aeee3f",
+    "despues/ejecuciones.json": "16efc5f13f0f72fdbc50668a465d27f9f667bd2ec6f611adb9ee35556c33c95b",
+    "despues/entorno.json": "4006561fa1d504e9257404209f2b8787e2239aa7ee813b68e6a57ef262c339af",
+    "despues/k6-comparison.json": "edf4f3a5e695354c6f3cdd0968418658c30e183b93d67a8f038b41823748ce4d",
+    "despues/telemetria-comparison.json": "2959560517a908183f0934d8b215c20345cbe8aaa1e7e5fdfeda1d70cdadfddc",
+    "despues/telemetria.json": "bc2781cd24126b22c8eb2b952f44960c2bf8c1ced6a0e414e1e82e38c370b921"
+  },
+  "limites": [
+    "El arnés incorpora telemetría; la aplicación publicada no se instrumenta ni cambia.",
+    "Muestra de 5 VUs/60 s, independiente de la carga sostenida 20/50 y del estrés.",
+    "Baseline: última revisión pública anterior al plan; no representa los cambios locales no registrados de aquella fecha."
+  ],
+  "presentacionActualizada": {
+    "archivo": "docs/entrega-integral/presentacion/EnsayaYa-entrega-integral.pptx",
+    "sha256": "9fe3112eb2fa3ce17fa3235f884fa7eba7a70a0c9a33b1514368e266303073f7",
+    "diapositivas": 18,
+    "principales": 14,
+    "anexos": 4,
+    "validacion": "Integridad, geometría y fuentes aprobadas; render de cada diapositiva revisado.",
+    "ciUsado": "dfe83eb3e7e905d819f57d46956c3ff6460fe972"
+  },
+  "aclaracionDescripcionListado": {
+    "descripcionOriginalImprecisa": "El arnés describió el listado anterior como todos los registros; las métricas se conservan intactas.",
+    "comportamientoComprobado": "05b5bf0 usa ORDER BY r.inicio DESC LIMIT 200 e ignora limit=25. La versión actual aplica limit=25 y cursor.",
+    "comando": "git show 05b5bf0:src/servidor/modulos/reservas/infraestructura/pg-reserva-repository.ts",
+    "alcance": "Corrección de interpretación; no altera mediciones ni convierte la muestra breve en una prueba sostenida."
+  }
+}

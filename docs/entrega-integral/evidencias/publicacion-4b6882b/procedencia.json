@@ -53,11 +53,12 @@
     "comprobacionesAdicionales": "rutas-publicas.json"
   },
   "presentacion": {
-    "archivo": "docs/entrega-integral/presentacion/EnsayaYa-entrega-integral.pptx",
+    "archivo": "docs/entrega-integral/presentacion/historico/EnsayaYa-4b6882b-17-diapositivas.pptx",
     "sha256": "22f61da7501524b20d10c5aa79d27f81d111d2e3a9325ee2c7a480a767ca5421",
     "diapositivas": 17,
     "principales": 14,
     "anexos": 3,
-    "validacion": "Integridad, geometría y fuentes aprobadas; render inspeccionado."
+    "validacion": "Integridad, geometría y fuentes aprobadas; render inspeccionado.",
+    "revisionDocumento": "9d8d60c54607542a39dbef03556e0f2426cefebc"
   }
 }

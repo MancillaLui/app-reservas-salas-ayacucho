@@ -1,0 +1,297 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/node_modules/@playwright/test/cli.js",
+      "test",
+      "--config",
+      "playwright.e2e.config.ts"
+    ],
+    "configFile": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/playwright.e2e.config.ts",
+    "rootDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/commit/dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+        "commitHash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+        "buildHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47721743137"
+      },
+      "gitCommit": {
+        "shortHash": "dfe83eb",
+        "hash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+        "subject": "test: incluir inventario histórico compartido entre procesos",
+        "body": "test: incluir inventario histórico compartido entre procesos\n",
+        "author": {
+          "name": "Luis Alejandro Mancilla Apcho",
+          "email": "luis.mancilla.27@unsch.edu.pe",
+          "time": 1796602822000
+        },
+        "committer": {
+          "name": "Luis Alejandro Mancilla Apcho",
+          "email": "luis.mancilla.27@unsch.edu.pe",
+          "time": 1796602822000
+        },
+        "branch": "codex/entrega-integral"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/test-results/e2e-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/commit/dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "commitHash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "buildHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47721743137"
+          },
+          "gitCommit": {
+            "shortHash": "dfe83eb",
+            "hash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "subject": "test: incluir inventario histórico compartido entre procesos",
+            "body": "test: incluir inventario histórico compartido entre procesos\n",
+            "author": {
+              "name": "Luis Alejandro Mancilla Apcho",
+              "email": "luis.mancilla.27@unsch.edu.pe",
+              "time": 1796602822000
+            },
+            "committer": {
+              "name": "Luis Alejandro Mancilla Apcho",
+              "email": "luis.mancilla.27@unsch.edu.pe",
+              "time": 1796602822000
+            },
+            "branch": "codex/entrega-integral"
+          },
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/test-results/e2e-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/commit/dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "commitHash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "buildHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47721743137"
+          },
+          "gitCommit": {
+            "shortHash": "dfe83eb",
+            "hash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "subject": "test: incluir inventario histórico compartido entre procesos",
+            "body": "test: incluir inventario histórico compartido entre procesos\n",
+            "author": {
+              "name": "Luis Alejandro Mancilla Apcho",
+              "email": "luis.mancilla.27@unsch.edu.pe",
+              "time": 1796602822000
+            },
+            "committer": {
+              "name": "Luis Alejandro Mancilla Apcho",
+              "email": "luis.mancilla.27@unsch.edu.pe",
+              "time": 1796602822000
+            },
+            "branch": "codex/entrega-integral"
+          },
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/tests/e2e",
+        "snapshotDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 45000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3108",
+          "headless": true,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/e2e.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "test-results/e2e-html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "negocio.spec.ts",
+      "file": "negocio.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "cliente accede, reserva, paga, reprograma y cancela con persistencia real",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:24:58.717Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4c6b22ac12057f99512-e1fa1fa39401b00ce4f6",
+          "file": "negocio.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "alquiler real conserva stock, permisos e historial durante el ciclo completo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 427,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:25:01.239Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4c6b22ac12057f99512-a7c397c8b3b7b37c8549",
+          "file": "negocio.spec.ts",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "zz-multi-instancia.spec.ts",
+      "file": "zz-multi-instancia.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "dos procesos HTTP coordinan recursos, pagos, NOTIFY y workers sin duplicar operaciones",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:25:01.678Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5f66b14a86214d9fd2db-652a3e129f82175b5605",
+          "file": "zz-multi-instancia.spec.ts",
+          "line": 19,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T00:24:57.365Z",
+    "duration": 5124.455,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

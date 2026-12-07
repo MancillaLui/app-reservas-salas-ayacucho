@@ -6,6 +6,10 @@ Operación utiliza Supabase gestionado. Pruebas y carga utilizan el proyecto Doc
 
 Node 24 y `npm ci` instalan versiones del lockfile. Operación requiere `.env.local` a partir de `.env.example`, TLS verificado y rol ADMIN asignado por SQL autorizado. No proyectar ni versionar credenciales. Consultar [README](../../README.md) para comandos.
 
+## E2E con dos instancias
+
+`npm run test:e2e` prepara Supabase local, compila una vez y Playwright inicia procesos Next independientes en 3108 y 3109. La tercera prueba verifica dos conexiones LISTEN antes de cambiar el catálogo, propaga cambios antes del TTL, enfrenta reservas/pagos/aprobaciones de stock y ejecuta dos workers `--once`. Los fixtures de inventario histórico y de devolución atrasada se modifican exclusivamente con URL de base loopback; el runner detiene los procesos y contenedores de pruebas al cerrar. [Evidencia real](evidencias/multi-instancia-dfe83eb/procedencia.json).
+
 ## Worker
 
 `npm run worker:once` procesa un lote, escribe heartbeat y termina con código significativo y timeout de 55 s. `npm run worker` conserva el modo continuo local. Outbox reclama filas con SKIP LOCKED; dos workers no reclaman el mismo lote. `/api/v1/admin/operacion` requiere ADMIN y devuelve heartbeat y estado del pool de esa instancia, sin credenciales.
@@ -32,6 +36,10 @@ Primero se revisa y aprueba el plan de Render que desactiva el autodespliegue. S
 La conexión Render permite publicar manualmente mediante sus herramientas. El workflow ofrece `deployment=manual` (predeterminado): publica los paquetes, respalda y migra, pero deja explícitamente pendiente el despliegue y su verificación. `deployment=api` automatiza también Render y requiere `RENDER_API_KEY`, que la conexión no permite generar. No confundir una preparación aprobada con un despliegue verificado.
 
 ## Recuperación y estado real
+
+Comparación breve reproducible: `gh workflow run comparacion.yml --ref main`. Ejecuta secuencialmente `05b5bf0` y la versión actual con el mismo Node, dependencias fijadas y dataset, cinco VUs y 60 s por revisión. El preload `scripts/carga/telemetria.cjs` se activa únicamente en el servidor de carga: mide consultas del cliente PG y adquisición de conexiones, sin guardar SQL ni parámetros. Los JSON de inicio/fin permiten calcular diferencias; el tiempo SQL incluye red/decodificación y la adquisición incluye conexiones nuevas. También se conserva el máximo de solicitudes en cola. No se instala en Render.
+
+El runner admite `CARGA_APP_DIR` y `CARGA_RESULT_DIR` solo dentro del workspace; el destino debe estar bajo `test-results`. Los perfiles habituales y el smoke también registran telemetría a partir de esta mejora. Las corridas históricas sin ella conservan ese límite. La comparación breve no acredita capacidad sostenida ni superioridad estadística; el listado anterior tiene un tope fijo de 200 y el actual solicita una página de 25.
 
 Para repetir las comprobaciones de solo lectura, configurar `RELEASE_SHA`, `DEPLOY_URL` y `ASSET_PREFIX`, y ejecutar `node --import tsx scripts/despliegue/verificar.ts` y `node scripts/despliegue/comprobar-publico.mjs`. El primer comando comprueba identidad de web/CDN, HTTPS, DNS y cabeceras; el segundo verifica los assets enlazados desde el inicio, rutas públicas y rechazo de rutas protegidas sin token. Los JSON quedan en `test-results/despliegue`.
 

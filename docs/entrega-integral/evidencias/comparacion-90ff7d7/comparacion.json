@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-12-06T23:59:25.256Z",
+  "condicionesEquivalentes": true,
+  "perfil": "5 VUs durante 60 s por revisión, secuencialmente en el mismo runner; base restablecida para cada revisión",
+  "profiles": [
+    {
+      "nombre": "antes",
+      "shaAplicacion": "05b5bf0a3488dfb4e3cb5a667420aa901d8c19b5",
+      "shaHarness": "90ff7d70d2ac4e91cb4b98373dea5756a3a85ff6",
+      "lockfileSha256": "7982d23284b8bf367b2e0d35c9df9088800241bfe20686ba5b03998410bc9680",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "hilos": 4,
+      "memoria": 16463388672,
+      "node": "v24.22.3",
+      "dataset": {
+        "reservas": 100000,
+        "alquileres": 10000,
+        "salas": 20,
+        "instrumentos": 100,
+        "usuarios": 200,
+        "estadosHistoricos": {
+          "CONFIRMADA": 60000,
+          "CANCELADA": 20000,
+          "EXPIRADA": 20000
+        }
+      },
+      "p95Ms": 59.15831685,
+      "solicitudes": 1320,
+      "erroresInesperados": 0,
+      "violacionesObservadas": 0,
+      "consultas": 5676,
+      "sqlPromedioMs": 3.088173575757666,
+      "sqlErrores": 0,
+      "conexiones": 2106,
+      "poolEsperaPromedioMs": 0.05550890550813041,
+      "poolTimeouts": 0,
+      "maxEnColaObservado": 1
+    },
+    {
+      "nombre": "despues",
+      "shaAplicacion": "90ff7d70d2ac4e91cb4b98373dea5756a3a85ff6",
+      "shaHarness": "90ff7d70d2ac4e91cb4b98373dea5756a3a85ff6",
+      "lockfileSha256": "7982d23284b8bf367b2e0d35c9df9088800241bfe20686ba5b03998410bc9680",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "hilos": 4,
+      "memoria": 16463388672,
+      "node": "v24.22.3",
+      "dataset": {
+        "reservas": 100000,
+        "alquileres": 10000,
+        "salas": 20,
+        "instrumentos": 100,
+        "usuarios": 200,
+        "estadosHistoricos": {
+          "CONFIRMADA": 60000,
+          "CANCELADA": 20000,
+          "EXPIRADA": 20000
+        }
+      },
+      "p95Ms": 63.53828515,
+      "solicitudes": 1320,
+      "erroresInesperados": 0,
+      "violacionesObservadas": 0,
+      "consultas": 5042,
+      "sqlPromedioMs": 3.7330767413724373,
+      "sqlErrores": 0,
+      "conexiones": 2102,
+      "poolEsperaPromedioMs": 0.057196577545174945,
+      "poolTimeouts": 0,
+      "maxEnColaObservado": 1
+    }
+  ],
+  "limites": [
+    "Comparación breve de rutas comunes de reserva, pago y cancelación; no sustituye perfiles sostenidos ni prueba todas las funciones añadidas.",
+    "Mismas dependencias instaladas desde el lockfile actual para aislar las fuentes de aplicación.",
+    "El listado anterior devuelve todos los registros del cliente; el actual devuelve la página solicitada. Ese cambio funcional forma parte de la comparación.",
+    "SQL y pool medidos por el mismo preload en ambos procesos. Incluye consultas de la aplicación; sin SQL, parámetros, tokens ni credenciales.",
+    "Diferencias entre instantáneas de 1 s; medias observadas y cola máxima. No afirmar mejora general ni significancia estadística con una corrida breve."
+  ]
+}

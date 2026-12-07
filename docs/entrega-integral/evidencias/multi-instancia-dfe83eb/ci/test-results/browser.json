@@ -1,0 +1,1523 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/24.22.3/x64/bin/node",
+      "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/playwright.config.ts",
+    "rootDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/tests/browser",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/commit/dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+        "commitHash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+        "buildHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47721743137"
+      },
+      "gitCommit": {
+        "shortHash": "dfe83eb",
+        "hash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+        "subject": "test: incluir inventario histórico compartido entre procesos",
+        "body": "test: incluir inventario histórico compartido entre procesos\n",
+        "author": {
+          "name": "Luis Alejandro Mancilla Apcho",
+          "email": "luis.mancilla.27@unsch.edu.pe",
+          "time": 1796602822000
+        },
+        "committer": {
+          "name": "Luis Alejandro Mancilla Apcho",
+          "email": "luis.mancilla.27@unsch.edu.pe",
+          "time": 1796602822000
+        },
+        "branch": "codex/entrega-integral"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/test-results/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/commit/dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "commitHash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "buildHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47721743137"
+          },
+          "gitCommit": {
+            "shortHash": "dfe83eb",
+            "hash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "subject": "test: incluir inventario histórico compartido entre procesos",
+            "body": "test: incluir inventario histórico compartido entre procesos\n",
+            "author": {
+              "name": "Luis Alejandro Mancilla Apcho",
+              "email": "luis.mancilla.27@unsch.edu.pe",
+              "time": 1796602822000
+            },
+            "committer": {
+              "name": "Luis Alejandro Mancilla Apcho",
+              "email": "luis.mancilla.27@unsch.edu.pe",
+              "time": 1796602822000
+            },
+            "branch": "codex/entrega-integral"
+          },
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/test-results/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/commit/dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "commitHash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "buildHref": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/47721743137"
+          },
+          "gitCommit": {
+            "shortHash": "dfe83eb",
+            "hash": "dfe83eb3e7e905d819f57d46956c3ff6460fe972",
+            "subject": "test: incluir inventario histórico compartido entre procesos",
+            "body": "test: incluir inventario histórico compartido entre procesos\n",
+            "author": {
+              "name": "Luis Alejandro Mancilla Apcho",
+              "email": "luis.mancilla.27@unsch.edu.pe",
+              "time": 1796602822000
+            },
+            "committer": {
+              "name": "Luis Alejandro Mancilla Apcho",
+              "email": "luis.mancilla.27@unsch.edu.pe",
+              "time": 1796602822000
+            },
+            "branch": "codex/entrega-integral"
+          },
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/tests/browser",
+        "snapshotDir": "/home/runner/work/app-reservas-salas-ayacucho/app-reservas-salas-ayacucho/tests/browser",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3107",
+          "channel": "chrome",
+          "headless": true,
+          "viewport": {
+            "width": 1365,
+            "height": 1000
+          },
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/browser.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": {
+      "command": "\"/opt/hostedtoolcache/node/24.22.3/x64/bin/node\" --import tsx scripts/demostracion/preview-postgres.ts",
+      "url": "http://127.0.0.1:3107/api/v1/health",
+      "env": {
+        "PREVIEW_PORT": "3107"
+      },
+      "reuseExistingServer": false,
+      "timeout": 180000
+    }
+  },
+  "suites": [
+    {
+      "title": "alquileres.spec.ts",
+      "file": "alquileres.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "catálogo externo permite solicitud por evento sin reservar sala ni procesar pago",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:23.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec8e87024d1c40053f8f-4401f3dd282e164e2cb6",
+          "file": "alquileres.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "tarifas sin configurar muestran estado vacío y no inventan instrumentos disponibles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 505,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:26.584Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec8e87024d1c40053f8f-2398576ae6951e79e822",
+          "file": "alquileres.spec.ts",
+          "line": 6,
+          "column": 1
+        },
+        {
+          "title": "selección del alquiler se conserva durante el acceso",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 946,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:27.109Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec8e87024d1c40053f8f-6aad2e51bde150bcd594",
+          "file": "alquileres.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "ADMIN registra aprobación, pago manual, entrega y devolución con historial",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1120,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:28.072Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec8e87024d1c40053f8f-0a7ae8aca1103914cf36",
+          "file": "alquileres.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "un conflicto al aprobar conserva solicitud y presenta el error",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 733,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:29.209Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec8e87024d1c40053f8f-8274e59afe9d00635273",
+          "file": "alquileres.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "cliente cancela su solicitud y no tiene acciones administrativas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 624,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:29.961Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec8e87024d1c40053f8f-33b08837912bd355f67d",
+          "file": "alquileres.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "configuración de alquiler valida tarifa y habilitación sin cambiar precio de sala",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 794,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:30.598Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec8e87024d1c40053f8f-3e56c6e5b8330ca97435",
+          "file": "alquileres.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "catálogo y alquileres se adaptan a tres anchos y conservan foco de teclado",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2447,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:31.408Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ec8e87024d1c40053f8f-7103b88119938cb7ab02",
+          "file": "alquileres.spec.ts",
+          "line": 26,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "evolucion.spec.ts",
+      "file": "evolucion.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "detalle de sala conserva datos reales del catálogo y acceso a reservar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 671,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:33.874Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "247d50ee594535cb278d-b2b0e5e39150bc49649e",
+          "file": "evolucion.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "músico reprograma y ve historial sin volver a pagar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1037,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:34.556Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "247d50ee594535cb278d-91798cb5e4142074e3ac",
+          "file": "evolucion.spec.ts",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "reprogramación con conflicto conserva el horario y permite corregir",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 858,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:35.603Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "247d50ee594535cb278d-aa8e2165ebeb8082a465",
+          "file": "evolucion.spec.ts",
+          "line": 17,
+          "column": 1
+        },
+        {
+          "title": "reportes por período muestran agregados y errores sin resultados anteriores",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 719,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:36.474Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "247d50ee594535cb278d-c70aae91ddb5ade52a7f",
+          "file": "evolucion.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "nuevas pantallas y formulario mantienen ancho, teclado y capturas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2720,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:37.202Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "247d50ee594535cb278d-8410a00bfe669cc14c25",
+          "file": "evolucion.spec.ts",
+          "line": 29,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "interfaces.spec.ts",
+      "file": "interfaces.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "cliente tiene su espacio y no consulta endpoints administrativos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1026,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:39.940Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-6899ccfc17ccca288d12",
+          "file": "interfaces.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "sin sesión se redirige a ingresar sin cargar datos privados",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 451,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:40.978Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-ebebca02569bd0570bab",
+          "file": "interfaces.spec.ts",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "administrador tiene resumen y agenda con filtros",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 918,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:41.449Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-de02793605a7fc480cd2",
+          "file": "interfaces.spec.ts",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "catálogo convierte soles a céntimos y tiene formularios independientes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 940,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:42.379Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-943eb685f798092d683b",
+          "file": "interfaces.spec.ts",
+          "line": 13,
+          "column": 1
+        },
+        {
+          "title": "bloqueos se crean y retiran desde su propio formulario",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 727,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:43.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-3e7184b936d0b513af79",
+          "file": "interfaces.spec.ts",
+          "line": 16,
+          "column": 1
+        },
+        {
+          "title": "selección sobrevive al acceso y el cliente completa pago",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1155,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:44.073Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-cd8b01fd3ac6a2eedf10",
+          "file": "interfaces.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "cierre de sesión retira el panel y su acceso directo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 834,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:45.244Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-b59ed255b3f5fb4473d0",
+          "file": "interfaces.spec.ts",
+          "line": 22,
+          "column": 1
+        },
+        {
+          "title": "panel y menú administrativo se adaptan a móvil",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 663,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:46.090Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-4ca4937d65d678156da7",
+          "file": "interfaces.spec.ts",
+          "line": 23,
+          "column": 1
+        },
+        {
+          "title": "retorno externo se ignora al ingresar y se dirige por rol",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 579,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:46.769Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-1727b930c88b161d56e2",
+          "file": "interfaces.spec.ts",
+          "line": 24,
+          "column": 1
+        },
+        {
+          "title": "cliente cancela desde el detalle con confirmación y motivo",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:47.360Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-745c2f91dd915b1ab81e",
+          "file": "interfaces.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "pagos y comprobantes usan sus pantallas y contratos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 917,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:48.010Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-295f70fcfb9cc9c759d1",
+          "file": "interfaces.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "error al verificar sesión no carga ni muestra datos administrativos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 430,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:48.939Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "67e1da8f8f53f3564527-0c8180ff85484e8ca1fa",
+          "file": "interfaces.spec.ts",
+          "line": 31,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "interfaz-intuitiva.spec.ts",
+      "file": "interfaz-intuitiva.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "músico encuentra pestañas e instrucciones sin consultar administración",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 831,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:49.385Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b67613e73c49a90be1f-0adf09082a8697bb206b",
+          "file": "interfaz-intuitiva.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "agenda diaria conserva listado y filtros sobre las reservas devueltas",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1178,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:50.225Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b67613e73c49a90be1f-5910e2ea8d8c1bd40b50",
+          "file": "interfaz-intuitiva.spec.ts",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "pestañas de pagos y comprobantes utilizan los datos de API",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1041,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:51.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b67613e73c49a90be1f-611fcf9b7e003303b4ea",
+          "file": "interfaz-intuitiva.spec.ts",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "móvil tiene tarjetas, navegación del músico y resumen desplegable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 713,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:52.479Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b67613e73c49a90be1f-9e610f8dec1ae80a673a",
+          "file": "interfaz-intuitiva.spec.ts",
+          "line": 27,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "publico.spec.ts",
+      "file": "publico.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "inicio musical y reserva pública conservada al ir a ingresar",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1194,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:53.208Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ae43c4dad4a842763c1-cb230db249e7a88732b4",
+          "file": "publico.spec.ts",
+          "line": 2,
+          "column": 1
+        },
+        {
+          "title": "sitio y reserva móvil sin desbordamiento",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 892,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:54.414Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ae43c4dad4a842763c1-896b717bb100f241a04f",
+          "file": "publico.spec.ts",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "Swagger conserva las 43 operaciones",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1026,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:55.326Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ae43c4dad4a842763c1-7e4fff463f20c8707848",
+          "file": "publico.spec.ts",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "tema-oscuro.spec.ts",
+      "file": "tema-oscuro.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "tema oscuro: público y autenticación en escritorio, tableta y móvil",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5092,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:22:56.373Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e4f54bcfd384f673b4ba-aecb6aafa10d37bcea93",
+          "file": "tema-oscuro.spec.ts",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "tema oscuro: páginas de CLIENTE y contraste a tres anchos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3710,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:23:01.477Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e4f54bcfd384f673b4ba-64d8378aac9dba57933d",
+          "file": "tema-oscuro.spec.ts",
+          "line": 41,
+          "column": 3
+        },
+        {
+          "title": "tema oscuro: páginas de ADMIN y contraste a tres anchos",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6154,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:23:05.202Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e4f54bcfd384f673b4ba-c06aca3e8e88105c990d",
+          "file": "tema-oscuro.spec.ts",
+          "line": 41,
+          "column": 3
+        },
+        {
+          "title": "tema oscuro: modal, confirmación, vacío y error mantienen legibilidad",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1428,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:23:11.370Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e4f54bcfd384f673b4ba-e064786d1fb8f4ab0ffb",
+          "file": "tema-oscuro.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "tema oscuro: carga, pago pendiente, vencimiento y cancelación tienen estados legibles",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2816,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:23:12.812Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e4f54bcfd384f673b4ba-a981d06ef853162e6a12",
+          "file": "tema-oscuro.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "Swagger conserva esquema claro independiente del tema oscuro",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 890,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-07T00:23:15.639Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e4f54bcfd384f673b4ba-a620a746c624ba307d29",
+          "file": "tema-oscuro.spec.ts",
+          "line": 75,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-07T00:22:21.328Z",
+    "duration": 55391.971999999994,
+    "expected": 38,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

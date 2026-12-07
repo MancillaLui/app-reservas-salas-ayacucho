@@ -1,0 +1,6 @@
+{
+  "descripcionOriginalImprecisa": "El arnés describió el listado anterior como todos los registros; las métricas se conservan intactas.",
+  "comportamientoComprobado": "05b5bf0 usa ORDER BY r.inicio DESC LIMIT 200 e ignora limit=25. La versión actual aplica limit=25 y cursor.",
+  "comando": "git show 05b5bf0:src/servidor/modulos/reservas/infraestructura/pg-reserva-repository.ts",
+  "alcance": "Corrección de interpretación; no altera mediciones ni convierte la muestra breve en una prueba sostenida."
+}
