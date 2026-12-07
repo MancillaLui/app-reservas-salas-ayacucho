@@ -1,4 +1,5 @@
 import {test,expect,type APIRequestContext} from '@playwright/test';
+import {Pool} from 'pg';
 const SALA='10000000-0000-4000-8000-000000000001',EQUIPO='20000000-0000-4000-8000-000000000001';
 async function token(request:APIRequestContext,nombre:string){
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL!;
@@ -27,7 +28,15 @@ test('alquiler real conserva stock, permisos e historial durante el ciclo comple
  const b=await (await request.post('/api/v1/alquileres',{headers,data})).json();
  const actuar=(id:string,accion:string)=>request.post(`/api/v1/admin/alquileres/${id}/${accion}`,{headers:admin,data:{observaciones:'Prueba E2E local real'}});
  expect((await actuar(a.id,'aprobar')).status()).toBe(200);expect((await actuar(b.id,'aprobar')).status()).toBe(409);
- for(const accion of ['pago','entregar','devolver'])expect((await actuar(a.id,accion)).status()).toBe(200);
+ for(const accion of ['pago','entregar'])expect((await actuar(a.id,accion)).status()).toBe(200);
+ // Advance this synthetic fixture's schedule instead of waiting seven real days.
+ const url=process.env.DATABASE_URL;
+ if(!url||!['127.0.0.1','localhost'].includes(new URL(url).hostname))throw new Error('La simulación temporal exige base local');
+ const db=new Pool({connectionString:url,connectionTimeoutMillis:5000,statement_timeout:5000});
+ try{await db.query("UPDATE alquileres SET retiro=now()-interval '7 hours',devolucion=now()-interval '1 hour' WHERE id=$1",[a.id]);}finally{await db.end();}
+ expect((await (await request.get('/api/v1/alquileres/'+a.id,{headers})).json()).atrasado).toBe(true);
+ expect((await actuar(b.id,'aprobar')).status()).toBe(409);
+ expect((await actuar(a.id,'devolver')).status()).toBe(200);
  const final=await (await request.get('/api/v1/alquileres/'+a.id,{headers})).json();expect(final.estado).toBe('DEVUELTO');expect(final.historial.map((x:{accion:string})=>x.accion)).toEqual(['solicitar','aprobar','pago','entregar','devolver']);
  expect((await actuar(b.id,'aprobar')).status()).toBe(200);
 });
