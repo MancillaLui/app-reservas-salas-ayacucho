@@ -49,9 +49,13 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       if(ruta.length===2&&method==='GET') return ok(await s.reservas.obtener(actor,id));
       if(ruta.length===3&&ruta[2]==='reprogramacion'&&method==='POST') return ok(await s.reservas.reprogramar(actor,id,reprogramacionSchema.parse(await body(req))));
       if(ruta.length===3&&ruta[2]==='cancelacion'&&method==='POST') return ok(await s.reservas.cancelar(actor,id,motivoSchema.parse(await body(req)).motivo));
+      if(ruta.length===3&&ruta[2]==='pago'&&method==='GET')return ok(await s.reservas.estadoPago(actor,id));
       if(ruta.length===3&&ruta[2]==='pago'&&method==='POST') {
         const clave=z.string().min(8).max(120).parse(req.headers.get('idempotency-key'));
         const input=pagoSchema.parse(await body(req));
+        const dbUrl=s.db.pool.options.connectionString;
+        const demo=process.env.DEMO_ESCENARIOS==='true'&&!!dbUrl&&['localhost','127.0.0.1'].includes(new URL(dbUrl).hostname);
+        exigir(demo||(input.escenario==='aprobado'&&input.mensaje==='normal'),403,'DEMO_NO_HABILITADA','Los escenarios avanzados solo están disponibles en la demo local.');
         return ok(await s.reservas.pagar(actor,id,clave,input.escenario,input.mensaje));
       }
     }

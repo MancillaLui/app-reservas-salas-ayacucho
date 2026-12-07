@@ -22,6 +22,15 @@ export async function leerReserva(client: PoolClient, id: string): Promise<Reser
 }
 export class PgReservaRepository implements ReservaRepository {
   constructor(private readonly db: Database) {}
+  async estadoPago(actor:Actor,id:string):Promise<import('../../../../compartido/contratos/tipos').EstadoPagoReserva>{
+    const {rows}=await this.db.query<import('../../../../compartido/contratos/tipos').EstadoPagoReserva>(`SELECT to_jsonb(r)||jsonb_build_object('estado',CASE WHEN r.estado='PENDIENTE' AND r.vence_en<=now() THEN 'EXPIRADA' ELSE r.estado END,'sala_nombre',s.nombre) AS reserva,
+      CASE WHEN p.id IS NULL THEN NULL ELSE jsonb_build_object('estado',p.estado) END AS pago,
+      CASE WHEN n.id IS NULL THEN NULL ELSE jsonb_build_object('estado',n.estado) END AS comprobante
+      FROM reservas r JOIN salas s ON s.id=r.sala_id LEFT JOIN pagos p ON p.reserva_id=r.id
+      LEFT JOIN notificaciones n ON n.reserva_id=r.id AND n.tipo='CONFIRMACION' WHERE r.id=$1`,[id]);
+    exigir(rows.length,404,'NO_ENCONTRADO','Reserva no encontrada.');puedeVer(actor,rows[0].reserva);return normalizar(rows[0]);
+  }
+
   reprogramar(actor:Actor,id:string,input:import('../../../../compartido/contratos/tipos').Reprogramacion) {
     return this.db.transaction(async client=>{
       await bloquearReserva(client,id);

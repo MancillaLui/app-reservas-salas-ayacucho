@@ -19,3 +19,5 @@ export type Reserva = {
 };
 export type EscenarioPago = 'aprobado' | 'rechazado' | 'demora' | 'fallo';
 export type EscenarioMensaje = 'normal' | 'demora' | 'fallo';
+
+export type EstadoPagoReserva={reserva:Reserva;pago:{estado:'PROCESANDO'|'APROBADO'|'RECHAZADO'|'INCIERTO'}|null;comprobante:{estado:'PENDIENTE'|'ENVIANDO'|'ENVIADA'|'FALLIDA'}|null};

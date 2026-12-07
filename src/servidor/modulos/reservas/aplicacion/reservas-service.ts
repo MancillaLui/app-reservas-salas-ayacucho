@@ -8,6 +8,7 @@ export class ReservasService {
   constructor(private readonly repo: ReservaRepository, private readonly pagos: PagoPort, private readonly mensajes: MensajeriaPort) {}
   crear(actor: Actor, input: CrearReserva) { validarIntervalo(input.inicio, input.fin); validarEquipos(input.equipos); exigir(input.equipos.length===0,400,'ALQUILER_SEPARADO','Los instrumentos se alquilan por separado para uso externo.'); return this.repo.crear(actor, input); }
  pagina(actor:Actor,q:ConsultaPagina){return this.repo.pagina(actor,q);}
+  estadoPago(actor:Actor,id:string){return this.repo.estadoPago(actor,id);}
   listar(actor: Actor) { return this.repo.listar(actor); }
   reprogramar(actor:Actor,id:string,input:import('../../../../compartido/contratos/tipos').Reprogramacion) { validarIntervalo(input.inicio,input.fin);return this.repo.reprogramar(actor,id,input); }
   async obtener(actor: Actor, id: string) { const reserva = await this.repo.obtener(id); puedeVer(actor, reserva); return reserva; }

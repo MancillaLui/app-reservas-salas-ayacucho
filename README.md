@@ -44,3 +44,7 @@ Listados paginados `{items,nextCursor}`: límite predeterminado 25, máximo 100,
 `npm run worker` ejecuta procesamiento continuo local; `npm run worker:once` permite ejecuciones periódicas remotas. Consultar [operación y publicación](docs/entrega-integral/OPERACION.md). El alojamiento gratuito y los cron de GitHub no acreditan un SLA. La revisión pública identificada y sus comprobaciones se conservan en la matriz; los commits posteriores de pruebas y documentación no cambian por sí solos el despliegue.
 
 Autor: Luis Alejandro Mancilla Apcho. Curso: Arquitectura de Software.
+
+## Pago y objetivo actual
+
+El objetivo del proyecto es unas 20 personas simultáneas; 2.000 VUs se conservan como estrés exploratorio. [Corrección de pago y escenarios locales](docs/entrega-integral/PAGO-RECUPERACION.md): consulta autorizada de estado, recuperación sin repetir cobro y separación del comprobante. Los escenarios avanzados no se habilitan en operación.

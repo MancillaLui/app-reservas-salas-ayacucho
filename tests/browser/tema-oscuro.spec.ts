@@ -68,10 +68,10 @@ test('tema oscuro: carga, pago pendiente, vencimiento y cancelación tienen esta
   await page.goto('/cliente');await expect(page.locator('.cargando')).toBeVisible();await contraste(page.locator('.cargando'));liberar();await cargado(page);
   await page.goto('/reservar');await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Continuar',exact:true}).click();await page.getByRole('button',{name:'Reservar mi horario'}).click();await expect(page.getByRole('button',{name:'Confirmar pago simulado'})).toBeEnabled();
   await contraste(page.locator('.reloj,.pago-reserva .boton,.simulacion span'));await captura(page,'pago-pendiente');
-  await page.clock.install();await page.clock.fastForward(601000);await expect(page.getByRole('button',{name:'Confirmar pago simulado'})).toBeDisabled();await contraste(page.locator('.reloj,.pago-reserva .boton'));await captura(page,'pago-vencido');
+  await page.clock.install();await page.clock.fastForward(601000);await expect(page.getByRole('button',{name:'Confirmar pago simulado'})).toHaveCount(0);await expect(page.getByText('La reserva venció. Elige otro horario disponible.')).toBeVisible();await captura(page,'pago-vencido');
   await page.goto('/cliente/reservas/'+RESERVA);await page.getByRole('button',{name:'Cancelar reserva',exact:true}).click();await page.getByLabel('Motivo de cancelación').fill('Demostración controlada');await page.getByRole('button',{name:'Confirmar cancelación'}).click();await expect(page.locator('.estado-cancelada')).toBeVisible();await contraste(page.locator('.estado-cancelada,.aviso.exito'));await captura(page,'cancelacion-cliente');
 });
 
 test('Swagger conserva esquema claro independiente del tema oscuro',async({page})=>{
-  await page.goto('/docs');await expect(page.locator('.swagger-ui .opblock')).toHaveCount(43);await expect(page.locator('.documentacion-api')).toHaveCSS('background-color','rgb(255, 255, 255)');await expect(page.locator('.documentacion-api')).toHaveCSS('color-scheme','light');
+  await page.goto('/docs');await expect(page.locator('.swagger-ui .opblock')).toHaveCount(44);await expect(page.locator('.documentacion-api')).toHaveCSS('background-color','rgb(255, 255, 255)');await expect(page.locator('.documentacion-api')).toHaveCSS('color-scheme','light');
 });

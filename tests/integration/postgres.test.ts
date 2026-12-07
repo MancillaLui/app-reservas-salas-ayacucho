@@ -29,6 +29,7 @@ beforeAll(async()=>{
   mockServices.usuarios=new UsuariosService({autenticar:async token=>{if(token==='cliente')return cliente;if(token==='otro')return otro;if(token==='admin')return admin;throw new AppError(401,'TOKEN_INVALIDO','Token inválido de prueba.');}});
 });
 beforeEach(async()=>{
+ process.env.DEMO_ESCENARIOS='true';
   await db.query('TRUNCATE notificaciones,pagos,reserva_equipos,reservas,equipos,salas,perfiles CASCADE');
   for(const a of [cliente,otro,admin])await db.query('INSERT INTO perfiles(id,rol) VALUES($1,$2)',[a.id,a.role]);
   await db.query("INSERT INTO salas(id,nombre,precio_centimos) VALUES($1,'Wari',3000),($2,'Huamanga',4500)",[s1,s2]);
@@ -142,3 +143,28 @@ test('reprogramaciones en salas distintas compiten por el último equipo',async(
 });
 
 test('operación restringida a ADMIN muestra heartbeat y pool sin credenciales',async()=>{expect((await request('admin/operacion','GET',undefined,'cliente')).status).toBe(403);const r=await request('admin/operacion','GET',undefined,'admin');expect(r.status).toBe(200);expect(await r.json()).toMatchObject({worker:null,pool:{maximo:10}});});
+
+ test('consulta de pago autoriza propietario/admin y omite claves internas',async()=>{
+ const r=await mockServices.reservas.crear(cliente,input());
+ expect((await request(`reservas/${r.id}/pago`)).status).toBe(401);
+ expect((await request(`reservas/${r.id}/pago`,'GET',undefined,'otro')).status).toBe(403);
+ const snapshot=await (await request(`reservas/${r.id}/pago`,'GET',undefined,'cliente')).json();expect(snapshot).toMatchObject({reserva:{estado:'PENDIENTE'},pago:null,comprobante:null});
+ await mockServices.reservas.pagar(cliente,r.id,'estado-pago-test','aprobado','demora');
+ const final=await (await request(`reservas/${r.id}/pago`,'GET',undefined,'admin')).json();expect(final).toMatchObject({reserva:{estado:'CONFIRMADA'},pago:{estado:'APROBADO'},comprobante:{estado:'PENDIENTE'}});expect(Object.keys(final.pago)).toEqual(['estado']);expect(Object.keys(final.comprobante)).toEqual(['estado']);
+ });
+ test('servidor bloquea escenarios avanzados sin habilitación explícita',async()=>{
+ const r=await mockServices.reservas.crear(cliente,input());process.env.DEMO_ESCENARIOS='false';
+ expect((await request(`reservas/${r.id}/pago`,'POST',{escenario:'fallo'},'cliente',{'Idempotency-Key':'simple-test'})).status).toBe(403);
+ expect((await request(`reservas/${r.id}/pago`,'POST',{},'cliente',{'Idempotency-Key':'simple-test'})).status).toBe(200);
+ });
+
+test('bandera de demo no habilita escenarios sobre una base remota',async()=>{
+ const r=await mockServices.reservas.crear(cliente,input());
+ mockServices={...mockServices,db:Object.assign(Object.create(db),{pool:{options:{connectionString:'postgresql://postgres@remote.invalid/postgres'}}})};
+ expect((await request(`reservas/${r.id}/pago`,'POST',{escenario:'rechazado'},'cliente',{'Idempotency-Key':'remoto-test'})).status).toBe(403);
+});
+test('fallo del comprobante no cambia el pago confirmado',async()=>{
+ const r=await mockServices.reservas.crear(cliente,input());await mockServices.reservas.pagar(cliente,r.id,'mensaje-fallido','aprobado','fallo');await tick(db);
+ const s=await mockServices.reservas.estadoPago(cliente,r.id);expect(s).toMatchObject({reserva:{estado:'CONFIRMADA'},pago:{estado:'APROBADO'},comprobante:{estado:'FALLIDA'}});
+ await expect(mockServices.reservas.estadoPago(cliente,randomUUID())).rejects.toMatchObject({status:404});
+});

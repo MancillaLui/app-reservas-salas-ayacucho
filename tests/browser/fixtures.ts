@@ -20,6 +20,7 @@ export async function preparar(page:Page,rol:'ADMIN'|'CLIENTE',sesionInicial=tru
   const pedidos:{path:string;method:string;body:Record<string,unknown>|null}[]=[];let recursos=[...rooms],equipos=[...extras],bloqueos:unknown[]=[];
   await page.route('**/api/v1/**',async route=>{
     const req=route.request(),path=new URL(req.url()).pathname.replace('/api/v1/',''),method=req.method(),body=req.postData()?JSON.parse(req.postData()!):null;pedidos.push({path,method,body});const ok=(json:unknown,status=200)=>route.fulfill({status,json});
+    if(path===`reservas/${RESERVA}/pago`&&method==='GET')return ok({reserva,pago:reserva.estado==='CONFIRMADA'?{estado:'APROBADO'}:reserva.estado==='PROCESANDO'?{estado:'PROCESANDO'}:null,comprobante:null});
     if(path==='instrumentos')return ok(extras);if(path==='instrumentos/disponibilidad')return ok([{equipo_id:EQUIPO,disponible:4}]);
     if(path==='alquileres'||path==='admin/alquileres'){if(method==='POST'){alquiler={...alquiler,retiro:body.retiro,devolucion:body.devolucion,items:body.instrumentos.map((i:{equipoId:string;cantidad:number})=>({equipo_id:i.equipoId,nombre:'Micrófono dinámico',cantidad:i.cantidad,precio_evento_centimos:5000})),total_centimos:body.instrumentos.reduce((n:number,i:{cantidad:number})=>n+i.cantidad*5000,0)};return ok(alquiler,201);}return ok({items:[alquiler],nextCursor:null});}
     if(path===`alquileres/${ALQUILER}`&&method==='GET')return ok(alquiler);

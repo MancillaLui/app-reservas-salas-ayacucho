@@ -42,7 +42,7 @@ export function Reservar(){
     const guardada=restaurar.current;restaurar.current=null;
     if(guardada.propietario!==actor.id)return;
     let activo=true;
-    api<Reserva>(`reservas/${guardada.id}`).then(r=>{if(activo&&r.estado==='PENDIENTE'){setPendiente(r);setPaso(3);}}).catch(()=>{});
+    api<Reserva>(`reservas/${guardada.id}`).then(r=>{if(activo){if(r.estado==='PENDIENTE'){setPendiente(r);setPaso(3);}else{try{sessionStorage.removeItem(CLAVE);}catch{}router.replace(`${actor.role==='ADMIN'?'/admin':'/cliente'}/reservas/${r.id}`);}}}).catch(()=>{});
     return()=>{activo=false;};
   },[estado,actor]);
   useEffect(()=>{setDisponibilidad(null);},[inicio,fin]);
