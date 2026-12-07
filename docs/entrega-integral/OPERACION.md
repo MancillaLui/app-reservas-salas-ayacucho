@@ -8,6 +8,8 @@ Node 24 y `npm ci` instalan versiones del lockfile. Operación requiere `.env.lo
 
 ## E2E con dos instancias
 
+Para sesiones humanas, `npm run test:e2e -- --usabilidad` conserva abierta una demo local con Auth/PostgreSQL reales y worker continuo, usando únicamente cuentas y datos sintéticos. Ctrl+C detiene sus procesos y después Supabase local. Ese modo no ejecuta Playwright ni publica datos en operación. Seguir [el protocolo](USABILIDAD.md).
+
 `npm run test:e2e` prepara Supabase local, compila una vez y Playwright inicia procesos Next independientes en 3108 y 3109. La tercera prueba verifica dos conexiones LISTEN antes de cambiar el catálogo, propaga cambios antes del TTL, enfrenta reservas/pagos/aprobaciones de stock y ejecuta dos workers `--once`. Los fixtures de inventario histórico y de devolución atrasada se modifican exclusivamente con URL de base loopback; el runner detiene los procesos y contenedores de pruebas al cerrar. [Evidencia real](evidencias/multi-instancia-dfe83eb/procedencia.json).
 
 ## Worker

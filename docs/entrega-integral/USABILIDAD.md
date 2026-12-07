@@ -8,6 +8,10 @@ Cinco personas, preferentemente músicos o responsables de un local. Identificad
 
 ## Tareas
 
+Preparación del facilitador: con Docker funcionando y dependencias instaladas, ejecutar `npm run test:e2e -- --usabilidad`. Restablece exclusivamente Supabase local, crea cuentas sintéticas y mantiene aplicación y worker en ejecución. Abrir `http://127.0.0.1:3108`. Cuentas: `cliente@ensayaya.test` y `admin@ensayaya.test`; contraseña local `Ensaya-local-2026!`. No son credenciales de operación. No ejecutar carga ni E2E simultáneamente. Al terminar, pulsar Ctrl+C una vez y esperar el cierre.
+
+Reservar 15 minutos por persona: dos de consentimiento/contexto, diez para tareas y tres de comentarios. Pueden participar secuencialmente en el mismo equipo. Si el participante no conoce administración, marcar T5 no aplicable. Recoger los resultados reales y corregir los problemas repetidos antes de repetir las tareas afectadas.
+
 | Tarea | Resultado verificable |
 |---|---|
 | T1 | Encontrar una sala y conocer tarifa y duración |

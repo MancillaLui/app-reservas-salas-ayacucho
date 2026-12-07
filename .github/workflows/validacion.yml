@@ -40,6 +40,7 @@ jobs:
         env:
           RELEASE_SHA: ${{ github.sha }}
       - run: npm run test:e2e
+      - run: npm run test:e2e -- --usabilidad-check
       - uses: grafana/setup-k6-action@v1
       - run: npm run load:local -- --smoke
       - run: npm run db:restore:test
