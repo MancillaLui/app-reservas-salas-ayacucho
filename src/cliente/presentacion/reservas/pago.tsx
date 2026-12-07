@@ -21,7 +21,7 @@ export function PagoReserva({reserva,completado}:{reserva:Reserva;completado:(r:
  const consultarRef=useRef(consultar);consultarRef.current=consultar;
  useEffect(()=>{vivo.current=true;setEstado(prev=>prev?.reserva.id===reserva.id&&prev.reserva.estado===reserva.estado?prev:null);void consultarRef.current();const t=reserva.estado==='PENDIENTE'?setInterval(()=>setAhora(Date.now()),1000):undefined;setAhora(Date.now());return()=>{vivo.current=false;revision.current++;lectura.current?.abort();clearInterval(t);};},[reserva.id,reserva.estado]);
  const r=estado?.reserva??reserva;
- const sinResolver=enviado||estado?.pago?.estado==='PROCESANDO'||estado?.pago?.estado==='INCIERTO'||r.estado==='PROCESANDO'||reserva.estado==='PROCESANDO';
+ const sinResolver=enviado||estado?.pago?.estado==='PROCESANDO'||estado?.pago?.estado==='INCIERTO'||r.estado==='PROCESANDO'||((!estado||estado.reserva.estado==='PENDIENTE')&&reserva.estado==='PROCESANDO');
  const esperandoComprobante=r.estado==='CONFIRMADA'&&['PENDIENTE','ENVIANDO'].includes(estado?.comprobante?.estado??'');
  useEffect(()=>{
   if(!sinResolver&&!esperandoComprobante)return;let cerrado=false;let timer:ReturnType<typeof setTimeout>;const limite=Date.now()+60000;setAgotado(false);const fin=setTimeout(()=>{cerrado=true;clearTimeout(timer);revision.current++;lectura.current?.abort();setVerificando(false);setAgotado(true);},60000);
