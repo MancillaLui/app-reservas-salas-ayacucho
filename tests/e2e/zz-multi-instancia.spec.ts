@@ -1,6 +1,7 @@
 import {test,expect,type APIRequestContext} from '@playwright/test';
 import {Pool} from 'pg';
 import {spawn} from 'node:child_process';
+import {randomUUID} from 'node:crypto';
 const bases=['http://127.0.0.1:3108','http://127.0.0.1:3109'];
 const sala='10000000-0000-4000-8000-000000000001',equipo='20000000-0000-4000-8000-000000000001';
 async function login(request:APIRequestContext,nombre:string){
@@ -44,6 +45,13 @@ test('dos procesos HTTP coordinan recursos, pagos, NOTIFY y workers sin duplicar
 
   const datos={retiro:new Date(t+2*86400000).toISOString(),devolucion:new Date(t+2*86400000+6*3600000).toISOString(),instrumentos:[{equipoId:equipo,cantidad:1}]};
   for(const base of bases){const r=await request.post(base+'/api/v1/alquileres',{headers,data:datos});expect(r.status()).toBe(201);alquileres.push((await r.json()).id);}
+  // Legacy room equipment remains part of the shared stock although new extras are disabled.
+  const historica=randomUUID();reservas.push(historica);
+  await db.query(`WITH r AS (INSERT INTO reservas(id,cliente_id,sala_id,inicio,fin,estado,total_centimos)
+   SELECT $2,cliente_id,$3,$4,$5,'CONFIRMADA',3000 FROM reservas WHERE id=$1 RETURNING id)
+   INSERT INTO reserva_equipos SELECT id,$6,1,1000 FROM r`,[id,historica,sala,datos.retiro,new Date(t+2*86400000+3600000).toISOString(),equipo]);
+  for(let i=0;i<bases.length;i++)expect((await request.post(bases[i]+`/api/v1/admin/alquileres/${alquileres[i]}/aprobar`,{headers:admin,data:{observaciones:'Inventario ocupado por reserva histórica'}})).status()).toBe(409);
+  expect((await request.post(bases[1]+`/api/v1/reservas/${historica}/cancelacion`,{headers,data:{motivo:'Liberar inventario histórico sintético'}})).status()).toBe(200);
   const aprobaciones=await Promise.all(bases.map((base,i)=>request.post(base+`/api/v1/admin/alquileres/${alquileres[i]}/aprobar`,{headers:admin,data:{observaciones:'Stock compartido entre procesos'}})));
   expect(aprobaciones.map(r=>r.status()).sort()).toEqual([200,409]);
 
