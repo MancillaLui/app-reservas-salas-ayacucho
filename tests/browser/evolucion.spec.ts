@@ -12,7 +12,7 @@ test('músico reprograma y ve historial sin volver a pagar',async({page})=>{
   await page.getByRole('link',{name:'Gestionar mi ensayo'}).click();await page.getByRole('button',{name:'Reprogramar ensayo'}).click();
   const d=new Date(Date.now()+7*86400000).toISOString().slice(0,10);await page.getByLabel('Nuevo inicio',{exact:true}).fill(d+'T18:00');await page.getByLabel('Motivo de reprogramación').fill('Ensayo una semana después');await page.getByRole('button',{name:'Confirmar nuevo horario'}).click();
   await expect(page.getByRole('heading',{name:'Historial de horarios'})).toBeVisible();await expect(page.locator('.historial-horario')).toContainText('Ensayo una semana después');
-  expect(f.pedidos.filter(p=>p.path.endsWith('/pago'))).toHaveLength(0);expect(f.pedidos.filter(p=>p.path.endsWith('/reprogramacion'))).toHaveLength(1);
+  expect(f.pedidos.filter(p=>p.path.endsWith('/pago')&&p.method==='POST')).toHaveLength(0);expect(f.pedidos.filter(p=>p.path.endsWith('/reprogramacion'))).toHaveLength(1);
 });
 test('reprogramación con conflicto conserva el horario y permite corregir',async({page})=>{
   await preparar(page,'CLIENTE');await page.route('**/api/v1/reservas/*/reprogramacion',r=>r.fulfill({status:409,json:{error:{message:'La sala está ocupada en el nuevo horario.'}}}));

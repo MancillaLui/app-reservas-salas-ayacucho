@@ -7,29 +7,30 @@ import {dinero} from '../compartido/formatos';
 export function PagoReserva({reserva,completado}:{reserva:Reserva;completado:(r:Reserva)=>void}){
  const [estado,setEstado]=useState<EstadoPagoReserva|null>(null),[error,setError]=useState(''),[verificando,setVerificando]=useState(true),[enviado,setEnviado]=useState(false),[ahora,setAhora]=useState(0),[ciclo,setCiclo]=useState(0),[agotado,setAgotado]=useState(false);
  const [escenario,setEscenario]=useState<EscenarioPago>('aprobado'),[mensaje,setMensaje]=useState<EscenarioMensaje>('normal');
+ const lectura=useRef<AbortController|null>(null);
  const lock=useRef(false),revision=useRef(0),vivo=useRef(true),actual=useRef({reserva,completado});actual.current={reserva,completado};
  const demo=process.env.NEXT_PUBLIC_DEMO_ESCENARIOS==='true';
  async function consultar(){
-  const turno=++revision.current;setVerificando(true);
-  try{const result=await api<EstadoPagoReserva>(`reservas/${reserva.id}/pago`);if(!vivo.current||turno!==revision.current)return;
+  const turno=++revision.current;lectura.current?.abort();const control=new AbortController();lectura.current=control;const timeout=setTimeout(()=>control.abort(),10000);setVerificando(true);
+  try{const result=await api<EstadoPagoReserva>(`reservas/${reserva.id}/pago`,'GET',undefined,{},control.signal);if(!vivo.current||turno!==revision.current)return;
    setEstado(result);setEnviado(false);setError('');
    if(result.reserva.estado!==actual.current.reserva.estado)actual.current.completado(result.reserva);
   }catch{if(vivo.current&&turno===revision.current)setError('No pudimos consultar el estado. Actualiza antes de intentar otra operación.');}
-  finally{if(vivo.current&&turno===revision.current)setVerificando(false);}
+  finally{clearTimeout(timeout);if(lectura.current===control)lectura.current=null;if(vivo.current&&turno===revision.current)setVerificando(false);}
  }
  const consultarRef=useRef(consultar);consultarRef.current=consultar;
- useEffect(()=>{vivo.current=true;setEstado(prev=>prev?.reserva.id===reserva.id&&prev.reserva.estado===reserva.estado?prev:null);void consultarRef.current();const t=reserva.estado==='PENDIENTE'?setInterval(()=>setAhora(Date.now()),1000):undefined;setAhora(Date.now());return()=>{vivo.current=false;revision.current++;clearInterval(t);};},[reserva.id,reserva.estado]);
+ useEffect(()=>{vivo.current=true;setEstado(prev=>prev?.reserva.id===reserva.id&&prev.reserva.estado===reserva.estado?prev:null);void consultarRef.current();const t=reserva.estado==='PENDIENTE'?setInterval(()=>setAhora(Date.now()),1000):undefined;setAhora(Date.now());return()=>{vivo.current=false;revision.current++;lectura.current?.abort();clearInterval(t);};},[reserva.id,reserva.estado]);
  const r=estado?.reserva??reserva;
  const sinResolver=enviado||estado?.pago?.estado==='PROCESANDO'||estado?.pago?.estado==='INCIERTO'||r.estado==='PROCESANDO'||reserva.estado==='PROCESANDO';
  const esperandoComprobante=r.estado==='CONFIRMADA'&&['PENDIENTE','ENVIANDO'].includes(estado?.comprobante?.estado??'');
  useEffect(()=>{
-  if(!sinResolver&&!esperandoComprobante)return;let cerrado=false;let timer:ReturnType<typeof setTimeout>;const limite=Date.now()+60000;setAgotado(false);
+  if(!sinResolver&&!esperandoComprobante)return;let cerrado=false;let timer:ReturnType<typeof setTimeout>;const limite=Date.now()+60000;setAgotado(false);const fin=setTimeout(()=>{cerrado=true;clearTimeout(timer);revision.current++;lectura.current?.abort();setVerificando(false);setAgotado(true);},60000);
   const paso=async()=>{if(cerrado)return;if(Date.now()>=limite){setAgotado(true);return;}if(document.visibilityState!=='hidden')await consultarRef.current();if(!cerrado)timer=setTimeout(()=>void paso(),2000);};
-  timer=setTimeout(()=>void paso(),2000);return()=>{cerrado=true;clearTimeout(timer);};
+  timer=setTimeout(()=>void paso(),2000);return()=>{cerrado=true;clearTimeout(timer);clearTimeout(fin);};
  },[sinResolver,esperandoComprobante,ciclo,reserva.id]);
  async function pagar(){
   if(lock.current||verificando||enviado||error||reserva.estado!=='PENDIENTE'||!estado||estado.reserva.id!==reserva.id||estado.pago||r.estado!=='PENDIENTE')return;
-  lock.current=true;revision.current++;setEnviado(true);setError('');
+  lock.current=true;revision.current++;lectura.current?.abort();setEnviado(true);setError('');
   try{await api<Reserva>(`reservas/${reserva.id}/pago`,'POST',{escenario:demo?escenario:'aprobado',mensaje:demo?mensaje:'normal'},{'Idempotency-Key':`web-${reserva.id}`});}
   catch{if(vivo.current)setError('Estamos comprobando el resultado del intento.');}
   finally{if(vivo.current)await consultarRef.current();lock.current=false;}
