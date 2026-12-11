@@ -6,6 +6,8 @@ Operación utiliza Supabase gestionado. Pruebas y carga utilizan el proyecto Doc
 
 Node 24 y `npm ci` instalan versiones del lockfile. Operación requiere `.env.local` a partir de `.env.example`, TLS verificado y rol ADMIN asignado por SQL autorizado. No proyectar ni versionar credenciales. Consultar [README](../../README.md) para comandos.
 
+El runner de integración cierra exclusivamente sus procesos temporales. En Windows, `taskkill` tiene un plazo máximo y, si falla, se intenta detener el proceso mediante su handle de Node; se confirma su salida y se eliminan los listeners de espera. Después de detener PostgreSQL se libera su referencia en embedded-postgres para impedir que el hook de salida espere otra vez un evento ya ocurrido. Los fallos de cierre se conservan como errores; no se borran directorios ni se cierran procesos por nombre.
+
 ## E2E con dos instancias
 
 Para sesiones humanas, `npm run test:e2e -- --usabilidad` conserva abierta una demo local con Auth/PostgreSQL reales y worker continuo, usando únicamente cuentas y datos sintéticos. Ctrl+C detiene sus procesos y después Supabase local. Ese modo no ejecuta Playwright ni publica datos en operación. Seguir [el protocolo](USABILIDAD.md).
@@ -50,3 +52,34 @@ Entrega comprobada: SHA `4b6882b7c20fce1697041feaecb5f1ac1fbf7360`, [release y p
 `npm run db:restore:test` compara cantidades y hashes de siete grupos de datos tras restaurar 100.000 reservas y 10.000 alquileres sintéticos. El tiempo técnico medido no constituye RTO/RPO de operación.
 
 La infraestructura y los workflows preparados no equivalen a un despliegue ejecutado. El estado comprobado se registra en [matriz](MATRIZ.md) y en los manifests de evidencia. Las validaciones con participantes, la exposición oral y el uptime mensual requieren observación humana o tiempo adicional.
+
+## Criterios para ampliar capacidad
+
+Objetivo académico: 20 personas simultáneas. VUs de k6 representan el perfil programado, no equivalen automáticamente a personas. Antes de ampliar, repetir el perfil de diez minutos en un entorno comparable al alojamiento previsto, con p95 < 3 s, errores inesperados < 1 % y cero violaciones de integridad instrumentadas. Conservar SHA, hardware, dataset y resultados; no sustituir las corridas históricas.
+
+Frontend: comprobar tiempos de navegación y descarga en móvil, tamaño de JS/CSS y cabeceras de los assets. La CDN cubre `/_next/static`, no todas las respuestas de la API. Repetir los recorridos de reserva y alquiler después de cualquier cambio.
+
+Backend: ampliar instancias solo si el plan lo permite y las mediciones lo justifican. Antes, repetir E2E de dos procesos, confirmar NOTIFY y workers concurrentes. Mantener los mismos secretos/configuración por instancia y comprobar salud y versión tras desplegar. Las pruebas locales no demuestran balanceo de tráfico en Render.
+
+Base de datos: cada proceso Database tiene un pool máximo de 10 conexiones por defecto; LISTEN ocupa una mientras está conectado. Presupuestar `DATABASE_POOL_MAX × procesos web + pools de workers y scripts + margen administrativo` contra el límite real del proveedor. No aumentar instancias sin ese cálculo. Registrar cola del pool, timeouts y consultas lentas antes de modificar límites.
+
+Configuración del backend (solo servidor, nunca `NEXT_PUBLIC_`):
+
+| Variable | Predeterminado | Valores permitidos | Efecto |
+|---|---|---|---|
+| `DATABASE_POOL_MAX` | 10 | Entero de 2 a 100 | Máximo de conexiones por proceso; mínimo 2 para permitir LISTEN y consultas |
+| `DATABASE_POOL_MAX_WAITING` | 100 | Entero de 1 a 10000 | Rechaza nuevas consultas/transacciones con 503 cuando la cola alcanza el límite |
+
+Omitir las variables conserva el comportamiento anterior. Valores vacíos, decimales o fuera de rango producen `CONFIGURACION_INVALIDA`, sin incluir su contenido en el mensaje. Tras cambiar configuración, reiniciar/desplegar los procesos. El endpoint autorizado `GET /api/v1/admin/operacion` informa el máximo configurado de esa instancia junto con conexiones totales, libres y en espera; no agrega otros procesos. El guard de cola es una protección de admisión, no un límite de usuarios concurrentes ni una garantía de latencia. Cambiar estos límites exige repetir mediciones; no acredita por sí solo mayor capacidad.
+
+Para justificar índices, usar EXPLAIN (ANALYZE, BUFFERS) sobre lecturas representativas en la base sintética, con el mismo dataset antes/después. Revisar filas examinadas, buffers y tiempo; no crear índices solo por intuición. Réplicas y particionamiento quedan como opciones futuras si el volumen y las mediciones lo requieren, no como requisitos para 20 personas.
+
+## Cierre pendiente con el propietario
+
+- GitHub, entorno production: configurar los secretos y variables enumerados arriba. La publicación ahora valida la configuración antes de crear la release; no imprime valores privados. Elegir `deployment=api` permite usar el despliegue automatizado ya implementado. Su ejecución real sigue pendiente hasta contar con configuración y CI aprobado del SHA elegido.
+- Supabase del proyecto correcto: verificar Site URL y permitir el origen público seguido de `/ingresar` como retorno. Probar registro con una cuenta de prueba, enlace recibido por correo e inicio de sesión; registrar fecha, SHA y resultado sin tokens ni datos personales.
+- Requisitos: entrevistar al responsable del local y músicos; confirmar tarifas, duración, cancelaciones, aprobación y devolución. Registrar acuerdos y discrepancias antes de cambiar reglas.
+- Usabilidad: ejecutar las cinco sesiones del protocolo USABILIDAD.md. Completar el registro solo con observaciones reales y priorizar bloqueos encontrados. Las pruebas automáticas no reemplazan estas sesiones.
+- Dominio propio: únicamente si la rúbrica lo exige, aportar el nombre de dominio y acceso al proveedor DNS. Los subdominios existentes permiten documentar DNS/CDN sin comprar otro dominio.
+
+Los reportes de verificación del despliegue por API se conservan como artefactos de Actions durante 14 días. En modo manual no se genera automáticamente evidencia de que Render haya desplegado.

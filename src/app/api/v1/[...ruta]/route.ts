@@ -63,7 +63,7 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       exigir(actor.role==='ADMIN',403,'PROHIBIDO','Se requiere administrador.');
       if(path==='admin/operacion'&&method==='GET') {
         const worker=(await s.db.query('SELECT ultimo_inicio,ultimo_exito,tareas FROM operacion_worker WHERE nombre=$1',['principal'])).rows[0]??null;
-        return ok({worker,pool:{total:s.db.pool.totalCount,libres:s.db.pool.idleCount,esperando:s.db.pool.waitingCount,maximo:10},fecha:new Date().toISOString()});
+        return ok({worker,pool:{total:s.db.pool.totalCount,libres:s.db.pool.idleCount,esperando:s.db.pool.waitingCount,maximo:s.db.maxConexiones},fecha:new Date().toISOString()});
       }
       if(path==='admin/alquileres'&&method==='GET')return ok(await s.alquileres.pagina(actor,paginaAlquileres.parse(Object.fromEntries(req.nextUrl.searchParams))));
       if(ruta[1]==='alquileres'&&ruta.length===4&&method==='POST')return ok(await s.alquileres.actuar(actor,uuid.parse(ruta[2]),accionAlquilerSchema.parse(ruta[3]),observacionesSchema.parse(await body(req)).observaciones));
