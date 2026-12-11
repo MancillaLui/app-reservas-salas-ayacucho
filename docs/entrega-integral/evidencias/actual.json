@@ -6,7 +6,7 @@
   "carga": "cierre-academico-3c05349/carga",
   "comparacion": "cierre-academico-3c05349/planes-ci.json",
   "validacionDosProcesos": "cierre-academico-3c05349/ci-resumen.json",
-  "limites": "Alcance académico validado en runner. Usabilidad humana y retorno de correo pendientes. No acredita capacidad del hosting.",
+  "limites": "Alcance académico validado en runner. Correo confirmado por el propietario y acceso autenticado observado. Pendientes validación de requisitos con interesados y cinco sesiones de usabilidad humana. No acredita capacidad del hosting.",
   "anterior": {
     "fecha": "2026-12-06",
     "shaPublicado": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",

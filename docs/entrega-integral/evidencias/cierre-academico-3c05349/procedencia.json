@@ -14,7 +14,7 @@
   },
   "pendientes": [
     "Cinco sesiones de usabilidad humana",
-    "Prueba real de recepción y apertura del correo de confirmación; Site URL y retorno ya verificados"
+    "Validación de requisitos con responsable del local y músicos"
   ],
   "limites": [
     "Datos de carga del runner compartido, no capacidad del hosting.",
@@ -22,7 +22,7 @@
   ],
   "hashes": {
     "admin-390.png": "b3b3e6db043938578a619dfdbfd9996c29a15e050228222df5ac2a0e1e9b45b5",
-    "auth-config.json": "025c8bbad1fe73146184cef823e96dcf0e0c49cc8d643c827263188f0c44ef4f",
+    "auth-config.json": "46326f43582fb91235bc02eb96807998d0ff6a6fb4a9f43e02bb90c79ecbf337",
     "carga/ejecuciones.json": "a82b8b9dc2ac2528cdf6773c759124b0f359d958eedf3a89b7d32645f5ea2bb0",
     "carga/entorno.json": "9618954b8f3e2263a4f5350e98ca5d44a317eedc1d23c250585039cda40738e5",
     "carga/k6-20.json": "db9ba178b618b70c58c872633798465583a64698f625c73d7d395700975b98b3",

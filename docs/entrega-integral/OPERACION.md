@@ -90,10 +90,10 @@ La migración `20261211022604_optimizar_listados_admin.sql` añade índices de p
 
 El diagnóstico ahora mide antes/después de la migración en la misma base, con calentamiento en ambas fases y verificación de las dos primeras páginas. CI ejecuta `db:plans:local` y conserva el reporte en sus artefactos. La creación de índices ocurre en la transacción del migrador, con `lock_timeout=5s` y `statement_timeout=60s`; puede bloquear escrituras durante su construcción. Si encuentra actividad incompatible o excede el plazo, revierte el archivo y el despliegue falla para reintentar después. No se promete migración sin bloqueo. [Muestra local inicial](evidencias/listados-admin-local/resumen.json).
 
-## Cierre pendiente con el propietario
+## Cierre operativo y pendientes con el propietario
 
-- GitHub, entorno production: configurar los secretos y variables enumerados arriba. La publicación ahora valida la configuración antes de crear la release; no imprime valores privados. Elegir `deployment=api` permite usar el despliegue automatizado ya implementado. Su ejecución real sigue pendiente hasta contar con configuración y CI aprobado del SHA elegido.
-- Supabase del proyecto correcto: verificar Site URL y permitir el origen público seguido de `/ingresar` como retorno. Probar registro con una cuenta de prueba, enlace recibido por correo e inicio de sesión; registrar fecha, SHA y resultado sin tokens ni datos personales.
+- GitHub y Render: configuración y despliegue por API aprobados para `3c05349`. Las ejecuciones y comprobaciones se enlazan en [CIERRE-ACADEMICO.md](CIERRE-ACADEMICO.md).
+- Supabase: Site URL y retorno `/ingresar` verificados; el propietario confirmó el correo el 10 de diciembre de 2026 (Lima) y se observó acceso autenticado a la aplicación. [Evidencia y límites](evidencias/cierre-academico-3c05349/auth-config.json).
 - Requisitos: entrevistar al responsable del local y músicos; confirmar tarifas, duración, cancelaciones, aprobación y devolución. Registrar acuerdos y discrepancias antes de cambiar reglas.
 - Usabilidad: ejecutar las cinco sesiones del protocolo USABILIDAD.md. Completar el registro solo con observaciones reales y priorizar bloqueos encontrados. Las pruebas automáticas no reemplazan estas sesiones.
 - Dominio propio: únicamente si la rúbrica lo exige, aportar el nombre de dominio y acceso al proveedor DNS. Los subdominios existentes permiten documentar DNS/CDN sin comprar otro dominio.

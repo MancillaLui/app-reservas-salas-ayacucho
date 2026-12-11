@@ -2,7 +2,7 @@
 
 Aplicación académica con Next.js, TypeScript, Supabase Auth y PostgreSQL. Reserva de sala por duración real y alquiler externo independiente, con aprobación, pago manual, entrega y devolución. Pago de sala y mensajería simulados.
 
-[Abrir EnsayaYa](https://ensaya-web.onrender.com). Consultar el [cierre académico vigente](docs/entrega-integral/CIERRE-ACADEMICO.md) para versión publicada, pruebas, carga, HTTPS, DNS y CDN. La prueba real de confirmación de correo aún está pendiente.
+[Abrir EnsayaYa](https://ensaya-web.onrender.com). Consultar el [cierre académico vigente](docs/entrega-integral/CIERRE-ACADEMICO.md) para versión publicada, pruebas, carga, HTTPS, DNS y CDN. Correo de prueba confirmado por el propietario y acceso autenticado verificado; detalles y límites en el cierre académico.
 
 La documentación vigente está en [la entrega integral](docs/entrega-integral/INFORME.md), su [matriz de 16 criterios](docs/entrega-integral/MATRIZ.md) y la [especificación previa a las mejoras](docs/entrega-integral/ESPECIFICACION.md). Las evidencias de Sprint 1 y Sprint 2 conservan fecha, alcance y resultados históricos; no certifican automáticamente esta revisión.
 

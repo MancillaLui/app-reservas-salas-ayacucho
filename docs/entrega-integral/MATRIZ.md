@@ -13,7 +13,7 @@ Preparación original: 6 de diciembre de 2026, Lima. Estado actualizado: [cierre
 | 7 | Interfaz y UX | 42/42 interfaz, capturas y USABILIDAD.md | Parcial: revisión técnica aprobada; cero sesiones humanas, cinco pendientes |
 | 8 | Escalabilidad frontend/backend | E2E, DNS/CDN, pool configurable y carga 48701447992 | Cubierto en alcance académico: 20/50 VUs aprobados en runner; no capacidad del hosting |
 | 9 | Escalabilidad BD | Índices, planes antes/después, telemetría y restauración | Cubierto para dataset 100k/10k y perfiles medidos; sin atribuir mejora causal ni capacidad ilimitada |
-| 10 | DNS y CDN | Publicación 48702441594 y rutas-publicas.json | DNS/HTTPS/CDN verificados para 3c05349; Site URL y retorno correctos; parcial solo por prueba real de correo pendiente |
+| 10 | DNS y CDN | Publicación 48702441594 y rutas-publicas.json | Cubierto: DNS/HTTPS/CDN, Site URL y retorno configurado; correo confirmado por el propietario y acceso autenticado observado (auth-config.json) |
 | 11 | Caché | cache.unit y entrega.integration | TTL 30 s, single-flight, NOTIFY y fallback por TTL |
 | 12 | CI/CD | validacion.yml/publicar.yml y ejecuciones enlazadas en cierre | Cubierto: publicación iniciada manualmente y despliegue Render automatizado por API, respaldo y verificación aprobados |
 | 13 | k6 | load:objetivo y corrida 48701447992 | Aprobado: 20/50 VUs durante 10 min y ADMIN 1 VU/60 s; estrés 2.000 separado y fallos históricos conservados |

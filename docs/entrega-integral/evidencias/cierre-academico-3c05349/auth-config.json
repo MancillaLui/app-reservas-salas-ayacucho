@@ -8,7 +8,23 @@
   ],
   "configuracionVerificada": true,
   "cambiosRealizados": false,
-  "correoRecibido": null,
-  "retornoRealVerificado": null,
-  "pendiente": "Registro de prueba, recepción del correo y apertura del enlace con retorno a la aplicación."
+  "correoRecibido": true,
+  "retornoRealVerificado": true,
+  "pendiente": null,
+  "confirmacionUsuario": {
+    "fechaLima": "2026-12-10",
+    "fuente": "Confirmación expresa del propietario en el chat tras completar el correo de prueba",
+    "correoYEnlace": "Recepción y apertura informadas por el usuario"
+  },
+  "observacionDirecta": {
+    "sesionAutenticada": true,
+    "rolVisible": "Músico",
+    "rutas": [
+      "/cliente",
+      "/cliente/reservas"
+    ],
+    "resultado": "Listado accesible con estado vacío y sin error",
+    "limite": "No se observó directamente el buzón ni el paso intermedio por /ingresar; se verificó su configuración y el acceso final."
+  },
+  "privacidad": "Sin correo personal, identificadores de usuario, contraseñas ni tokens."
 }
