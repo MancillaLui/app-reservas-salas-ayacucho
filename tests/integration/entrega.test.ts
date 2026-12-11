@@ -4,7 +4,7 @@ import {bloquearRecursos} from '../../src/servidor/infraestructura/persistencia/
 import {crearServicios} from '../../src/servidor/composicion';
 import {tick} from '../../src/servidor/infraestructura/tareas/worker';
 import {esquemaPruebas} from './esquema';
-import {paginaReservas,paginaAlquileres} from '../../src/servidor/modulos/reservas/presentacion/schemas';
+import {paginaReservas,paginaAlquileres,paginaPagos,paginaNotificaciones} from '../../src/servidor/modulos/reservas/presentacion/schemas';
 import type {Actor} from '../../src/compartido/contratos/tipos';
 let db:Database;
 const cliente:Actor={id:'30000000-0000-4000-8000-000000000001',role:'CLIENTE'};
@@ -73,4 +73,29 @@ test('bloqueos normalizan UUID en mayúsculas y vencimientos lógicos no esperan
  const row=(await db.query('SELECT id FROM reservas')).rows[0];await db.query("UPDATE reservas SET vence_en=now()-interval '1 minute' WHERE id=$1",[row.id]);
  expect((await a.reservas.pagina({...cliente,role:'ADMIN'},{estado:'ACTIVAS',orden:'proximas'})).items).toHaveLength(0);
  expect((await a.reservas.pagina({...cliente,role:'ADMIN'},{estado:'EXPIRADA'})).items[0].estado).toBe('EXPIRADA');
+});
+
+test('operaciones administrativas recorren más de 200 registros y filtran en SQL sin perder precisión',async()=>{
+ await db.query("INSERT INTO reservas(id,cliente_id,sala_id,inicio,fin,estado,total_centimos) SELECT gen_random_uuid(),$1,$2,now()-g*interval '2 hours',now()-g*interval '2 hours'+interval '1 hour','CANCELADA',2000 FROM generate_series(1,231) g",[cliente.id,sala]);
+ await db.query("INSERT INTO pagos(id,reserva_id,clave,monto_centimos,estado,creado_en) SELECT gen_random_uuid(),id,'prueba-paginacion',2000,'APROBADO','2026-01-02 05:00:00.123456+00' FROM reservas");
+ await db.query("INSERT INTO notificaciones(id,reserva_id,escenario,comprobante,estado,creada_en) SELECT gen_random_uuid(),id,'normal','{}','ENVIADA','2026-01-02 05:00:00.123456+00' FROM reservas");
+ const s=crearServicios(db),admin={...cliente,role:'ADMIN' as const};
+ for(const consultar of [s.admin.paginaPagos.bind(s.admin),s.admin.paginaNotificaciones.bind(s.admin)]){
+   const ids:string[]=[];let cursor:string|undefined;
+   do{const pagina=await consultar(admin,{limit:25,cursor});expect(pagina.items.length).toBeLessThanOrEqual(25);ids.push(...pagina.items.map(x=>x.id));cursor=pagina.nextCursor??undefined;}while(cursor);
+   expect(ids).toHaveLength(231);expect(new Set(ids).size).toBe(231);
+   expect(()=>consultar(cliente,{})).toThrow('Se requiere administrador.');
+   await expect(consultar(admin,{cursor:'incorrecto'})).rejects.toMatchObject({code:'CURSOR_INVALIDO'});
+   expect((await consultar(admin,{desde:'2026-01-03'})).items).toHaveLength(0);
+ }
+ const viejo=(await db.query("UPDATE pagos SET estado='INCIERTO',reembolso_pendiente=true,creado_en='2020-01-01' WHERE id=(SELECT id FROM pagos LIMIT 1) RETURNING *")).rows[0];
+ expect((await s.admin.paginaPagos(admin,{estado:'INCIERTO'})).items.map(x=>x.id)).toEqual([viejo.id]);
+ expect((await s.admin.paginaPagos(admin,{estado:'REEMBOLSO'})).items.map(x=>x.id)).toEqual([viejo.id]);
+ const aviso=(await db.query("UPDATE notificaciones SET estado='FALLIDA',creada_en='2020-01-01' WHERE id=(SELECT id FROM notificaciones LIMIT 1) RETURNING *")).rows[0];
+ expect((await s.admin.paginaNotificaciones(admin,{estado:'FALLIDA',reservaId:aviso.reserva_id})).items.map(x=>x.id)).toEqual([aviso.id]);
+ expect((await s.admin.paginaNotificaciones(admin,{desde:'2026-01-02',hasta:'2026-01-02',limit:100})).items).toHaveLength(100);
+ expect(paginaPagos.safeParse({limit:101}).success).toBe(false);
+ expect(paginaPagos.safeParse({estado:'FALLIDA'}).success).toBe(false);
+ expect(paginaNotificaciones.safeParse({reservaId:'abc'}).success).toBe(false);
+ expect(paginaNotificaciones.safeParse({desde:'2026-02-01',hasta:'2026-01-01'}).success).toBe(false);
 });

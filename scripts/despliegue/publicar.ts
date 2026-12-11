@@ -1,5 +1,6 @@
+import {cifrarRespaldo} from '../base-datos/cifrado';
 import {spawn} from 'node:child_process';
-import {createCipheriv,randomBytes,createHash} from 'node:crypto';
+import {createHash} from 'node:crypto';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 async function main(){
@@ -27,8 +28,7 @@ async function main(){
  }
  if(dump.subarray(0,5).toString()!=='PGDMP')throw new Error('Backup no tiene formato PostgreSQL custom; migración cancelada.');
  const dumpBytes=dump.length;
- const iv=randomBytes(12),cipher=createCipheriv('aes-256-gcm',key,iv),encrypted=Buffer.concat([cipher.update(dump),cipher.final()]);dump.fill(0);
- const archive=Buffer.concat([Buffer.from('ENSAYAYA1'),iv,cipher.getAuthTag(),encrypted]);
+ const archive=cifrarRespaldo(dump,key);dump.fill(0);
  await mkdir('output/backup',{recursive:true});await writeFile(`output/backup/${sha}.dump.enc`,archive);
  await writeFile(`output/backup/${sha}.json`,JSON.stringify({fecha:new Date().toISOString(),sha,backupMs:Date.now()-backupStarted,dumpBytes,cipherBytes:archive.length,cipherSha256:createHash('sha256').update(archive).digest('hex'),tls:'verify-full',cifrado:'AES-256-GCM'},null,2));
  const migration=await new Promise<number>((res,rej)=>{const p=spawn(process.execPath,['--import','tsx','scripts/base-datos/migrate.ts'],{stdio:'inherit',windowsHide:true});p.once('error',rej);p.once('exit',c=>res(c??1));});if(migration)throw new Error('Migraciones fallaron; despliegue cancelado.');

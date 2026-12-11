@@ -11,3 +11,6 @@ export const reporteSchema=z.object({desde:z.iso.date().optional(),hasta:z.iso.d
 const paginaBase=z.object({limit:z.coerce.number().int().min(1).max(100).default(25),cursor:z.string().regex(/^[A-Za-z0-9_-]+$/).max(512).optional(),desde:z.iso.date().optional(),hasta:z.iso.date().optional()});
 export const paginaReservas=paginaBase.extend({estado:z.enum(['ACTIVAS','PENDIENTE','PROCESANDO','CONFIRMADA','CANCELADA','EXPIRADA']).optional(),salaId:uuid.optional(),orden:z.enum(['recientes','proximas']).optional()}).strict().refine(x=>!x.desde||!x.hasta||x.desde<=x.hasta,{message:'Rango de fechas inválido.'});
 export const paginaAlquileres=paginaBase.extend({estado:z.enum(['SOLICITADO','APROBADO','ENTREGADO','DEVUELTO','RECHAZADO','CANCELADO']).optional()}).strict().refine(x=>!x.desde||!x.hasta||x.desde<=x.hasta,{message:'Rango de fechas inválido.'});
+
+export const paginaPagos=paginaBase.extend({estado:z.enum(['APROBADO','RECHAZADO','PROCESANDO','INCIERTO','REEMBOLSO']).optional()}).strict().refine(x=>!x.desde||!x.hasta||x.desde<=x.hasta,{message:'Rango de fechas inválido.'});
+export const paginaNotificaciones=paginaBase.extend({estado:z.enum(['PENDIENTE','ENVIANDO','ENVIADA','FALLIDA']).optional(),reservaId:uuid.optional()}).strict().refine(x=>!x.desde||!x.hasta||x.desde<=x.hasta,{message:'Rango de fechas inválido.'});

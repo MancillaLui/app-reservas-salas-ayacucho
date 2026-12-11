@@ -99,3 +99,13 @@ El diagnóstico ahora mide antes/después de la migración en la misma base, con
 - Dominio propio: únicamente si la rúbrica lo exige, aportar el nombre de dominio y acceso al proveedor DNS. Los subdominios existentes permiten documentar DNS/CDN sin comprar otro dominio.
 
 Los reportes de verificación del despliegue por API se conservan como artefactos de Actions durante 14 días. En modo manual no se genera automáticamente evidencia de que Render haya desplegado.
+
+## Paginación de operaciones, transporte y recuperación cifrada
+
+Las pantallas de pagos y comprobantes usan `GET /api/v1/admin/pagos/pagina` y `GET /api/v1/admin/notificaciones/pagina`, con `{items,nextCursor}`, 25 resultados por defecto y máximo 100. Los filtros de estado se aplican en SQL antes del límite. Pagos admite `REEMBOLSO`; comprobantes permite `reservaId` completo. Ambos admiten `desde`/`hasta` inclusivos por fecha de creación en Lima y cursor estable por fecha e ID. Cambiar filtros reinicia la navegación. Los indicadores son de la página actual. Los endpoints antiguos conservan su respuesta de array limitada a 200 para compatibilidad; las pantallas ya no dependen de ellos.
+
+La migración de índices de operaciones usa límites de espera de 5 s y ejecución de 60 s; añade coste de almacenamiento/escritura y puede bloquear durante su creación. No modifica datos ni permisos. El smoke administrativo incluye las nuevas páginas.
+
+El transporte del cliente realiza un único intento y limita a 20 s la petición y lectura del cuerpo. Distingue error de red, timeout, cancelación y respuesta no JSON. Una mutación interrumpida puede haberse aplicado: el mensaje pide comprobar el estado antes de enviarla otra vez. No introduce reintentos de reservas ni pagos.
+
+`db:restore:test` ahora usa las mismas funciones de cifrado que la publicación (ENSAYAYA1, AES-256-GCM), guarda y vuelve a leer únicamente el archivo cifrado, descifra en memoria y restaura en una base desechable. Rechaza clave incorrecta y alteración del archivo; compara cantidades y hashes de todas las tablas del esquema public. Genera pagos, notificaciones e historiales sintéticos con los servicios del negocio. No acredita recuperación del servicio Auth gestionado ni RTO/RPO de producción. El reporte se conserva en `test-results/recuperacion/resumen.json`; nunca se utiliza la clave real de producción en esta prueba.

@@ -31,3 +31,28 @@ test('pagos y comprobantes usan sus pantallas y contratos',async({page})=>{
 test('error al verificar sesión no carga ni muestra datos administrativos',async({page})=>{
   const f=await preparar(page,'ADMIN');await page.route('**/api/v1/yo',r=>r.fulfill({status:503,json:{error:{message:'Servicio de identidad temporalmente no disponible'}}}));await page.goto('/admin');await expect(page.getByRole('button',{name:'Volver a comprobar sesión'})).toBeVisible();expect(f.pedidos.some(p=>p.path.startsWith('admin/'))).toBe(false);await expect(page.locator('.metricas')).toHaveCount(0);
 });
+
+test('pagos y comprobantes navegan páginas y envían filtros al servidor',async({page})=>{
+ await preparar(page,'ADMIN');
+ const consultas:string[]=[];
+ await page.route('**/api/v1/admin/pagos/pagina**',async route=>{
+   const url=new URL(route.request().url());consultas.push(url.search);
+   const segunda=url.searchParams.has('cursor'),filtrada=url.searchParams.has('estado');
+   await route.fulfill({json:{items:[{id:segunda?'segundo':'primero',reserva_id:RESERVA,estado:filtrada?'INCIERTO':'APROBADO',monto_centimos:2000,reembolso_pendiente:false,creado_en:new Date().toISOString(),referencia:segunda?'Página dos':'Página uno'}],nextCursor:segunda||filtrada?null:'cursor-sintetico'}});
+ });
+ await page.goto('/admin/pagos');await expect(page.getByText('Página uno',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Página siguiente'}).click();await expect(page.getByText('Página dos',{exact:true})).toBeVisible();
+ await page.getByRole('button',{name:'Por conciliar',exact:true}).click();await expect(page.locator('.estado-incierto')).toBeVisible();
+ expect(consultas.some(q=>q.includes('cursor=cursor-sintetico'))).toBe(true);
+ expect(new URLSearchParams(consultas.at(-1)).get('estado')).toBe('INCIERTO');expect(new URLSearchParams(consultas.at(-1)).has('cursor')).toBe(false);
+ let filtro='';await page.route('**/api/v1/admin/notificaciones/pagina**',async route=>{filtro=new URL(route.request().url()).search;await route.fulfill({json:{items:[],nextCursor:null}});});
+ await page.goto('/admin/comprobantes');await page.getByRole('searchbox',{name:'Buscar por reserva'}).fill(RESERVA);await page.getByRole('button',{name:'Buscar reserva',exact:true}).click();
+ await expect.poll(()=>new URLSearchParams(filtro).get('reservaId')).toBe(RESERVA);
+});
+
+test('respuesta HTML en operaciones muestra un error legible y permite volver a cargar',async({page})=>{
+ await preparar(page,'ADMIN');let fallo=true;
+ await page.route('**/api/v1/admin/pagos/pagina**',async route=>{if(fallo)await route.fulfill({status:502,contentType:'text/html',body:'<html>Error interno privado</html>'});else await route.fulfill({json:{items:[],nextCursor:null}});});
+ await page.goto('/admin/pagos');await expect(page.locator('.aviso.error')).toContainText('respuesta no válida');await expect(page.locator('body')).not.toContainText('Error interno privado');
+ fallo=false;await page.getByRole('button',{name:'Actualizar',exact:true}).click();await expect(page.locator('.aviso.error')).toHaveCount(0);
+});

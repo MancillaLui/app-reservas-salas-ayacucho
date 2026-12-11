@@ -168,3 +168,14 @@ test('fallo del comprobante no cambia el pago confirmado',async()=>{
  const s=await mockServices.reservas.estadoPago(cliente,r.id);expect(s).toMatchObject({reserva:{estado:'CONFIRMADA'},pago:{estado:'APROBADO'},comprobante:{estado:'FALLIDA'}});
  await expect(mockServices.reservas.estadoPago(cliente,randomUUID())).rejects.toMatchObject({status:404});
 });
+
+test('REST páginas de operaciones mantienen permisos y rechazan filtros inválidos',async()=>{
+ for(const recurso of ['pagos','notificaciones']){
+   const path='admin/'+recurso+'/pagina';
+   expect((await request(path)).status).toBe(401);
+   expect((await request(path,'GET',undefined,'cliente')).status).toBe(403);
+   const r=await request(path,'GET',undefined,'admin');expect(r.status).toBe(200);expect(await r.json()).toEqual({items:[],nextCursor:null});
+   expect((await request(path+'?limit=101','GET',undefined,'admin')).status).toBe(400);
+   expect((await request(path+'?cursor=incorrecto','GET',undefined,'admin')).status).toBe(400);
+ }
+});

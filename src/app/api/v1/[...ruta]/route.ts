@@ -3,7 +3,7 @@ import {registrarErrorApi} from '../../../../servidor/infraestructura/observabil
 import { ZodError,z } from 'zod';
 import { servicios } from '../../../../servidor/composicion';
 import { AppError,exigir } from '../../../../compartido/dominio/errores';
-import { intervalo,reservaSchema,recursoSchema,pagoSchema,motivoSchema,bloqueoSchema,reprogramacionSchema,reporteSchema,paginaReservas,paginaAlquileres,uuid } from '../../../../servidor/modulos/reservas/presentacion/schemas';
+import { intervalo,reservaSchema,recursoSchema,pagoSchema,motivoSchema,bloqueoSchema,reprogramacionSchema,reporteSchema,paginaReservas,paginaAlquileres,paginaPagos,paginaNotificaciones,uuid } from '../../../../servidor/modulos/reservas/presentacion/schemas';
 import { openapi } from '../../../../servidor/documentacion/openapi';
 import {solicitudAlquilerSchema,accionAlquilerSchema,observacionesSchema} from '../../../../servidor/modulos/alquileres/presentacion/schemas';
 export const runtime='nodejs';
@@ -82,6 +82,8 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       if(path==='admin/bloqueos'&&method==='GET') return ok(await s.admin.bloqueos(actor));
       if(path==='admin/bloqueos'&&method==='POST') return ok(await s.admin.crearBloqueo(actor,bloqueoSchema.parse(await body(req))),201);
       if(ruta[1]==='bloqueos'&&ruta.length===3&&method==='DELETE') { await s.admin.desbloquear(actor,uuid.parse(ruta[2])); return new NextResponse(null,{status:204}); }
+      if(path==='admin/pagos/pagina'&&method==='GET')return ok(await s.admin.paginaPagos(actor,paginaPagos.parse(Object.fromEntries(req.nextUrl.searchParams))));
+      if(path==='admin/notificaciones/pagina'&&method==='GET')return ok(await s.admin.paginaNotificaciones(actor,paginaNotificaciones.parse(Object.fromEntries(req.nextUrl.searchParams))));
       if(path==='admin/pagos'&&method==='GET') return ok(await s.admin.pagos(actor));
       if(ruta[1]==='pagos'&&ruta[3]==='conciliacion'&&ruta.length===4&&method==='POST') return ok(await s.admin.conciliar(actor,uuid.parse(ruta[2]),z.object({aprobado:z.boolean()}).strict().parse(await body(req)).aprobado));
       if(path==='admin/notificaciones'&&method==='GET') return ok(await s.admin.notificaciones(actor));

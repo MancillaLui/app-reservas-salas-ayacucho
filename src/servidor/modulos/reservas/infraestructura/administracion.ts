@@ -2,8 +2,8 @@ import {bloquearRecursos,bloquearReserva} from '../../../infraestructura/persist
 import { randomUUID } from 'node:crypto';
 import type { Database } from '../../../infraestructura/persistencia/database';
 import type { Actor,Reserva } from '../../../../compartido/contratos/tipos';
-import type { PagoRegistro,NotificacionRegistro } from '../dominio/administracion-port';
-import { exigir } from '../../../../compartido/dominio/errores';
+import type { PagoRegistro,NotificacionRegistro,ConsultaOperacion } from '../dominio/administracion-port';
+import { AppError, exigir } from '../../../../compartido/dominio/errores';
 import { expirar } from '../../../infraestructura/persistencia/ocupacion';
 import { validarIntervalo } from '../dominio/reglas';
 import { leerReserva, normalizar, PgReservaRepository } from './pg-reserva-repository';
@@ -47,6 +47,27 @@ export class AdministracionReservas {
       const result=await c.query("UPDATE reservas SET estado='CANCELADA' WHERE id=$1 AND tipo='BLOQUEO' AND estado='CONFIRMADA' RETURNING id",[id]);
       exigir(result.rowCount,404,'NO_ENCONTRADO','Bloqueo no encontrado.');
     });
+  }
+  paginaPagos(actor:Actor,q:ConsultaOperacion) {this.admin(actor);return this.paginaOperacion<PagoRegistro>('pagos','creado_en',q);}
+  paginaNotificaciones(actor:Actor,q:ConsultaOperacion) {this.admin(actor);return this.paginaOperacion<NotificacionRegistro>('notificaciones','creada_en',q);}
+  private async paginaOperacion<T>(tabla:'pagos'|'notificaciones',fecha:'creado_en'|'creada_en',q:ConsultaOperacion):Promise<import('../../../../compartido/contratos/tipos').Pagina<T>> {
+    const args:unknown[]=[],where:string[]=[];
+    const bind=(v:unknown)=>{args.push(v);return '$'+args.length;};
+    if(q.estado==='REEMBOLSO'&&tabla==='pagos')where.push('reembolso_pendiente=true');
+    else if(q.estado)where.push('estado='+bind(q.estado));
+    if(q.reservaId)where.push('reserva_id='+bind(q.reservaId)+'::uuid');
+    if(q.desde)where.push(fecha+'>=('+bind(q.desde)+"::date::timestamp AT TIME ZONE 'America/Lima')");
+    if(q.hasta)where.push(fecha+'<(('+bind(q.hasta)+"::date+1)::timestamp AT TIME ZONE 'America/Lima')");
+    if(q.cursor){
+      let x:{fecha:string;id:string};
+      try{x=JSON.parse(Buffer.from(q.cursor,'base64url').toString('utf8'));if(!x||typeof x.fecha!=='string'||!Number.isFinite(Date.parse(x.fecha))||typeof x.id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x.id))throw new Error();}
+      catch{throw new AppError(400,'CURSOR_INVALIDO','El cursor de paginación no es válido.');}
+      where.push('('+fecha+',id)<('+bind(x.fecha)+'::timestamptz,'+bind(x.id)+'::uuid)');
+    }
+    const limit=q.limit??25;
+    const result=await this.db.query('SELECT *, '+fecha+'::text AS "__cursorFecha" FROM '+tabla+(where.length?' WHERE '+where.join(' AND '):'')+' ORDER BY '+fecha+' DESC,id DESC LIMIT '+bind(limit+1),args);
+    const rows=result.rows.slice(0,limit),last=rows.at(-1);
+    return {items:normalizar(rows.map(({__cursorFecha,...row})=>row)) as T[],nextCursor:result.rows.length>limit&&last?Buffer.from(JSON.stringify({fecha:last.__cursorFecha,id:last.id})).toString('base64url'):null};
   }
   async pagos(actor:Actor) { this.admin(actor); return normalizar((await this.db.query<PagoRegistro>('SELECT * FROM pagos ORDER BY creado_en DESC LIMIT 200')).rows); }
   async conciliar(actor:Actor,pagoId:string,aprobado:boolean) {

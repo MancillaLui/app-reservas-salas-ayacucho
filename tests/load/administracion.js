@@ -21,7 +21,7 @@ function pagina(path,token,previos=[]){
  return valida?{...data,ids}:null;
 }
 export default function(token){
- for(const recurso of ['reservas','alquileres']){
+ for(const recurso of ['reservas','alquileres','pagos/pagina','notificaciones/pagina']){
   const primera=pagina('admin/'+recurso+'?limit=25',token);
   if(primera?.nextCursor)pagina('admin/'+recurso+'?limit=25&cursor='+encodeURIComponent(primera.nextCursor),token,primera.ids);
  }
