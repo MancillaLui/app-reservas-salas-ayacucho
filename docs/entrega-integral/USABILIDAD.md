@@ -2,6 +2,10 @@
 
 Estado: protocolo preparado; cero participantes observados. No se atribuyen resultados de Playwright a personas reales.
 
+## Revisión técnica separada
+
+La suite `test:ui` verifica móvil (390 px), tableta (768 px), escritorio (1365 px), ausencia de desbordamiento horizontal, contraste de los elementos muestreados, foco visible, estados de carga/error/vacío y navegación por rol. La prueba de catálogo comprueba apertura con Enter, cierre con Escape y retorno del foco sin enviar cambios. Los reportes de navegador, contraste y capturas quedan en los artefactos de CI. Esta revisión no constituye una auditoría WCAG completa ni sustituye las sesiones siguientes. Mantener el registro de participantes en pendiente hasta observarlas.
+
 ## Participantes y consentimiento
 
 Cinco personas, preferentemente músicos o responsables de un local. Identificadores P01–P05, sin nombres ni correos en el informe. Explicar que se evalúa la interfaz, pedir consentimiento para notas y usar cuentas/datos sintéticos. No realizar pagos reales.

@@ -1,6 +1,16 @@
 import {test,expect} from '@playwright/test';
 import {preparar} from './fixtures';
 
+test('catálogo permite abrir y cerrar el formulario con teclado y recupera el foco',async({page})=>{
+ const f=await preparar(page,'ADMIN');await page.setViewportSize({width:390,height:844});await page.goto('/admin/catalogo');
+ const abrir=page.getByRole('button',{name:'Crear sala',exact:true});await abrir.focus();await page.keyboard.press('Enter');
+ const modal=page.getByRole('dialog');await expect(modal).toBeVisible();
+ await expect(modal.getByLabel('Nombre',{exact:true})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(390);
+ await page.keyboard.press('Escape');await expect(modal).not.toBeVisible();await expect(abrir).toBeFocused();
+ expect(f.pedidos.some(p=>p.method==='POST'||p.method==='PATCH'||p.method==='DELETE')).toBe(false);
+});
+
 test('músico encuentra pestañas e instrucciones sin consultar administración',async({page})=>{
  const f=await preparar(page,'CLIENTE');await page.goto('/cliente/reservas');
  await expect(page.getByRole('button',{name:'Próximas',exact:true})).toHaveAttribute('aria-pressed','true');
