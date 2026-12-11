@@ -39,11 +39,43 @@ jobs:
           test -n "$ASSET_PREFIX"
           test -n "$NEXT_PUBLIC_SUPABASE_URL"
           test -n "$NEXT_PUBLIC_SUPABASE_ANON_KEY"
+      - name: Validar configuración antes de publicar paquetes
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_CDN_SERVICE: ${{ vars.RENDER_CDN_SERVICE }}
+          RENDER_WEB_SERVICE: ${{ vars.RENDER_WEB_SERVICE }}
+          DEPLOY_URL: ${{ vars.DEPLOY_URL }}
+          DEPLOYMENT_MODE: ${{ inputs.deployment }}
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          const required = ['DATABASE_URL', 'BACKUP_ENCRYPTION_KEY', 'DEPLOY_URL'];
+          if (process.env.DEPLOYMENT_MODE === 'api') required.push('RENDER_API_KEY', 'RENDER_CDN_SERVICE', 'RENDER_WEB_SERVICE');
+          const missing = required.filter(key => !process.env[key]);
+          if (missing.length) throw new Error('Falta configuración: ' + missing.join(', '));
+          if (Buffer.from(process.env.BACKUP_ENCRYPTION_KEY, 'base64').length !== 32) throw new Error('BACKUP_ENCRYPTION_KEY debe contener 32 bytes base64');
+          for (const key of ['ASSET_PREFIX', 'DEPLOY_URL']) {
+            const url = new URL(process.env[key]);
+            if (url.protocol !== 'https:' || url.username || url.password || url.pathname !== '/' || url.search || url.hash) throw new Error(key + ' debe ser un origen HTTPS sin credenciales ni ruta');
+          }
+          console.log('Configuración requerida presente; valores privados omitidos.');
+          NODE
       - run: npm ci
       - run: npm run build
       - run: npm run release:package
       - name: Publicar los dos paquetes de la misma compilación
-        run: gh release create "entrega-$RELEASE_SHA" output/release/web.tar.gz output/release/assets.tar.gz output/release/release-manifest.json --target "$RELEASE_SHA" --title "EnsayaYa $RELEASE_SHA" --notes "Compilación aprobada por CI. Pago y mensajería simulados."
+        run: |
+          TAG="entrega-$RELEASE_SHA"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            mkdir -p tmp/release-existente
+            gh release download "$TAG" --dir tmp/release-existente --pattern release-manifest.json --pattern web.tar.gz --pattern assets.tar.gz
+            node scripts/despliegue/verificar-paquetes.mjs tmp/release-existente
+            echo 'Se reutilizan los paquetes verificados de la release existente; no se sobrescriben.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh release create "$TAG" output/release/web.tar.gz output/release/assets.tar.gz output/release/release-manifest.json --target "$RELEASE_SHA" --title "EnsayaYa $RELEASE_SHA" --notes "Compilación aprobada por CI. Pago y mensajería simulados."
+          fi
       - name: Respaldar y migrar; desplegar por API únicamente si se eligió
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
@@ -68,3 +100,10 @@ jobs:
           name: backup-cifrado-${{ github.sha }}
           path: output/backup/*.enc
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verificacion-despliegue-${{ github.sha }}
+          path: test-results/despliegue/
+          if-no-files-found: ignore
+          retention-days: 14
