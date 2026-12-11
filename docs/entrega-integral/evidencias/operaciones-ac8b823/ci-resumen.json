@@ -1,0 +1,36 @@
+{
+  "shaTecnico": "ac8b823a42ddf1cfe53920c89dfd1eccfccf71bc",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48718304575",
+  "jest": {
+    "numPassedTests": 178,
+    "numFailedTests": 0,
+    "numPendingTests": 0,
+    "numTotalTests": 178
+  },
+  "browser": {
+    "startTime": "2026-12-11T05:09:25.798Z",
+    "duration": 56002.502,
+    "expected": 44,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "e2e": {
+    "startTime": "2026-12-11T05:12:05.017Z",
+    "duration": 6832.398,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "hashesReportesCI": {
+    "test-results/jest-integral.json": "7a41f0abacae0b00107169470bd0027754bec86f83b47f290fb93ae32cb9409c",
+    "test-results/browser.json": "b2d7726e5f50e8fa8fe840834035810605e89710c85a23f68bc840a0669daf37",
+    "test-results/e2e.json": "279d49b3fd234079d8063ae07ac14eb410475d518456fefba97bbdcd636e434f",
+    "test-results/recuperacion/resumen.json": "644de3cee1104f5fcee20ac96561c74cf2fa02b42932e1b7e34f2d70e2535ec6"
+  },
+  "limites": [
+    "Carga breve smoke; los resultados históricos 20/50 VUs corresponden a 3c05349, no se repitieron para este SHA.",
+    "Restauración sintética del esquema public; no acredita recuperación de Auth gestionado ni RTO/RPO de producción."
+  ]
+}

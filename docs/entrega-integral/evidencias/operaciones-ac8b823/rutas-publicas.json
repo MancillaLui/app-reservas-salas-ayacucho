@@ -1,0 +1,116 @@
+{
+  "fecha": "2026-12-11T05:18:56.029Z",
+  "sha": "ac8b823a42ddf1cfe53920c89dfd1eccfccf71bc",
+  "inicio": 200,
+  "operacionesOpenapi": 46,
+  "assets": [
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/css/2c6844a4f45ac4c4.css",
+      "status": 200,
+      "type": "text/css; charset=utf-8"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/webpack-4e8ef69aee8a616c.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/4bd1b696-e199e788e58acf79.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/3794-5f961eeeccc20c84.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/main-app-4770b93717f51a8e.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/44530001-f89b4e82f73c8d3e.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/3953-f5c6d08eaeaa6038.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/app/layout-66df78f4af33a2c6.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/8500-107859ed31978aa3.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/1056-b0257b9756f236fe.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/app/page-18babfd1681aa9b0.js",
+      "status": 200,
+      "type": "application/javascript"
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/polyfills-42372ed130431b0a.js",
+      "status": 200,
+      "type": "application/javascript"
+    }
+  ],
+  "rutas": [
+    {
+      "path": "/ingresar",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/instrumentos",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/docs",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/api/v1/salas",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/api/v1/equipos",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/api/v1/instrumentos",
+      "status": 200,
+      "expected": 200
+    },
+    {
+      "path": "/api/v1/reservas",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "path": "/api/v1/alquileres",
+      "status": 401,
+      "expected": 401
+    },
+    {
+      "path": "/api/v1/admin/operacion",
+      "status": 401,
+      "expected": 401
+    }
+  ],
+  "limite": "Comprobaciones HTTP de solo lectura; no sustituyen un recorrido con cuenta pública y confirmación de correo."
+}

@@ -1,8 +1,8 @@
 {
-  "fecha": "2026-12-10",
-  "shaPublicado": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
-  "directorio": "docs/entrega-integral/evidencias/cierre-academico-3c05349",
-  "procedencia": "cierre-academico-3c05349/procedencia.json",
+  "fecha": "2026-12-11",
+  "shaPublicado": "ac8b823a42ddf1cfe53920c89dfd1eccfccf71bc",
+  "directorio": "docs/entrega-integral/evidencias/operaciones-ac8b823",
+  "procedencia": "operaciones-ac8b823/procedencia.json",
   "carga": "cierre-academico-3c05349/carga",
   "comparacion": "cierre-academico-3c05349/planes-ci.json",
   "validacionDosProcesos": "cierre-academico-3c05349/ci-resumen.json",
@@ -17,5 +17,7 @@
     "comparacion": "comparacion-90ff7d7/procedencia.json",
     "presentacionActualizada": "comparacion-90ff7d7/procedencia.json",
     "validacionDosProcesos": "multi-instancia-dfe83eb/procedencia.json"
-  }
+  },
+  "shaCargaSostenida": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
+  "cargaBreve": "operaciones-ac8b823/carga-smoke.json"
 }

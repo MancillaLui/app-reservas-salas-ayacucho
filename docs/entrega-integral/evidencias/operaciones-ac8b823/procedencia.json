@@ -1,0 +1,15 @@
+{
+  "fechaLima": "2026-12-11",
+  "shaTecnico": "ac8b823a42ddf1cfe53920c89dfd1eccfccf71bc",
+  "shaPublicado": "ac8b823a42ddf1cfe53920c89dfd1eccfccf71bc",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48718304575",
+  "publicacion": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48719286521",
+  "estado": "CI y despliegue aprobados; verificación pública posterior aprobada",
+  "hashes": {
+    "carga-smoke.json": "b5873359cc752068d307ed2e3562b5062b0e288f2fe22abea7a39752daf9112e",
+    "ci-resumen.json": "0c0c3eb62cbf8cc3b78816d57c16656f05d482eb3f7ab9ace0a27ffb6864c3a3",
+    "despliegue.json": "bf7755330260b179c6341143045cab20c87c56e18f583189d791fc2a28ce9d87",
+    "restauracion-cifrada.json": "644de3cee1104f5fcee20ac96561c74cf2fa02b42932e1b7e34f2d70e2535ec6",
+    "rutas-publicas.json": "6e96786f800ef21703af56d8389bbe050cb87982255d0401493bcff9abc05ae1"
+  }
+}

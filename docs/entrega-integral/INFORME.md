@@ -1,6 +1,6 @@
 # Informe final de la entrega integral de EnsayaYa
 
-Actualización vigente: [cierre académico de UX, capacidad y operación](CIERRE-ACADEMICO.md), con revisión publicada `3c05349`, 167 Jest, 42 de interfaz, 5 E2E y carga sostenida posterior a los índices. Los resultados y referencias de la entrega del 6 de diciembre que siguen se conservan como antecedentes; no describen automáticamente la publicación actual.
+Actualización vigente: [mejora de operaciones y recuperación](MEJORAS-OPERACION.md), revisión publicada `ac8b823`, con 178 Jest, 44 pruebas de interfaz y 5 E2E aprobadas. El [cierre académico](CIERRE-ACADEMICO.md) conserva las mediciones sostenidas realizadas sobre `3c05349`. Los resultados de la entrega del 6 de diciembre que siguen se conservan como antecedentes; no describen automáticamente la publicación actual.
 
 ## Problema y alcance
 

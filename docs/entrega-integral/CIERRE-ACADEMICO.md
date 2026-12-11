@@ -1,6 +1,6 @@
 # Cierre académico: UX, capacidad y operación
 
-Revisión técnica publicada: `3c05349b8b2b8e18143f9e983b17c4901fcdd537`. Infraestructura gratuita y subdominios de Render. El objetivo de carga es 20 VUs del perfil programado; no equivale automáticamente a 20 personas reales. Las evidencias de entregas anteriores se conservan como históricas.
+Actualización posterior desplegada: [paginación, red y recuperación cifrada](MEJORAS-OPERACION.md), SHA `ac8b823`. Las mediciones de carga sostenida y los reportes que siguen corresponden a la revisión técnica de cierre: `3c05349b8b2b8e18143f9e983b17c4901fcdd537`. Infraestructura gratuita y subdominios de Render. El objetivo de carga es 20 VUs del perfil programado; no equivale automáticamente a 20 personas reales. Las evidencias de entregas anteriores se conservan como históricas.
 
 ## 7. Interfaz y experiencia de usuario — parcial
 

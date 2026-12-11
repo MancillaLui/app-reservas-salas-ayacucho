@@ -1,0 +1,79 @@
+{
+  "cifrado": "ENSAYAYA1 / AES-256-GCM",
+  "rechazaClave": true,
+  "rechazaAlteracion": true,
+  "alcance": "Todas las tablas public; pagos, notificaciones e historiales con datos sintéticos. No incluye recuperación del servicio Auth gestionado.",
+  "fecha": "2026-12-11T05:14:59.805Z",
+  "entorno": "PostgreSQL 17 en contenedor efímero local; datos sintéticos",
+  "backupMs": 295.4844899999998,
+  "restoreMs": 2028.352898,
+  "coinciden": true,
+  "tablas": [
+    {
+      "tabla": "alquiler_historial",
+      "cantidad": 2,
+      "hash": "9ed6aabb5b0edd3abaccd4b0ebcfafb9"
+    },
+    {
+      "tabla": "alquiler_items",
+      "cantidad": 10001,
+      "hash": "898c84f825803820d06b5d5140e7a75c"
+    },
+    {
+      "tabla": "alquileres",
+      "cantidad": 10001,
+      "hash": "685f0dc8dd98e0b85915b270e6abccc8"
+    },
+    {
+      "tabla": "equipos",
+      "cantidad": 100,
+      "hash": "c1e3ed558383cafb924a28dce96bf352"
+    },
+    {
+      "tabla": "notificaciones",
+      "cantidad": 2,
+      "hash": "e0275e0c3a1fcb06fca5d340d830ae16"
+    },
+    {
+      "tabla": "operacion_worker",
+      "cantidad": 0,
+      "hash": null
+    },
+    {
+      "tabla": "pagos",
+      "cantidad": 1,
+      "hash": "855cf087c64b00ab07f6cb25b60fdfaa"
+    },
+    {
+      "tabla": "perfiles",
+      "cantidad": 200,
+      "hash": "981e629d7cdba4e429fd11b5a4208506"
+    },
+    {
+      "tabla": "reserva_equipos",
+      "cantidad": 0,
+      "hash": null
+    },
+    {
+      "tabla": "reserva_historial",
+      "cantidad": 1,
+      "hash": "52521f2ea2cd8bcc929273d040d65deb"
+    },
+    {
+      "tabla": "reservas",
+      "cantidad": 100001,
+      "hash": "28a25f4084b95f0bfb0446fcfbc7d93e"
+    },
+    {
+      "tabla": "salas",
+      "cantidad": 20,
+      "hash": "3d53b6d401e3a65c96850322db6ae357"
+    },
+    {
+      "tabla": "schema_migrations",
+      "cantidad": 7,
+      "hash": "e623c1bf2d4bdf5b43cf976e3a963c23"
+    }
+  ],
+  "limite": "Tiempo de restauración técnico; no acredita RTO/RPO de producción."
+}
