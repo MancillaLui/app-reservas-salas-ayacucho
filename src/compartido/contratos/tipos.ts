@@ -20,4 +20,9 @@ export type Reserva = {
 export type EscenarioPago = 'aprobado' | 'rechazado' | 'demora' | 'fallo';
 export type EscenarioMensaje = 'normal' | 'demora' | 'fallo';
 
-export type EstadoPagoReserva={reserva:Reserva;pago:{estado:'PROCESANDO'|'APROBADO'|'RECHAZADO'|'INCIERTO'}|null;comprobante:{estado:'PENDIENTE'|'ENVIANDO'|'ENVIADA'|'FALLIDA'}|null};
+export type EstadoPagoReserva={reserva:Reserva;pago:{estado:'PROCESANDO'|'APROBADO'|'RECHAZADO'|'INCIERTO'|'EN_REVISION';origen?:'SIMULADO'|'MANUAL';manual?:DatosPagoManual|null}|null;comprobante:{estado:'PENDIENTE'|'ENVIANDO'|'ENVIADA'|'FALLIDA'}|null};
+
+export type ConfiguracionPagos={modo:'simulado'}|{modo:'manual';telefono:string;titular:string;revisionMinutos:number};
+export type ReportePagoManual={referencia:string;operadoEn:string;nombrePagador:string};
+export type RevisionPagoManual={aprobado:boolean;motivo:string;requiereReembolso:boolean};
+export type DatosPagoManual={metodo:'YAPE';referencia_declarada:string;operado_en:string;nombre_pagador:string;destino_telefono:string;destino_titular:string;reportado_en:string;revision_hasta:string;revisado_en:string|null;motivo_revision:string|null};

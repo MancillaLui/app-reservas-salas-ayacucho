@@ -179,3 +179,63 @@ test('REST páginas de operaciones mantienen permisos y rechazan filtros inváli
    expect((await request(path+'?cursor=incorrecto','GET',undefined,'admin')).status).toBe(400);
  }
 });
+
+test('Yape manual requiere revisión ADMIN y rechaza el simulador en modo manual',async()=>{
+ const keys=['PAGOS_MODO','YAPE_TELEFONO','YAPE_TITULAR','PAGO_REVISION_MINUTOS'];const anteriores=keys.map(k=>process.env[k]);
+ Object.assign(process.env,{PAGOS_MODO:'manual',YAPE_TELEFONO:'999999999',YAPE_TITULAR:'Titular sintético',PAGO_REVISION_MINUTOS:'120'});
+ try{
+  const r=await mockServices.reservas.crear(cliente,input());
+  const body={referencia:'YAPE-123456',operadoEn:new Date(Date.now()-60000).toISOString(),nombrePagador:'Pagador sintético'};
+  const headers={'Idempotency-Key':'manual-'+r.id};
+  expect((await request(`reservas/${r.id}/pago`,'POST',{},'cliente',headers)).status).toBe(403);
+  expect((await request(`reservas/${r.id}/pago-manual`,'POST',body,'otro',headers)).status).toBe(403);
+  const reportar=()=>request(`reservas/${r.id}/pago-manual`,'POST',body,'cliente',headers);
+  expect((await reportar()).status).toBe(200);expect((await reportar()).status).toBe(200);
+  const pago=(await db.query('SELECT * FROM pagos WHERE reserva_id=$1',[r.id])).rows[0];expect(pago.estado).toBe('EN_REVISION');expect(pago.origen).toBe('MANUAL');
+  const status=await (await request(`reservas/${r.id}/pago`,'GET',undefined,'cliente')).json();expect(status.reserva.estado).toBe('PROCESANDO');expect(status.pago.manual.referencia_declarada).toBe(body.referencia);
+  await tick(db);expect((await db.query('SELECT estado FROM pagos WHERE id=$1',[pago.id])).rows[0].estado).toBe('EN_REVISION');
+  await db.query("UPDATE pagos_manuales SET reportado_en=now()-interval '3 hours',revision_hasta=now()-interval '1 hour' WHERE pago_id=$1",[pago.id]);
+  await tick(db);expect((await mockServices.reservas.obtener(cliente,r.id)).estado).toBe('PROCESANDO');
+  const decision={aprobado:true,motivo:'Ingreso verificado en cuenta receptora',requiereReembolso:false};
+  const path=`admin/pagos/${pago.id}/revision-manual`;
+  expect((await request(path,'POST',decision,'cliente')).status).toBe(403);
+  expect((await request(`admin/pagos/${pago.id}/conciliacion`,'POST',{aprobado:true},'admin')).status).toBe(409);
+  expect((await request(path,'POST',decision,'admin')).status).toBe(200);
+  expect((await request(path,'POST',decision,'admin')).status).toBe(200);
+  expect((await request(path,'POST',{...decision,aprobado:false},'admin')).status).toBe(409);
+  const final=await mockServices.reservas.obtener(cliente,r.id);expect(final.estado).toBe('CONFIRMADA');
+  const audit=(await db.query('SELECT * FROM pagos_manuales WHERE pago_id=$1',[pago.id])).rows[0];expect(audit.revisado_por).toBe(admin.id);expect(audit.motivo_revision).toBe(decision.motivo);
+  const aviso=(await db.query("SELECT comprobante FROM notificaciones WHERE reserva_id=$1 AND tipo='CONFIRMACION'",[r.id])).rows[0];expect(aviso.comprobante.simulado).toBe(false);
+  await mockServices.reservas.cancelar(cliente,r.id,'Cancelación después de pago manual');
+  expect((await db.query('SELECT reembolso_pendiente FROM pagos WHERE id=$1',[pago.id])).rows[0].reembolso_pendiente).toBe(true);
+ }finally{keys.forEach((k,i)=>{if(anteriores[i]===undefined)delete process.env[k];else process.env[k]=anteriores[i];});}
+});
+
+test('rechazo manual auditado libera horario y una operación no puede reportarse dos veces',async()=>{
+ const destino={modo:'manual' as const,telefono:'999999999',titular:'Titular sintético',revisionMinutos:120};
+ const uno=await mockServices.reservas.crear(cliente,input());
+ const dos=await mockServices.reservas.crear(otro,input(s2));
+ const claim={referencia:'YAPE-654321',operadoEn:new Date(Date.now()-60000).toISOString(),nombrePagador:'Pagador sintético'};
+ await mockServices.pagosManuales.reportar(cliente,uno.id,'manual-'+uno.id,claim,destino);
+ await expect(mockServices.pagosManuales.reportar(otro,dos.id,'manual-'+dos.id,claim,destino)).rejects.toMatchObject({code:'OPERACION_YA_REPORTADA'});
+ expect((await mockServices.reservas.obtener(otro,dos.id)).estado).toBe('PENDIENTE');
+ expect((await db.query('SELECT * FROM pagos WHERE reserva_id=$1',[dos.id])).rowCount).toBe(0);
+ await expect(mockServices.pagosManuales.reportar(cliente,uno.id,'manual-'+uno.id,{...claim,referencia:'OTRA-123456'},destino)).rejects.toMatchObject({code:'REPORTE_EXISTENTE'});
+ const p=(await db.query('SELECT id FROM pagos WHERE reserva_id=$1',[uno.id])).rows[0];
+ const final=await mockServices.pagosManuales.revisar(admin,p.id,{aprobado:false,motivo:'Monto recibido incompleto; devolución coordinada',requiereReembolso:true});expect(final.estado).toBe('CANCELADA');
+ expect((await db.query('SELECT reembolso_pendiente FROM pagos WHERE id=$1',[p.id])).rows[0].reembolso_pendiente).toBe(true);
+ expect((await mockServices.reservas.crear(cliente,input())).estado).toBe('PENDIENTE');
+});
+
+test('revisión manual concurrente registra un único resultado y rechaza reportes vencidos',async()=>{
+ const destino={modo:'manual' as const,telefono:'999999999',titular:'Titular sintético',revisionMinutos:120};
+ const r=await mockServices.reservas.crear(cliente,input());
+ const claim={referencia:'YAPE-777777',operadoEn:new Date().toISOString(),nombrePagador:'Pagador sintético'};
+ await mockServices.pagosManuales.reportar(cliente,r.id,'manual-'+r.id,claim,destino);
+ const p=(await db.query('SELECT id FROM pagos WHERE reserva_id=$1',[r.id])).rows[0];
+ const results=await Promise.allSettled([mockServices.pagosManuales.revisar(admin,p.id,{aprobado:true,motivo:'Ingreso verificado',requiereReembolso:false}),mockServices.pagosManuales.revisar(admin,p.id,{aprobado:false,motivo:'Operación no identificada',requiereReembolso:false})]);
+ expect(results.filter(x=>x.status==='fulfilled')).toHaveLength(1);
+ const otra=await mockServices.reservas.crear(otro,input(s2));await db.query("UPDATE reservas SET vence_en=now()-interval '1 minute' WHERE id=$1",[otra.id]);
+ await expect(mockServices.pagosManuales.reportar(otro,otra.id,'manual-'+otra.id,{...claim,referencia:'YAPE-888888'},destino)).rejects.toMatchObject({status:409});
+ expect((await db.query('SELECT * FROM pagos WHERE reserva_id=$1',[otra.id])).rowCount).toBe(0);
+});

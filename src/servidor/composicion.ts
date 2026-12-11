@@ -1,3 +1,5 @@
+import {PgPagosManuales} from './modulos/pagos/infraestructura/pg-pagos-manuales';
+import {PagosManualesService} from './modulos/pagos/aplicacion/pagos-manuales-service';
 import {sincronizarCatalogo} from './infraestructura/cache/sincronizacion';
 import { Database } from './infraestructura/persistencia/database';
 import { CatalogoService } from './modulos/catalogo';
@@ -18,7 +20,7 @@ export function crearServicios(db=new Database(),sincronizar=false) {
   const repo=new PgReservaRepository(db);
   const caches={salas:new Cache<Recurso[]>(),equipos:new Cache<Recurso[]>()};
   const detenerCache=sincronizar?sincronizarCatalogo(db,caches):()=>{};
-  return {db,detenerCache,alquileres:new AlquileresService(new PgAlquilerRepository(db)),catalogo:new CatalogoService(new PgCatalogoRepository(db),caches),
+  return {db,detenerCache,pagosManuales:new PagosManualesService(new PgPagosManuales(db)),alquileres:new AlquileresService(new PgAlquilerRepository(db)),catalogo:new CatalogoService(new PgCatalogoRepository(db),caches),
     reservas:new ReservasService(repo,new PagosService(new PagoSimulado()),new MensajeriaSimulada(db)),
     usuarios:new UsuariosService(new SupabaseIdentidad(db)),admin:new AdministracionService(new AdministracionReservas(db,repo))};
 }

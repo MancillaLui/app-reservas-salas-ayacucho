@@ -56,3 +56,30 @@ test('respuesta HTML en operaciones muestra un error legible y permite volver a 
  await page.goto('/admin/pagos');await expect(page.locator('.aviso.error')).toContainText('respuesta no válida');await expect(page.locator('body')).not.toContainText('Error interno privado');
  fallo=false;await page.getByRole('button',{name:'Actualizar',exact:true}).click();await expect(page.locator('.aviso.error')).toHaveCount(0);
 });
+
+test('cliente reporta Yape y queda en revisión sin confirmar ni volver a cobrar',async({page})=>{
+ const f=await preparar(page,'CLIENTE');let reportado=false,posts=0;
+ const reserva={...f.reserva,estado:'PENDIENTE',vence_en:new Date(Date.now()+600000).toISOString()};
+ const manual={metodo:'YAPE',referencia_declarada:'YAPE-123456',revision_hasta:new Date(Date.now()+7200000).toISOString()};
+ await page.route('**/api/v1/pagos/configuracion',r=>r.fulfill({json:{modo:'manual',telefono:'999999999',titular:'Titular sintético',revisionMinutos:120}}));
+ await page.route('**/api/v1/reservas/'+RESERVA+'**',async route=>{
+  const path=new URL(route.request().url()).pathname;
+  if(path.endsWith('/pago-manual')){posts++;reportado=true;return route.fulfill({json:{...reserva,estado:'PROCESANDO',vence_en:null}});}
+  const actual={...reserva,estado:reportado?'PROCESANDO':'PENDIENTE'};
+  return route.fulfill({json:path.endsWith('/pago')?{reserva:actual,pago:reportado?{estado:'EN_REVISION',origen:'MANUAL',manual}:null,comprobante:null}:actual});
+ });
+ await page.goto('/cliente/reservas/'+RESERVA);await expect(page.getByText('Titular sintético',{exact:true})).toBeVisible();
+ await page.getByLabel('Número completo de operación').fill('YAPE-123456');await page.getByLabel('Nombre del pagador').fill('Pagador sintético');await page.getByLabel('Fecha y hora del pago (Lima)').fill('2026-12-01T10:30');
+ await page.getByRole('checkbox',{name:/Transferí/}).check();await page.getByRole('button',{name:'Reportar pago realizado'}).click();
+ await expect(page.getByText('Pago en revisión. Tu horario sigue protegido; no vuelvas a transferir.')).toBeVisible();expect(posts).toBe(1);await expect(page.getByRole('button',{name:'Reportar pago realizado'})).toHaveCount(0);await expect(page.getByRole('button',{name:'Confirmar pago simulado'})).toHaveCount(0);
+});
+
+test('ADMIN debe confirmar verificación del ingreso antes de aprobar Yape',async({page})=>{
+ await preparar(page,'ADMIN');let aprobado=false;let enviado:unknown;
+ const manual={metodo:'YAPE',referencia_declarada:'YAPE-123456',operado_en:new Date().toISOString(),nombre_pagador:'Pagador sintético',destino_telefono:'999999999',destino_titular:'Titular sintético',revision_hasta:new Date(Date.now()+7200000).toISOString()};
+ await page.route('**/api/v1/admin/pagos/pagina**',r=>r.fulfill({json:{items:aprobado?[]:[{id:RESERVA,reserva_id:RESERVA,estado:'EN_REVISION',origen:'MANUAL',manual,monto_centimos:4000,creado_en:new Date().toISOString()}],nextCursor:null}}));
+ await page.route('**/api/v1/admin/pagos/'+RESERVA+'/revision-manual',async r=>{enviado=r.request().postDataJSON();aprobado=true;await r.fulfill({json:{id:RESERVA,estado:'CONFIRMADA'}});});
+ await page.goto('/admin/pagos');await page.getByText('Revisar operación Yape',{exact:true}).click();await page.getByRole('button',{name:'Aprobar pago manual',exact:true}).click();
+ await expect(page.getByRole('button',{name:'Guardar revisión manual'})).toBeDisabled();await page.getByLabel('Motivo de revisión').fill('Ingreso verificado en la cuenta receptora');await page.getByRole('checkbox',{name:/Verifiqué el ingreso real/}).check();await page.getByRole('button',{name:'Guardar revisión manual'}).click();
+ await expect.poll(()=>aprobado).toBe(true);expect(enviado).toEqual({aprobado:true,motivo:'Ingreso verificado en la cuenta receptora',requiereReembolso:false});
+});

@@ -1,10 +1,19 @@
 'use client';
 import Link from 'next/link';
+import type {ConfiguracionPagos} from '../../../compartido/contratos/tipos';
+import {useRecurso} from '../compartido/hooks';
+import {PagoManual} from './pago-manual';
 import {useEffect,useRef,useState} from 'react';
 import type {Reserva,EscenarioPago,EscenarioMensaje,EstadoPagoReserva} from '../../../compartido/contratos/tipos';
 import {api} from '../compartido/api';
 import {dinero} from '../compartido/formatos';
-export function PagoReserva({reserva,completado}:{reserva:Reserva;completado:(r:Reserva)=>void}){
+export function PagoReserva(props:{reserva:Reserva;completado:(r:Reserva)=>void}){
+ const config=useRecurso<ConfiguracionPagos>('pagos/configuracion');
+ if(config.cargando)return <p role="status">Consultando medios de pago…</p>;
+ if(!config.datos)return <div><p className="aviso error" role="alert">No pudimos consultar los medios de pago. Intenta actualizar antes de transferir.</p><button className="boton secundario" onClick={()=>void config.recargar()}>Actualizar medios de pago</button></div>;
+ return config.datos.modo==='manual'?<PagoManual {...props} destino={config.datos}/>:<PagoSimulado {...props}/>;
+}
+function PagoSimulado({reserva,completado}:{reserva:Reserva;completado:(r:Reserva)=>void}){
  const [estado,setEstado]=useState<EstadoPagoReserva|null>(null),[error,setError]=useState(''),[verificando,setVerificando]=useState(true),[enviado,setEnviado]=useState(false),[ahora,setAhora]=useState(0),[ciclo,setCiclo]=useState(0),[agotado,setAgotado]=useState(false);
  const [escenario,setEscenario]=useState<EscenarioPago>('aprobado'),[mensaje,setMensaje]=useState<EscenarioMensaje>('normal');
  const lectura=useRef<AbortController|null>(null);

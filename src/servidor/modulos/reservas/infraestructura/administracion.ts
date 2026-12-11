@@ -65,7 +65,9 @@ export class AdministracionReservas {
       where.push('('+fecha+',id)<('+bind(x.fecha)+'::timestamptz,'+bind(x.id)+'::uuid)');
     }
     const limit=q.limit??25;
-    const result=await this.db.query('SELECT *, '+fecha+'::text AS "__cursorFecha" FROM '+tabla+(where.length?' WHERE '+where.join(' AND '):'')+' ORDER BY '+fecha+' DESC,id DESC LIMIT '+bind(limit+1),args);
+    const select=tabla==='pagos'?"SELECT p.*,to_jsonb(m)-'pago_id' AS manual, ":'SELECT *, ';
+    const from=tabla==='pagos'?'pagos p LEFT JOIN pagos_manuales m ON m.pago_id=p.id':tabla;
+    const result=await this.db.query(select+fecha+'::text AS "__cursorFecha" FROM '+from+(where.length?' WHERE '+where.join(' AND '):'')+' ORDER BY '+fecha+' DESC,id DESC LIMIT '+bind(limit+1),args);
     const rows=result.rows.slice(0,limit),last=rows.at(-1);
     return {items:normalizar(rows.map(({__cursorFecha,...row})=>row)) as T[],nextCursor:result.rows.length>limit&&last?Buffer.from(JSON.stringify({fecha:last.__cursorFecha,id:last.id})).toString('base64url'):null};
   }
@@ -73,7 +75,7 @@ export class AdministracionReservas {
   async conciliar(actor:Actor,pagoId:string,aprobado:boolean) {
     this.admin(actor);
     const pago=(await this.db.query('SELECT * FROM pagos WHERE id=$1',[pagoId])).rows[0];
-    exigir(pago&&pago.estado==='INCIERTO',409,'NO_CONCILIABLE','Solo pueden conciliarse pagos inciertos.');
+    exigir(pago&&pago.origen==='SIMULADO'&&pago.estado==='INCIERTO',409,'NO_CONCILIABLE','Solo pueden conciliarse pagos inciertos.');
     return this.repo.terminarPago(pago.reserva_id,pagoId,aprobado,`SIM-CONCILIADO-${pagoId}`);
   }
   async notificaciones(actor:Actor) { this.admin(actor); return normalizar((await this.db.query<NotificacionRegistro>('SELECT * FROM notificaciones ORDER BY creada_en DESC LIMIT 200')).rows); }

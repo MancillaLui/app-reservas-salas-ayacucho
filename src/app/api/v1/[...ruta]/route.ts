@@ -1,9 +1,10 @@
+import {configuracionPagos} from '../../../../servidor/modulos/pagos/infraestructura/configuracion';
 import { NextRequest,NextResponse } from 'next/server';
 import {registrarErrorApi} from '../../../../servidor/infraestructura/observabilidad/errores';
 import { ZodError,z } from 'zod';
 import { servicios } from '../../../../servidor/composicion';
 import { AppError,exigir } from '../../../../compartido/dominio/errores';
-import { intervalo,reservaSchema,recursoSchema,pagoSchema,motivoSchema,bloqueoSchema,reprogramacionSchema,reporteSchema,paginaReservas,paginaAlquileres,paginaPagos,paginaNotificaciones,uuid } from '../../../../servidor/modulos/reservas/presentacion/schemas';
+import { intervalo,reservaSchema,recursoSchema,pagoSchema,motivoSchema,bloqueoSchema,reprogramacionSchema,reporteSchema,paginaReservas,paginaAlquileres,paginaPagos,paginaNotificaciones,reportePagoManualSchema,revisionPagoManualSchema,uuid } from '../../../../servidor/modulos/reservas/presentacion/schemas';
 import { openapi } from '../../../../servidor/documentacion/openapi';
 import {solicitudAlquilerSchema,accionAlquilerSchema,observacionesSchema} from '../../../../servidor/modulos/alquileres/presentacion/schemas';
 export const runtime='nodejs';
@@ -17,10 +18,11 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
   try {
     const {ruta}=await context.params; const path=ruta.join('/'),method=req.method;
     const ok=(data:unknown,status=200)=>NextResponse.json(data,{status,headers:{'Cache-Control':'no-store'}});
+    if(method==='GET'&&path==='pagos/configuracion')return ok(configuracionPagos());
     if(method==='GET'&&path==='openapi') return ok(openapi);
     if(method==='GET'&&path==='health') {
       await servicios().db.query('SELECT 1');
-      return ok({status:'ok',pagos:'simulados',mensajeria:'simulada'});
+      return ok({status:'ok',pagos:configuracionPagos().modo==='manual'?'manual':'simulados',mensajeria:'simulada'});
     }
     const s=servicios();
     if(method==='GET'&&(path==='salas'||path==='equipos')) return ok(await s.catalogo.listar(path,req.nextUrl.searchParams.get('categoria')??undefined));
@@ -50,7 +52,13 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       if(ruta.length===3&&ruta[2]==='reprogramacion'&&method==='POST') return ok(await s.reservas.reprogramar(actor,id,reprogramacionSchema.parse(await body(req))));
       if(ruta.length===3&&ruta[2]==='cancelacion'&&method==='POST') return ok(await s.reservas.cancelar(actor,id,motivoSchema.parse(await body(req)).motivo));
       if(ruta.length===3&&ruta[2]==='pago'&&method==='GET')return ok(await s.reservas.estadoPago(actor,id));
+      if(ruta.length===3&&ruta[2]==='pago-manual'&&method==='POST'){
+        const config=configuracionPagos();exigir(config.modo==='manual',403,'PAGO_MANUAL_NO_HABILITADO','El pago manual no está habilitado.');
+        const clave=z.string().min(8).max(120).parse(req.headers.get('idempotency-key'));
+        return ok(await s.pagosManuales.reportar(actor,id,clave,reportePagoManualSchema.parse(await body(req)),config));
+      }
       if(ruta.length===3&&ruta[2]==='pago'&&method==='POST') {
+        exigir(configuracionPagos().modo==='simulado',403,'SIMULADOR_DESHABILITADO','Utiliza el reporte de pago manual.');
         const clave=z.string().min(8).max(120).parse(req.headers.get('idempotency-key'));
         const input=pagoSchema.parse(await body(req));
         const dbUrl=s.db.pool.options.connectionString;
@@ -82,6 +90,7 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       if(path==='admin/bloqueos'&&method==='GET') return ok(await s.admin.bloqueos(actor));
       if(path==='admin/bloqueos'&&method==='POST') return ok(await s.admin.crearBloqueo(actor,bloqueoSchema.parse(await body(req))),201);
       if(ruta[1]==='bloqueos'&&ruta.length===3&&method==='DELETE') { await s.admin.desbloquear(actor,uuid.parse(ruta[2])); return new NextResponse(null,{status:204}); }
+      if(ruta[1]==='pagos'&&ruta.length===4&&ruta[3]==='revision-manual'&&method==='POST')return ok(await s.pagosManuales.revisar(actor,uuid.parse(ruta[2]),revisionPagoManualSchema.parse(await body(req))));
       if(path==='admin/pagos/pagina'&&method==='GET')return ok(await s.admin.paginaPagos(actor,paginaPagos.parse(Object.fromEntries(req.nextUrl.searchParams))));
       if(path==='admin/notificaciones/pagina'&&method==='GET')return ok(await s.admin.paginaNotificaciones(actor,paginaNotificaciones.parse(Object.fromEntries(req.nextUrl.searchParams))));
       if(path==='admin/pagos'&&method==='GET') return ok(await s.admin.pagos(actor));

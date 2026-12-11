@@ -31,6 +31,11 @@ async function main(){
   await servicios.reservas.cancelar(actor,reserva.id,'Cancelación sintética de restauración');
   const alquiler=await servicios.alquileres.crear(actor,{retiro:inicio.toISOString(),devolucion:fin.toISOString(),instrumentos:[{equipoId:'20000000-0000-4000-8000-000000000001',cantidad:1}]});
   await servicios.alquileres.actuar(actor,alquiler.id,'cancelar','Solicitud sintética');
+  const manual=await servicios.reservas.crear(actor,{salaId:'10000000-0000-4000-8000-000000000002',inicio:inicio.toISOString(),fin:fin.toISOString(),equipos:[]});
+  await servicios.pagosManuales.reportar(actor,manual.id,'restore-manual-'+manual.id,{referencia:'YAPE-RESTORE-123456',operadoEn:new Date(Date.now()-60000).toISOString(),nombrePagador:'Pagador sintético'},{modo:'manual',telefono:'999999999',titular:'Titular sintético',revisionMinutos:120});
+  const pagoManual=(await origin.query('SELECT id FROM pagos WHERE reserva_id=$1',[manual.id])).rows[0];
+  const revisor={id:'30000000-0000-4000-8000-000000000002',role:'ADMIN' as const};await origin.query("UPDATE perfiles SET rol='ADMIN' WHERE id=$1",[revisor.id]);
+  await servicios.pagosManuales.revisar(revisor,pagoManual.id,{aprobado:true,motivo:'Verificación sintética para restauración',requiereReembolso:false});
   await mkdir('test-results/recuperacion',{recursive:true});
   const binario=(args:string[],input?:Buffer)=>new Promise<Buffer>((res,rej)=>{
     const chunks:Buffer[]=[];
