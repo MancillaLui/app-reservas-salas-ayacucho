@@ -24,3 +24,9 @@ Variables del servicio web: `PAGOS_MODO=manual`, `YAPE_TELEFONO`, `YAPE_TITULAR`
 Migración: `20261211053745_pagos_manuales_yape.sql`, con tiempos de espera acotados, RLS y acceso Data API revocado a anon/authenticated en la nueva tabla. Los reportes históricos quedan marcados SIMULADO; no se convierten en cobros reales.
 
 La verificación cubre permisos, duplicados, idempotencia, rechazo/devolución, concurrencia, modo simulado deshabilitado, revisión atrasada y navegación. E2E usa Auth/API/BD locales reales y datos sintéticos: no realiza transferencias. La prueba de restauración también incluye un pago manual revisado. Ninguna prueba sintética demuestra que un Yape real haya ingresado; esa comprobación corresponde al responsable en su cuenta.
+
+## Publicación verificada
+
+Versión publicada `ea2d5ec63aaec9b7740b6097424eb29df2fd953c`. [CI aprobado](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48724478443): 183 Jest, 46 pruebas de interfaz y 6 E2E, sin omitidas ni fallidas. [Publicación por API](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48725478221) aprobada después de CI. Configuración pública manual, destino/titular suministrados por el propietario y plazo de 120 minutos comprobados; las pruebas no acreditan una transferencia real.
+
+[Procedencia y hashes](evidencias/yape-ea2d5ec/procedencia.json), [configuración verificada](evidencias/yape-ea2d5ec/yape-config.json), [restauración de 14 tablas, incluido un pago manual revisado](evidencias/yape-ea2d5ec/restauracion.json) y [resumen de pruebas](evidencias/yape-ea2d5ec/ci-resumen.json). Se conserva el intento inicial fallido por una expectativa de etiqueta antigua. La carga actual es smoke; las corridas sostenidas 20/50 VUs permanecen atribuidas a `3c05349`.

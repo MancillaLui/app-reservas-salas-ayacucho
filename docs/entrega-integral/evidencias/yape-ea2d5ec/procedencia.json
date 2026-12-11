@@ -1,0 +1,16 @@
+{
+  "fechaLima": "2026-12-11",
+  "shaPublicado": "ea2d5ec63aaec9b7740b6097424eb29df2fd953c",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48724478443",
+  "publicacion": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48725478221",
+  "estado": "CI, publicación y configuración pública manual verificados",
+  "hashes": {
+    "browser-intento-inicial.json": "bb464afcd0294c4f4e32835edb2310427bf25062095cf9ebf1a48d539f21e346",
+    "carga-smoke.json": "b5873359cc752068d307ed2e3562b5062b0e288f2fe22abea7a39752daf9112e",
+    "ci-resumen.json": "1f15667d1cba607d1156cd559495e0d60232e9b21917b494a75d76c28ef6c54d",
+    "despliegue.json": "f310405a7e7d8a7d6d49ba83280a51980e66f62e7b0f2bcd18e2cb8c6c59d7e7",
+    "restauracion.json": "179f4852a18163efad303345f64b5c4d284f99bd257e7b76d2a9872864803bd1",
+    "rutas-publicas.json": "f079a2ba3fc3338e7d0ec793d94e0129a833e8cbebcb3a08efb1b01650f457c4",
+    "yape-config.json": "f1fc9fe8cfdf8a190c06efd6a895f59124442795500c0745bcba3174e6ba46c8"
+  }
+}

@@ -1,6 +1,6 @@
 # EnsayaYa: reservas y alquiler de instrumentos en Ayacucho
 
-Aplicación académica con Next.js, TypeScript, Supabase Auth y PostgreSQL. Reserva de sala por duración real y alquiler externo independiente, con aprobación, pago manual, entrega y devolución. Pago de sala y mensajería simulados.
+Aplicación académica con Next.js, TypeScript, Supabase Auth y PostgreSQL. Reserva de sala por duración real y alquiler externo independiente, con aprobación, pago manual, entrega y devolución. Pago de sala por Yape con revisión manual (simulador configurable para pruebas); mensajería simulada.
 
 [Abrir EnsayaYa](https://ensaya-web.onrender.com). Consultar el [cierre académico vigente](docs/entrega-integral/CIERRE-ACADEMICO.md) para versión publicada, pruebas, carga, HTTPS, DNS y CDN. Correo de prueba confirmado por el propietario y acceso autenticado verificado; detalles y límites en el cierre académico.
 

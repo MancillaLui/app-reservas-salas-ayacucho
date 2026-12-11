@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-12-11T06:08:02.949Z",
+  "sha": "ea2d5ec63aaec9b7740b6097424eb29df2fd953c",
+  "modo": "manual",
+  "destinoCoincide": true,
+  "titularCoincide": true,
+  "revisionMinutos": 120,
+  "salud": {
+    "status": "ok",
+    "pagos": "manual",
+    "mensajeria": "simulada"
+  },
+  "limite": "Comprobación de configuración y salud; no se realizó transferencia real."
+}

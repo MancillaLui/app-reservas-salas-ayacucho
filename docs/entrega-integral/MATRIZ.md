@@ -1,6 +1,6 @@
 # Matriz de los 16 criterios
 
-Preparación original: 6 de diciembre de 2026, Lima. Estado actualizado: [cierre académico](CIERRE-ACADEMICO.md), revisión publicada ac8b823 ([mejora de operaciones](MEJORAS-OPERACION.md)); corrida sostenida 48701447992 medida sobre 3c05349. Los primeros 13 criterios corresponden a los puntos solicitados; 14–16 conservan la rúbrica ampliada. La referencia ejecutable se conserva en los manifests de evidencias. SHA base y hashes del árbol permiten distinguir resultados locales de CI remoto. Una definición de workflow no cuenta como ejecución aprobada.
+Preparación original: 6 de diciembre de 2026, Lima. Estado actualizado: [cierre académico](CIERRE-ACADEMICO.md), revisión publicada ea2d5ec ([Yape manual](PAGOS-MANUALES.md)); corrida sostenida 48701447992 medida sobre 3c05349. Los primeros 13 criterios corresponden a los puntos solicitados; 14–16 conservan la rúbrica ampliada. La referencia ejecutable se conserva en los manifests de evidencias. SHA base y hashes del árbol permiten distinguir resultados locales de CI remoto. Una definición de workflow no cuenta como ejecución aprobada.
 
 | N.º | Criterio | Evidencia y reproducción | Estado / límite |
 |---|---|---|---|
@@ -8,14 +8,14 @@ Preparación original: 6 de diciembre de 2026, Lima. Estado actualizado: [cierre
 | 2 | Análisis y diseño | Arquitectura, decisiones y modelo de datos | Implementado; revisar cambios mediante Git |
 | 3 | Alto y bajo nivel | C4 en docs/arquitectura y secuencia transaccional | Cinco módulos y coordinación por recurso |
 | 4 | Desarrollo SDD | ESPECIFICACION.md y commit previo a mejoras | Secuencia comprobable; sin atribuir metodología al pasado |
-| 5 | Unitarias e integración | CI 48718304575 y resumen de mejora de operaciones | 178/178 Jest; 98,71 % líneas del backend medido; excluye React/scripts |
-| 6 | E2E | CI 48718304575 y resumen E2E | 5/5 con Auth/API/BD locales reales, dos procesos y workers; proveedores simulados por alcance |
-| 7 | Interfaz y UX | 44/44 interfaz, capturas y USABILIDAD.md | Parcial: revisión técnica aprobada; cero sesiones humanas, cinco pendientes |
+| 5 | Unitarias e integración | CI 48724478443 y resumen de Yape manual | 183/183 Jest; 98,85 % líneas del backend medido; excluye React/scripts |
+| 6 | E2E | CI 48724478443 y resumen E2E | 6/6 con Auth/API/BD locales reales; incluye Yape con datos sintéticos, dos procesos y workers; sin transferencia real |
+| 7 | Interfaz y UX | 46/46 interfaz, capturas y USABILIDAD.md | Parcial: revisión técnica aprobada; cero sesiones humanas, cinco pendientes |
 | 8 | Escalabilidad frontend/backend | E2E, DNS/CDN, pool configurable y carga 48701447992 | Cubierto en alcance académico: 20/50 VUs aprobados en runner; no capacidad del hosting |
 | 9 | Escalabilidad BD | Índices, planes antes/después, telemetría y restauración | Cubierto para dataset 100k/10k y perfiles medidos; sin atribuir mejora causal ni capacidad ilimitada |
-| 10 | DNS y CDN | Publicación 48719286521 y evidencias/operaciones-ac8b823 | Cubierto: DNS/HTTPS/CDN, Site URL y retorno configurado; correo confirmado por el propietario y acceso autenticado observado (auth-config.json) |
+| 10 | DNS y CDN | Publicación 48725478221 y evidencias/yape-ea2d5ec | Cubierto: DNS/HTTPS/CDN, Site URL y retorno configurado; correo confirmado por el propietario y acceso autenticado observado (auth-config.json) |
 | 11 | Caché | cache.unit y entrega.integration | TTL 30 s, single-flight, NOTIFY y fallback por TTL |
-| 12 | CI/CD | validacion.yml/publicar.yml y ejecuciones enlazadas en mejora de operaciones | Cubierto: publicación iniciada manualmente y despliegue Render automatizado por API, respaldo y verificación aprobados |
+| 12 | CI/CD | validacion.yml/publicar.yml y ejecuciones enlazadas en Yape manual | Cubierto: publicación iniciada manualmente y despliegue Render automatizado por API, respaldo y verificación aprobados |
 | 13 | k6 | load:objetivo y corrida 48701447992 | Aprobado: 20/50 VUs durante 10 min y ADMIN 1 VU/60 s; estrés 2.000 separado y fallos históricos conservados |
 | 14 | Código y BD en GitHub | main, migraciones, seed y manifests | Esquema reproducible; sin datos/credenciales de operación |
 | 15 | Informe final | INFORME.md y manifests | Resultados disponibles separados de pendientes |

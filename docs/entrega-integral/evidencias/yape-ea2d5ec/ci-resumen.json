@@ -1,0 +1,40 @@
+{
+  "shaTecnico": "ea2d5ec63aaec9b7740b6097424eb29df2fd953c",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48724478443",
+  "jest": {
+    "numTotalTests": 183,
+    "numPassedTests": 183,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "browser": {
+    "startTime": "2026-12-11T05:58:31.575Z",
+    "duration": 58302.829,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "e2e": {
+    "startTime": "2026-12-11T06:00:44.017Z",
+    "duration": 8927.246,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "intentoInicial": {
+    "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48723953718",
+    "estado": "failure",
+    "browser": {
+      "startTime": "2026-12-11T05:54:41.300Z",
+      "duration": 78699.947,
+      "expected": 45,
+      "skipped": 0,
+      "unexpected": 1,
+      "flaky": 0
+    },
+    "causa": "Expectativa de etiqueta antigua en reporte; corregida y CI repetido."
+  },
+  "limite": "Datos de pruebas locales del runner; sin transferencias reales ni atribución de capacidad al hosting."
+}
