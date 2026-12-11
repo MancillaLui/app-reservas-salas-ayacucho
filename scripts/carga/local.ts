@@ -7,6 +7,7 @@ import {cpus,totalmem,platform} from 'node:os';
 import {createClient} from '@supabase/supabase-js';
 import {Pool} from 'pg';
 import {dataset} from './dataset';
+import {planesAplicacion} from './planes';
 import {detenerProceso} from '../validacion/procesos';
 const env={...process.env};
 const root=resolve('.'),appDir=resolve(process.env.CARGA_APP_DIR||'.'),outDir=resolve(process.env.CARGA_RESULT_DIR||'test-results/carga');
@@ -31,7 +32,7 @@ async function main(){
   const db=new Pool({connectionString:local.DB_URL});
   try{
    const counts=await dataset(db,ids);
-   const planes={reservas:(await db.query("EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) SELECT id,creada_en FROM reservas WHERE cliente_id=$1 ORDER BY creada_en DESC,id DESC LIMIT 26",[ids[0]])).rows};
+   const planes={reservas:(await db.query("EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) SELECT id,creada_en FROM reservas WHERE cliente_id=$1 ORDER BY creada_en DESC,id DESC LIMIT 26",[ids[0]])).rows,aplicacion:await planesAplicacion(db,ids[0])};
    await writeFile(resolve(outDir,'entorno.json'),JSON.stringify({fecha:new Date().toISOString(),sha:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),shaAplicacion:execFileSync('git',['-C',appDir,'rev-parse','HEAD'],{encoding:'utf8'}).trim(),lockfileSha256:createHash('sha256').update(await readFile('package-lock.json')).digest('hex'),arbol:execFileSync('git',['status','--short'],{encoding:'utf8'}),node:process.version,os:platform(),cpu:cpus()[0]?.model,hilos:cpus().length,memoria:totalmem(),dataset:counts,planes,limites:['Generador, aplicación y BD comparten equipo; no acredita capacidad del alojamiento público.']},null,2));
   }finally{await db.end();}
   await writeFile('tmp/carga/cuentas.json',JSON.stringify(accounts));

@@ -35,6 +35,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run api:validate
       - run: npm run test:complete -- --json --outputFile=test-results/jest-integral.json
+      - run: npm run db:plans:local
       - run: npm run test:ui
       - run: npm run release:package
         env:

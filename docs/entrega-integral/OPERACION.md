@@ -74,6 +74,18 @@ Omitir las variables conserva el comportamiento anterior. Valores vacíos, decim
 
 Para justificar índices, usar EXPLAIN (ANALYZE, BUFFERS) sobre lecturas representativas en la base sintética, con el mismo dataset antes/después. Revisar filas examinadas, buffers y tiempo; no crear índices solo por intuición. Réplicas y particionamiento quedan como opciones futuras si el volumen y las mediciones lo requieren, no como requisitos para 20 personas.
 
+### Diagnóstico reproducible de consultas
+
+`npm run db:plans:local` crea un PostgreSQL temporal independiente, aplica las migraciones y genera 100.000 reservas y 10.000 alquileres sintéticos. No necesita Docker, credenciales ni `.env.local`. Guarda `test-results/planes/resumen.json` con SHA, cambios locales, hash del lockfile, equipo, dataset, SQL parametrizado y planes completos de seis consultas: primera página de reservas y alquileres para CLIENTE/ADMIN y próximas reservas para ambos roles. El SQL se obtiene de los repositorios actuales, evitando mantener consultas simplificadas separadas. El runner cierra su proceso al terminar y conserva el directorio temporal para inspección.
+
+Los planes se ejecutan con `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` en una transacción READ ONLY y timeout de 15 segundos por consulta. La herramienta rechaza conexiones no locales. El test confirma que se mantienen las cantidades de reservas y alquileres. Las corridas de `load:local` también incorporan estos planes en `entorno.json`, bajo `planes.aplicacion`, antes de la carga; no se atribuyen estos datos a corridas históricas.
+
+Comparar `Execution Time`, buffers, filas y nodos del plan dentro del mismo entorno. La muestra usa un histórico sin compromisos futuros, por lo que las consultas de próximas reservas pueden devolver cero filas. Es una muestra por consulta en orden fijo: no demuestra capacidad, contención, ni una reducción estadística de latencia. Para justificar un índice nuevo, repetir el diagnóstico con dataset y entorno equivalentes, y conservar ambos reportes. No trasladar conclusiones de este equipo al plan gratuito de Render.
+
+La migración `20261211022604_optimizar_listados_admin.sql` añade índices de páginas administrativas por `(creada_en DESC,id DESC)` en reservas y alquileres, y de agenda por `(fin,inicio,id)` en reservas. Los índices de reservas incluyen únicamente `tipo='RESERVA'`. Se conserva el filtro por fin para ensayos que cruzan medianoche. No cambia los datos, permisos, reglas de vencimiento ni los cursores. Los índices ocupan espacio adicional y añaden trabajo a las escrituras; no se ha medido aquí su impacto bajo carga sostenida.
+
+El diagnóstico ahora mide antes/después de la migración en la misma base, con calentamiento en ambas fases y verificación de las dos primeras páginas. CI ejecuta `db:plans:local` y conserva el reporte en sus artefactos. La creación de índices ocurre en la transacción del migrador, con `lock_timeout=5s` y `statement_timeout=60s`; puede bloquear escrituras durante su construcción. Si encuentra actividad incompatible o excede el plazo, revierte el archivo y el despliegue falla para reintentar después. No se promete migración sin bloqueo. [Muestra local inicial](evidencias/listados-admin-local/resumen.json).
+
 ## Cierre pendiente con el propietario
 
 - GitHub, entorno production: configurar los secretos y variables enumerados arriba. La publicación ahora valida la configuración antes de crear la release; no imprime valores privados. Elegir `deployment=api` permite usar el despliegue automatizado ya implementado. Su ejecución real sigue pendiente hasta contar con configuración y CI aprobado del SHA elegido.

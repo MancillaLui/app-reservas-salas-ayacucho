@@ -33,6 +33,7 @@
     "test:e2e": "tsx scripts/e2e/ejecutar.ts",
     "worker:once": "tsx scripts/operacion/worker.ts --once",
     "load:local": "tsx scripts/carga/local.ts",
+    "db:plans:local": "tsx scripts/validacion/test-postgres.ts --testMatch=**/tests/performance/*.test.ts",
     "db:restore:test": "tsx scripts/base-datos/restauracion.ts",
     "release:package": "tsx scripts/despliegue/empaquetar.ts",
     "evidence:delivery": "tsx scripts/entrega/manifestar.ts"
