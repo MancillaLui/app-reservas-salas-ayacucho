@@ -1,0 +1,872 @@
+[
+  {
+    "width": 1365,
+    "path": "/cliente",
+    "resultados": [
+      {
+        "texto": "BIENVENIDO A TU ESPACIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Hola, ¿cuándo ensayamos?",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva tu sala y encuentra aquí todo lo necesario para tu próxim",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "TU PRÓXIMO ENSAYO · LIMA",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Gestionar mi ensayo",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "LO QUE VIENE",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Se consultan hasta 25 reservas por página. Aquí se muestran hasta",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/cliente/alquileres",
+    "resultados": [
+      {
+        "texto": "TU MÚSICA TAMBIÉN SALE",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Mis alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Solicitudes, retiro y devolución presencial. Los pagos son regist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Filtrar alquileresTodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZADOCANCELADO",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Ver alquiler",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/cliente/alquileres/60000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "ALQUILER EXTERNO · HORA DE LIMA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Detalle del alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Tarifa fija por evento; no incluye uso de sala.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Cancelar alquiler",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/cliente/reservas",
+    "resultados": [
+      {
+        "texto": "TU MÚSICA, ORGANIZADA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Mis reservas",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta tus horarios, completa pagos pendientes o revisa tu hist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "EstadoTodos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPI",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPIRADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fecha del ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Limpiar filtros",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/cliente/reservas/40000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "TU PRÓXIMO ENSAYO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva 40000000-0000-4000-8000-000000000001",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar reserva",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "MISMO ENSAYO, NUEVO MOMENTO",
+        "ratio": 7.520486707154813
+      },
+      {
+        "texto": "Nuevo inicio",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Motivo de reprogramación",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Confirmar nuevo horario",
+        "ratio": 7.9166724927821255
+      },
+      {
+        "texto": "Conservar horario",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Cancelar reserva",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "PAGO SIMULADO",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Actualizar estado",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/cliente",
+    "resultados": [
+      {
+        "texto": "BIENVENIDO A TU ESPACIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Hola, ¿cuándo ensayamos?",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva tu sala y encuentra aquí todo lo necesario para tu próxim",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "TU PRÓXIMO ENSAYO · LIMA",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Gestionar mi ensayo",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "LO QUE VIENE",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Se consultan hasta 25 reservas por página. Aquí se muestran hasta",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/cliente/alquileres",
+    "resultados": [
+      {
+        "texto": "TU MÚSICA TAMBIÉN SALE",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Mis alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Solicitudes, retiro y devolución presencial. Los pagos son regist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Filtrar alquileresTodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZADOCANCELADO",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Ver alquiler",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/cliente/alquileres/60000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "ALQUILER EXTERNO · HORA DE LIMA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Detalle del alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Tarifa fija por evento; no incluye uso de sala.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Cancelar alquiler",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/cliente/reservas",
+    "resultados": [
+      {
+        "texto": "TU MÚSICA, ORGANIZADA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Mis reservas",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta tus horarios, completa pagos pendientes o revisa tu hist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "EstadoTodos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPI",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPIRADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fecha del ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Limpiar filtros",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/cliente/reservas/40000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "TU PRÓXIMO ENSAYO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva 40000000-0000-4000-8000-000000000001",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar reserva",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "MISMO ENSAYO, NUEVO MOMENTO",
+        "ratio": 7.520486707154813
+      },
+      {
+        "texto": "Nuevo inicio",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Motivo de reprogramación",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Confirmar nuevo horario",
+        "ratio": 7.9166724927821255
+      },
+      {
+        "texto": "Conservar horario",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Cancelar reserva",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "PAGO SIMULADO",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Actualizar estado",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/cliente",
+    "resultados": [
+      {
+        "texto": "BIENVENIDO A TU ESPACIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Hola, ¿cuándo ensayamos?",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva tu sala y encuentra aquí todo lo necesario para tu próxim",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "TU PRÓXIMO ENSAYO · LIMA",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Gestionar mi ensayo",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "LO QUE VIENE",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Se consultan hasta 25 reservas por página. Aquí se muestran hasta",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/cliente/alquileres",
+    "resultados": [
+      {
+        "texto": "TU MÚSICA TAMBIÉN SALE",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Mis alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Solicitudes, retiro y devolución presencial. Los pagos son regist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Filtrar alquileresTodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZADOCANCELADO",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Ver alquiler",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/cliente/alquileres/60000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "ALQUILER EXTERNO · HORA DE LIMA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Detalle del alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Tarifa fija por evento; no incluye uso de sala.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Cancelar alquiler",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/cliente/reservas",
+    "resultados": [
+      {
+        "texto": "TU MÚSICA, ORGANIZADA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Mis reservas",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta tus horarios, completa pagos pendientes o revisa tu hist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "EstadoTodos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPI",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPIRADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fecha del ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Limpiar filtros",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/cliente/reservas/40000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "TU PRÓXIMO ENSAYO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva 40000000-0000-4000-8000-000000000001",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar reserva",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "MISMO ENSAYO, NUEVO MOMENTO",
+        "ratio": 7.520486707154813
+      },
+      {
+        "texto": "Nuevo inicio",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Motivo de reprogramación",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Confirmar nuevo horario",
+        "ratio": 7.9166724927821255
+      },
+      {
+        "texto": "Conservar horario",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Cancelar reserva",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "PAGO SIMULADO",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Actualizar estado",
+        "ratio": 15.374610342527388
+      }
+    ]
+  }
+]

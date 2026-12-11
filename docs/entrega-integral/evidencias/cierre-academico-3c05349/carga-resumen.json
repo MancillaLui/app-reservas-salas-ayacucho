@@ -1,0 +1,88 @@
+{
+  "sha": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
+  "workflow": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48701447992",
+  "estado": "success",
+  "perfiles": [
+    {
+      "perfil": "20",
+      "exitCode": 0,
+      "vus": 20,
+      "duracion": "10m",
+      "p95Ms": 97.6345681,
+      "solicitudesIncluidoSetup": 43063,
+      "erroresInesperadosTasa": 0,
+      "violacionesIntegridadTasa": 0,
+      "muestrasIntegridad": 5368,
+      "tiempoTotalIncluidoSetupMs": 615692.231908,
+      "sql": {
+        "cantidad": 193160,
+        "errores": 0,
+        "mediaMs": 5.732718889511375
+      },
+      "adquisicionPool": {
+        "cantidad": 80432,
+        "errores": 0,
+        "mediaMs": 0.328538623222074
+      },
+      "maxConexionesObservadasAcumuladas": 10,
+      "maxColaObservadaAcumulada": 11,
+      "cumple": true
+    },
+    {
+      "perfil": "50",
+      "exitCode": 0,
+      "vus": 50,
+      "duracion": "10m",
+      "p95Ms": 1121.9107077999997,
+      "solicitudesIncluidoSetup": 47704,
+      "erroresInesperadosTasa": 0,
+      "violacionesIntegridadTasa": 0,
+      "muestrasIntegridad": 5992,
+      "tiempoTotalIncluidoSetupMs": 617841.075,
+      "sql": {
+        "cantidad": 215156,
+        "errores": 0,
+        "mediaMs": 24.53932514868695
+      },
+      "adquisicionPool": {
+        "cantidad": 89324,
+        "errores": 0,
+        "mediaMs": 142.0242817739463
+      },
+      "maxConexionesObservadasAcumuladas": 10,
+      "maxColaObservadaAcumulada": 41,
+      "cumple": true
+    },
+    {
+      "perfil": "admin",
+      "exitCode": 0,
+      "vus": 1,
+      "duracion": "60s",
+      "p95Ms": 10.906923999999998,
+      "solicitudesIncluidoSetup": 237,
+      "erroresInesperadosTasa": 0,
+      "violacionesIntegridadTasa": 0,
+      "muestrasIntegridad": 236,
+      "tiempoTotalIncluidoSetupMs": 60820.957734,
+      "sql": {
+        "cantidad": 708,
+        "errores": 0,
+        "mediaMs": 0.7227025946344402
+      },
+      "adquisicionPool": {
+        "cantidad": 708,
+        "errores": 0,
+        "mediaMs": 0.008302742902105305
+      },
+      "maxConexionesObservadasAcumuladas": 10,
+      "maxColaObservadaAcumulada": 41,
+      "cumple": true
+    }
+  ],
+  "limites": [
+    "Generador, Auth, Next y PostgreSQL comparten runner Linux; no acredita capacidad del hosting.",
+    "Perfiles secuenciales. P95 y solicitudes incluyen setup Auth. Integridad describe únicamente las comprobaciones instrumentadas.",
+    "SQL incluye red y decodificación; adquisición incluye conexiones nuevas. Los máximos de pool son acumulados desde arranque, no exclusivos de cada perfil.",
+    "No se ejecutó estrés en esta corrida; sus resultados históricos se conservan aparte."
+  ]
+}

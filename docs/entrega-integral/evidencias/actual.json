@@ -1,11 +1,21 @@
 {
-  "fecha": "2026-12-06",
-  "shaPublicado": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
-  "directorio": "docs/entrega-integral/evidencias/publicacion-4b6882b",
-  "procedencia": "publicacion-4b6882b/procedencia.json",
-  "carga": "remoto-20261206/carga",
-  "limites": "Datos de carga corresponden al runner, no al hosting. Usabilidad, defensa oral y redirects de Auth requieren validación adicional.",
-  "comparacion": "comparacion-90ff7d7/procedencia.json",
-  "presentacionActualizada": "comparacion-90ff7d7/procedencia.json",
-  "validacionDosProcesos": "multi-instancia-dfe83eb/procedencia.json"
+  "fecha": "2026-12-10",
+  "shaPublicado": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
+  "directorio": "docs/entrega-integral/evidencias/cierre-academico-3c05349",
+  "procedencia": "cierre-academico-3c05349/procedencia.json",
+  "carga": "cierre-academico-3c05349/carga",
+  "comparacion": "cierre-academico-3c05349/planes-ci.json",
+  "validacionDosProcesos": "cierre-academico-3c05349/ci-resumen.json",
+  "limites": "Alcance académico validado en runner. Usabilidad humana y retorno de correo pendientes. No acredita capacidad del hosting.",
+  "anterior": {
+    "fecha": "2026-12-06",
+    "shaPublicado": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+    "directorio": "docs/entrega-integral/evidencias/publicacion-4b6882b",
+    "procedencia": "publicacion-4b6882b/procedencia.json",
+    "carga": "remoto-20261206/carga",
+    "limites": "Datos de carga corresponden al runner, no al hosting. Usabilidad, defensa oral y redirects de Auth requieren validación adicional.",
+    "comparacion": "comparacion-90ff7d7/procedencia.json",
+    "presentacionActualizada": "comparacion-90ff7d7/procedencia.json",
+    "validacionDosProcesos": "multi-instancia-dfe83eb/procedencia.json"
+  }
 }

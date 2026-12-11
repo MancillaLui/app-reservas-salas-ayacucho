@@ -2,7 +2,7 @@
 
 Aplicación académica con Next.js, TypeScript, Supabase Auth y PostgreSQL. Reserva de sala por duración real y alquiler externo independiente, con aprobación, pago manual, entrega y devolución. Pago de sala y mensajería simulados.
 
-[Abrir EnsayaYa](https://ensaya-web.onrender.com). Web y CDN publicados con la revisión `4b6882b`; la [evidencia de publicación](docs/entrega-integral/evidencias/publicacion-4b6882b/procedencia.json) registra HTTPS, DNS, manifests y caché observada. La configuración de retorno de confirmación de correo aún requiere validación del propietario de Supabase.
+[Abrir EnsayaYa](https://ensaya-web.onrender.com). Consultar el [cierre académico vigente](docs/entrega-integral/CIERRE-ACADEMICO.md) para versión publicada, pruebas, carga, HTTPS, DNS y CDN. La prueba real de confirmación de correo aún está pendiente.
 
 La documentación vigente está en [la entrega integral](docs/entrega-integral/INFORME.md), su [matriz de 16 criterios](docs/entrega-integral/MATRIZ.md) y la [especificación previa a las mejoras](docs/entrega-integral/ESPECIFICACION.md). Las evidencias de Sprint 1 y Sprint 2 conservan fecha, alcance y resultados históricos; no certifican automáticamente esta revisión.
 
@@ -25,7 +25,8 @@ Público: `/`, `/reservar`, `/instrumentos`. Acceso: `/ingresar`. Cliente: `/cli
 | `npm run repo:validate` | Enlaces, estructura y evidencias históricas protegidas |
 | `npm run db:restore:test` | Backup/restauración en contenedor PostgreSQL desechable |
 | `npm run load:local -- --smoke` | Dataset grande y carga breve local |
-| `npm run load:local` | 20/50 VUs durante diez minutos y estrés hasta 2.000 VUs |
+| `npm run load:objetivo` | 20/50 VUs durante diez minutos y administrador 1 VU/60 s; también es el valor predeterminado de load:local |
+| `npm run load:stress` | Estrés exploratorio independiente hasta 2.000 VUs |
 | `gh workflow run comparacion.yml --ref main` | Comparación secuencial de 5 VUs/60 s con consultas y adquisición de conexiones |
 | `npm run evidence:delivery` | Manifest con hashes y copias de reportes disponibles |
 

@@ -1,5 +1,7 @@
 # Informe final de la entrega integral de EnsayaYa
 
+Actualización vigente: [cierre académico de UX, capacidad y operación](CIERRE-ACADEMICO.md), con revisión publicada `3c05349`, 167 Jest, 42 de interfaz, 5 E2E y carga sostenida posterior a los índices. Los resultados y referencias de la entrega del 6 de diciembre que siguen se conservan como antecedentes; no describen automáticamente la publicación actual.
+
 ## Problema y alcance
 
 La coordinación manual de ensayos y equipos dificulta conocer horarios y existencias. EnsayaYa centraliza reservas de sala por duración real y alquileres externos independientes para un local de Ayacucho. CLIENTE opera sus pedidos; ADMIN configura recursos, bloqueos y operaciones. La necesidad se deriva del caso académico; el protocolo con participantes está preparado y no se presenta como investigación ya realizada.

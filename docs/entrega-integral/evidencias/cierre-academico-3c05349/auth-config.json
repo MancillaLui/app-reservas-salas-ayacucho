@@ -1,0 +1,14 @@
+{
+  "fechaLima": "2026-12-10T22:29:52.242194-05:00",
+  "fuente": "Pantalla URL Configuration de Supabase, proyecto de operación autenticado",
+  "proyecto": "uuqrkbfnxtnpgmgejrdn",
+  "siteUrl": "https://ensaya-web.onrender.com",
+  "redirectUrls": [
+    "https://ensaya-web.onrender.com/ingresar"
+  ],
+  "configuracionVerificada": true,
+  "cambiosRealizados": false,
+  "correoRecibido": null,
+  "retornoRealVerificado": null,
+  "pendiente": "Registro de prueba, recepción del correo y apertura del enlace con retorno a la aplicación."
+}

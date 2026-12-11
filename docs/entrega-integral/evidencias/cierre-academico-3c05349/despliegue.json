@@ -1,0 +1,81 @@
+{
+  "fecha": "2026-12-11T03:05:01.843Z",
+  "sha": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
+  "dns": [
+    {
+      "hostname": "ensaya-web.onrender.com",
+      "A": [
+        "216.24.57.16",
+        "216.24.57.18"
+      ],
+      "CNAME": [
+        "gcp-us-west1-1.origin.onrender.com"
+      ]
+    },
+    {
+      "hostname": "ensayaya-assets.onrender.com",
+      "A": [
+        "216.24.57.16",
+        "216.24.57.18"
+      ],
+      "CNAME": [
+        "gcp-us-west1-1.origin.onrender.com"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "url": "https://ensaya-web.onrender.com/api/v1/health",
+      "status": 200,
+      "ms": 154.7708,
+      "headers": {
+        "cache-control": "no-store",
+        "age": null,
+        "etag": null,
+        "cf-cache-status": "DYNAMIC",
+        "x-cache": null,
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://ensaya-web.onrender.com/api/v1/openapi",
+      "status": 200,
+      "ms": 173.49670000000015,
+      "headers": {
+        "cache-control": "no-store",
+        "age": null,
+        "etag": null,
+        "cf-cache-status": "DYNAMIC",
+        "x-cache": null,
+        "content-type": "application/json"
+      }
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/1020-4fdbc9f1a9381648.js",
+      "status": 200,
+      "ms": 331.82370000000014,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "age": null,
+        "etag": "\"b035a574f244728e908f80d0da3eab0d\"",
+        "cf-cache-status": "HIT",
+        "x-cache": null,
+        "content-type": "application/javascript"
+      }
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/_next/static/chunks/1020-4fdbc9f1a9381648.js",
+      "status": 200,
+      "ms": 76.83219999999983,
+      "headers": {
+        "cache-control": "public, max-age=31536000, immutable",
+        "age": "102",
+        "etag": "\"b035a574f244728e908f80d0da3eab0d\"",
+        "cf-cache-status": "HIT",
+        "x-cache": null,
+        "content-type": "application/javascript"
+      }
+    }
+  ],
+  "limite": "Cabeceras registradas; un HIT solo se acredita si lo informa el proveedor."
+}

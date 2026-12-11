@@ -1,0 +1,52 @@
+{
+  "fechaLima": "2026-12-10T22:20:29.228299-05:00",
+  "zona": "America/Lima",
+  "shaTecnico": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
+  "shaPublicado": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48701427347",
+  "carga": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48701447992",
+  "publicacion": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48702441594",
+  "estado": "CI, publicación y carga objetivo aprobados",
+  "fuentesGit": {
+    "src": "7a40bec60cfbceae47cb32e008567ea651f17a97",
+    "supabase/migrations": "9d987f3e6f8b3628b8540ea6f6ca8f4e73627c61",
+    "package-lock.json": "07b0849ac6462b5fc7e30f3fc9072da8deed1cee"
+  },
+  "pendientes": [
+    "Cinco sesiones de usabilidad humana",
+    "Prueba real de recepción y apertura del correo de confirmación; Site URL y retorno ya verificados"
+  ],
+  "limites": [
+    "Datos de carga del runner compartido, no capacidad del hosting.",
+    "Estrés 2.000 VUs separado; no ejecutado en esta corrida, sus fallos históricos no se sustituyen."
+  ],
+  "hashes": {
+    "admin-390.png": "b3b3e6db043938578a619dfdbfd9996c29a15e050228222df5ac2a0e1e9b45b5",
+    "auth-config.json": "025c8bbad1fe73146184cef823e96dcf0e0c49cc8d643c827263188f0c44ef4f",
+    "carga/ejecuciones.json": "a82b8b9dc2ac2528cdf6773c759124b0f359d958eedf3a89b7d32645f5ea2bb0",
+    "carga/entorno.json": "9618954b8f3e2263a4f5350e98ca5d44a317eedc1d23c250585039cda40738e5",
+    "carga/k6-20.json": "db9ba178b618b70c58c872633798465583a64698f625c73d7d395700975b98b3",
+    "carga/k6-20.log": "5bf9548b772a58582585131453b86f6cb0b18f095c729d68afe9ae26f1a49230",
+    "carga/k6-50.json": "836cc888d1cb3113568ce418a8a7307575b453b31e3689c15ca6ae7368c1ad86",
+    "carga/k6-50.log": "81cf5f7bcd1742b9d06bdd8c05997eb3ddb664818c88e67d1b268f77e980ebf0",
+    "carga/k6-admin.json": "a3b1038ca98942fac027a10364a91e0e8902c8a573db0a7798cb6b8a980f0c33",
+    "carga/k6-admin.log": "132307f57d169a0ec1f986fa36aec858058d903e65c549d370858d5aa2d5e1b5",
+    "carga/plan-ejecucion.json": "3ea775d507015c13397a510ed14e21626dc3536a36c4d5ebd70023a3632fcc89",
+    "carga/servidor.log": "86bdc421aeb852dd2f8190f819766b7238f1fa40a038059fd36c52cc8045f36f",
+    "carga/telemetria-20.json": "50f3dfbb3a0c32d981b8386235b2ef56fbee5c951682fea0ae9d358484e7bb5d",
+    "carga/telemetria-50.json": "93a823e842ba4448936164793f555f27a4714b995badb94497440279601d5184",
+    "carga/telemetria-admin.json": "a3fbbefffd2824812068e4dc334f1d0e8336f30f9e801f9779e9bdfa528d8e9b",
+    "carga/telemetria.json": "283b4b53427ab8c1d97e5d34fb30b9e2fc500e17dd9852bde108e4e8a32f17a6",
+    "carga-resumen.json": "2a896b6972bd3c218d3b7ff5e7a7946ce19973de85fbadff3857483ce2347812",
+    "ci-resumen.json": "2fa2ed20fe068e76bbe97f6e022555895b204049e570e33ad124c9ce04237fad",
+    "cliente-390.png": "bbe057ca3235c879108d1dc2887dd92d281eb82c7fb357a5d03e158f3890339d",
+    "conexiones.json": "962786fa7922a1a74da5bf49961d9eac512fe4e41892a116182fc98871ce667c",
+    "contraste-admin.json": "c0a8753eeb659f63b3b2203bf845c678fbbbb87c079c0e4350238c646e7ce11d",
+    "contraste-cliente.json": "a6aba89aaba1a45dfd3500daf0e319b538e188ad516e4b53c232f8ffd21683a7",
+    "despliegue.json": "82842b942d9505c3a7f32626b03560b908d91db0384725a82fa33334ff2df8cb",
+    "inicio-390.png": "39109cb14f4216b6cc9bed9e1c8cc62a23252d441d265e9afc1a15fdc0e06ff6",
+    "planes-ci.json": "62d0cb38da9a0465fc4989225a56539a5cd6d3cc8f1f7540c33008183168a1ea",
+    "reserva-390.png": "8eabdb514e8a44f74ecc359ffa34263c64b7c2c7f38efa6009737d3d6d2d21cd",
+    "rutas-publicas.json": "bfe802fe4548a3e41f9c654ab6ef359d8f73e2017b1e687401bd1dc1ea9e274f"
+  }
+}

@@ -1,0 +1,1718 @@
+[
+  {
+    "width": 1365,
+    "path": "/admin",
+    "resultados": [
+      {
+        "texto": "EL ESTUDIO, EN UN VISTAZO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Todo a tiempo. Todo en su lugar.",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta los próximos ensayos y atiende lo que necesita tu atenci",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar resumen",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Se consultan hasta 25 reservas por página. Los indicadores descri",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "LA SESIÓN DE HOY EMPIEZA AQUÍ",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/alquileres",
+    "resultados": [
+      {
+        "texto": "INSTRUMENTOS FUERA DEL LOCAL",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Alquileres externos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Solicitudes, retiro y devolución presencial. Los pagos son regist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Incluye cancelaciones con dinero pendiente de devolución. No es c",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Filtrar alquileresTodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZADOCANCELADODevoluc",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Ver alquiler",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/alquileres/60000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "ALQUILER EXTERNO · HORA DE LIMA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Detalle del alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Tarifa fija por evento; no incluye uso de sala.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Aprobar solicitud",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Rechazar solicitud",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Cancelar alquiler",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/reportes",
+    "resultados": [
+      {
+        "texto": "EL PULSO DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Reportes",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "La actividad de tu estudio, en cifras. Incluye todos los ensayos ",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Desde",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Hasta",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Consultar período",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Actualizar reportes",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Mes actual por defecto · máximo 90 días · extremos incluidos.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Importe bruto de pagos aprobados asociados a los ensayos del perí",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Distribución de reservas y horas confirmadas.",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/reservas",
+    "resultados": [
+      {
+        "texto": "ORGANIZA LOS ENSAYOS",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Reservas",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Alterna agenda diaria y listado. Horarios en Lima; resultados por",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "EstadoTodos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPI",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPIRADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fecha del ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SalaTodas las salasSala principal",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todas las salasSala principal",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Limpiar filtros",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "2026-12-10 · Ensayos activos por sala. Los bloqueos manuales se c",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sin ensayos activos para esta fecha y filtros.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/catalogo",
+    "resultados": [
+      {
+        "texto": "LOS RECURSOS DE TU ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Salas e instrumentos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Mantén el catálogo listo para el próximo ensayo.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Crear sala",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Buscar en el catálogo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Sala principalSalaEspacio para tu banda.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Sala",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Espacio para tu banda.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "S/ 20.00por hora",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "por hora",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "1",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "ACTIVO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "ACTIVO",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "EditarDesactivar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Editar",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Desactivar",
+        "ratio": 10.1869205460565
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/bloqueos",
+    "resultados": [
+      {
+        "texto": "MANTENIMIENTO Y CIERRES",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Horarios no disponibles",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Inhabilita una sala durante el intervalo que necesites, sin modif",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "SalaSelecciona una salaSala principal",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Selecciona una salaSala principal",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Inicio",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fin",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Motivo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hora de Lima. Máximo 24 horas por bloqueo. Si el horario tiene un",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Bloquear horario",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 7.331267337217903
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/pagos",
+    "resultados": [
+      {
+        "texto": "OPERACIONES DEL SIMULADOR",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Pagos y conciliación",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta los intentos de pago y resuelve resultados inciertos.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Estado del pagoTodosAPROBADORECHAZADOPROCESANDOINCIERTOREEMBOLSO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosAPROBADORECHAZADOPROCESANDOINCIERTOREEMBOLSO",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Ver reserva10 dic. 2026, 9:54 p. m.Sin referencia definitiva",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "10 dic. 2026, 9:54 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sin referencia definitiva",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "S/ 40.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INCIERTO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INCIERTO",
+        "ratio": 8.960458361933597
+      },
+      {
+        "texto": "AprobarRechazar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Aprobar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Rechazar",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "Se muestran hasta 200 registros devueltos por la API. Los filtros",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/comprobantes",
+    "resultados": [
+      {
+        "texto": "COMUNICACIÓN DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Comprobantes",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta el resultado de cada envío simulado y el comprobante per",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar envíos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Estado del envíoTodosPENDIENTEENVIANDOENVIADAFALLIDA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosPENDIENTEENVIANDOENVIADAFALLIDA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Buscar por reserva",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "ENVIADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Comprobante simulado · sin validez tributaria. No acredita un cob",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Se muestran hasta 200 registros devueltos por la API. Los filtros",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "El worker procesa los envíos en segundo plano. Un fallo de envío ",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 1365,
+    "path": "/admin/reservas/40000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "AGENDA DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva 40000000-0000-4000-8000-000000000001",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar reserva",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Reprogramar ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Cancelar reserva",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "PAGO SIMULADO",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Actualizar estado",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin",
+    "resultados": [
+      {
+        "texto": "EL ESTUDIO, EN UN VISTAZO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Todo a tiempo. Todo en su lugar.",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta los próximos ensayos y atiende lo que necesita tu atenci",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar resumen",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Se consultan hasta 25 reservas por página. Los indicadores descri",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "LA SESIÓN DE HOY EMPIEZA AQUÍ",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/alquileres",
+    "resultados": [
+      {
+        "texto": "INSTRUMENTOS FUERA DEL LOCAL",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Alquileres externos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Solicitudes, retiro y devolución presencial. Los pagos son regist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Incluye cancelaciones con dinero pendiente de devolución. No es c",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Filtrar alquileresTodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZADOCANCELADODevoluc",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Ver alquiler",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/alquileres/60000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "ALQUILER EXTERNO · HORA DE LIMA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Detalle del alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Tarifa fija por evento; no incluye uso de sala.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Aprobar solicitud",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Rechazar solicitud",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Cancelar alquiler",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/reportes",
+    "resultados": [
+      {
+        "texto": "EL PULSO DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Reportes",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "La actividad de tu estudio, en cifras. Incluye todos los ensayos ",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Desde",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Hasta",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Consultar período",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Actualizar reportes",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Mes actual por defecto · máximo 90 días · extremos incluidos.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Importe bruto de pagos aprobados asociados a los ensayos del perí",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Distribución de reservas y horas confirmadas.",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/reservas",
+    "resultados": [
+      {
+        "texto": "ORGANIZA LOS ENSAYOS",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Reservas",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Alterna agenda diaria y listado. Horarios en Lima; resultados por",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "EstadoTodos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPI",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPIRADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fecha del ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SalaTodas las salasSala principal",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todas las salasSala principal",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Limpiar filtros",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "2026-12-10 · Ensayos activos por sala. Los bloqueos manuales se c",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sin ensayos activos para esta fecha y filtros.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/catalogo",
+    "resultados": [
+      {
+        "texto": "LOS RECURSOS DE TU ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Salas e instrumentos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Mantén el catálogo listo para el próximo ensayo.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Crear sala",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Buscar en el catálogo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Sala principalSalaEspacio para tu banda.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Sala",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Espacio para tu banda.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "S/ 20.00por hora",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "por hora",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "1",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "ACTIVO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "ACTIVO",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "EditarDesactivar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Editar",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Desactivar",
+        "ratio": 10.1869205460565
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/bloqueos",
+    "resultados": [
+      {
+        "texto": "MANTENIMIENTO Y CIERRES",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Horarios no disponibles",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Inhabilita una sala durante el intervalo que necesites, sin modif",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "SalaSelecciona una salaSala principal",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Selecciona una salaSala principal",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Inicio",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fin",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Motivo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hora de Lima. Máximo 24 horas por bloqueo. Si el horario tiene un",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Bloquear horario",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 7.331267337217903
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/pagos",
+    "resultados": [
+      {
+        "texto": "OPERACIONES DEL SIMULADOR",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Pagos y conciliación",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta los intentos de pago y resuelve resultados inciertos.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Estado del pagoTodosAPROBADORECHAZADOPROCESANDOINCIERTOREEMBOLSO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosAPROBADORECHAZADOPROCESANDOINCIERTOREEMBOLSO",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Ver reserva10 dic. 2026, 9:54 p. m.Sin referencia definitiva",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "10 dic. 2026, 9:54 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sin referencia definitiva",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "S/ 40.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INCIERTO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INCIERTO",
+        "ratio": 8.960458361933597
+      },
+      {
+        "texto": "AprobarRechazar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Aprobar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Rechazar",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "Se muestran hasta 200 registros devueltos por la API. Los filtros",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/comprobantes",
+    "resultados": [
+      {
+        "texto": "COMUNICACIÓN DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Comprobantes",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta el resultado de cada envío simulado y el comprobante per",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar envíos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Estado del envíoTodosPENDIENTEENVIANDOENVIADAFALLIDA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosPENDIENTEENVIANDOENVIADAFALLIDA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Buscar por reserva",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "ENVIADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Comprobante simulado · sin validez tributaria. No acredita un cob",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Se muestran hasta 200 registros devueltos por la API. Los filtros",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "El worker procesa los envíos en segundo plano. Un fallo de envío ",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "path": "/admin/reservas/40000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "AGENDA DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva 40000000-0000-4000-8000-000000000001",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar reserva",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Reprogramar ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Cancelar reserva",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "PAGO SIMULADO",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Actualizar estado",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin",
+    "resultados": [
+      {
+        "texto": "EL ESTUDIO, EN UN VISTAZO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Todo a tiempo. Todo en su lugar.",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta los próximos ensayos y atiende lo que necesita tu atenci",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar resumen",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Se consultan hasta 25 reservas por página. Los indicadores descri",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "LA SESIÓN DE HOY EMPIEZA AQUÍ",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sala principal14 dic. 2026, 6:00 p. m.Hasta 14 dic. 2026, 7:00 p.",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "14 dic. 2026, 6:00 p. m.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "Hasta 14 dic. 2026, 7:00 p. m.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "S/ 20.00",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Ver detalle",
+        "ratio": 15.771427693228791
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/alquileres",
+    "resultados": [
+      {
+        "texto": "INSTRUMENTOS FUERA DEL LOCAL",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Alquileres externos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Solicitudes, retiro y devolución presencial. Los pagos son regist",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquileres",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Incluye cancelaciones con dinero pendiente de devolución. No es c",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Filtrar alquileresTodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosSOLICITADOAPROBADOENTREGADODEVUELTORECHAZADOCANCELADODevoluc",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Ver alquiler",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/alquileres/60000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "ALQUILER EXTERNO · HORA DE LIMA",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Detalle del alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Tarifa fija por evento; no incluye uso de sala.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar alquiler",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "SOLICITADO",
+        "ratio": 8.425409531417827
+      },
+      {
+        "texto": "Aprobar solicitud",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Rechazar solicitud",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Cancelar alquiler",
+        "ratio": 15.374610342527388
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/reportes",
+    "resultados": [
+      {
+        "texto": "EL PULSO DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Reportes",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "La actividad de tu estudio, en cifras. Incluye todos los ensayos ",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Desde",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Hasta",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Consultar período",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Actualizar reportes",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Mes actual por defecto · máximo 90 días · extremos incluidos.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Importe bruto de pagos aprobados asociados a los ensayos del perí",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Distribución de reservas y horas confirmadas.",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/reservas",
+    "resultados": [
+      {
+        "texto": "ORGANIZA LOS ENSAYOS",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Reservas",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Alterna agenda diaria y listado. Horarios en Lima; resultados por",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "EstadoTodos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPI",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todos los estadosPENDIENTEPROCESANDOCONFIRMADACANCELADAEXPIRADA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fecha del ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "SalaTodas las salasSala principal",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Todas las salasSala principal",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Limpiar filtros",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "2026-12-10 · Ensayos activos por sala. Los bloqueos manuales se c",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sin ensayos activos para esta fecha y filtros.",
+        "ratio": 9.377691335249422
+      },
+      {
+        "texto": "Página anterior",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Página siguiente",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hasta 25 resultados por página. Los indicadores describen esta pá",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/catalogo",
+    "resultados": [
+      {
+        "texto": "LOS RECURSOS DE TU ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Salas e instrumentos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Mantén el catálogo listo para el próximo ensayo.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Crear sala",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Buscar en el catálogo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Sala principalSalaEspacio para tu banda.",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Sala",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Espacio para tu banda.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "S/ 20.00por hora",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "por hora",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "1",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "ACTIVO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "ACTIVO",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "EditarDesactivar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Editar",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Desactivar",
+        "ratio": 10.1869205460565
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/bloqueos",
+    "resultados": [
+      {
+        "texto": "MANTENIMIENTO Y CIERRES",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Horarios no disponibles",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Inhabilita una sala durante el intervalo que necesites, sin modif",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "SalaSelecciona una salaSala principal",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Selecciona una salaSala principal",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Inicio",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Fin",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Motivo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Hora de Lima. Máximo 24 horas por bloqueo. Si el horario tiene un",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Bloquear horario",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 7.331267337217903
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/pagos",
+    "resultados": [
+      {
+        "texto": "OPERACIONES DEL SIMULADOR",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Pagos y conciliación",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta los intentos de pago y resuelve resultados inciertos.",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Estado del pagoTodosAPROBADORECHAZADOPROCESANDOINCIERTOREEMBOLSO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosAPROBADORECHAZADOPROCESANDOINCIERTOREEMBOLSO",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Ver reserva10 dic. 2026, 9:54 p. m.Sin referencia definitiva",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "10 dic. 2026, 9:54 p. m.",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Sin referencia definitiva",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "S/ 40.00",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INCIERTO",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INCIERTO",
+        "ratio": 8.960458361933597
+      },
+      {
+        "texto": "AprobarRechazar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Aprobar",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Rechazar",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "Se muestran hasta 200 registros devueltos por la API. Los filtros",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/comprobantes",
+    "resultados": [
+      {
+        "texto": "COMUNICACIÓN DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Comprobantes",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Consulta el resultado de cada envío simulado y el comprobante per",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar envíos",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Estado del envíoTodosPENDIENTEENVIANDOENVIADAFALLIDA",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "TodosPENDIENTEENVIANDOENVIADAFALLIDA",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "Buscar por reserva",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "INPUT",
+        "ratio": 15.771427693228791
+      },
+      {
+        "texto": "ENVIADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Comprobante simulado · sin validez tributaria. No acredita un cob",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "Se muestran hasta 200 registros devueltos por la API. Los filtros",
+        "ratio": 9.141743727732138
+      },
+      {
+        "texto": "El worker procesa los envíos en segundo plano. Un fallo de envío ",
+        "ratio": 9.141743727732138
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "path": "/admin/reservas/40000000-0000-4000-8000-000000000001",
+    "resultados": [
+      {
+        "texto": "AGENDA DEL ESTUDIO",
+        "ratio": 8.272098759103612
+      },
+      {
+        "texto": "Sala principal",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "Reserva 40000000-0000-4000-8000-000000000001",
+        "ratio": 10.314916025816805
+      },
+      {
+        "texto": "Actualizar reserva",
+        "ratio": 17.34765481685261
+      },
+      {
+        "texto": "CONFIRMADA",
+        "ratio": 9.647183571731318
+      },
+      {
+        "texto": "Reprogramar ensayo",
+        "ratio": 15.374610342527388
+      },
+      {
+        "texto": "Cancelar reserva",
+        "ratio": 10.1869205460565
+      },
+      {
+        "texto": "PAGO SIMULADO",
+        "ratio": 7.331267337217903
+      },
+      {
+        "texto": "Actualizar estado",
+        "ratio": 15.374610342527388
+      }
+    ]
+  }
+]

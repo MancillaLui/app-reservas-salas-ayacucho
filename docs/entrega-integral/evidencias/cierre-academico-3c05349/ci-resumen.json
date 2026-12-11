@@ -1,0 +1,260 @@
+{
+  "sha": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48701427347",
+  "reportes": {
+    "browser.json": {
+      "sha256": "c5ac224db4ce36c171ea409ff41a91ca1570651f8a37e94fe8eb112d3a2965ff",
+      "stats": {
+        "startTime": "2026-12-11T02:53:27.764Z",
+        "duration": 51998.604,
+        "expected": 42,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "pruebas": [
+        {
+          "titulo": "catálogo externo permite solicitud por evento sin reservar sala ni procesar pago",
+          "ok": true
+        },
+        {
+          "titulo": "tarifas sin configurar muestran estado vacío y no inventan instrumentos disponibles",
+          "ok": true
+        },
+        {
+          "titulo": "selección del alquiler se conserva durante el acceso",
+          "ok": true
+        },
+        {
+          "titulo": "ADMIN registra aprobación, pago manual, entrega y devolución con historial",
+          "ok": true
+        },
+        {
+          "titulo": "un conflicto al aprobar conserva solicitud y presenta el error",
+          "ok": true
+        },
+        {
+          "titulo": "cliente cancela su solicitud y no tiene acciones administrativas",
+          "ok": true
+        },
+        {
+          "titulo": "configuración de alquiler valida tarifa y habilitación sin cambiar precio de sala",
+          "ok": true
+        },
+        {
+          "titulo": "catálogo y alquileres se adaptan a tres anchos y conservan foco de teclado",
+          "ok": true
+        },
+        {
+          "titulo": "detalle de sala conserva datos reales del catálogo y acceso a reservar",
+          "ok": true
+        },
+        {
+          "titulo": "músico reprograma y ve historial sin volver a pagar",
+          "ok": true
+        },
+        {
+          "titulo": "reprogramación con conflicto conserva el horario y permite corregir",
+          "ok": true
+        },
+        {
+          "titulo": "reportes por período muestran agregados y errores sin resultados anteriores",
+          "ok": true
+        },
+        {
+          "titulo": "nuevas pantallas y formulario mantienen ancho, teclado y capturas",
+          "ok": true
+        },
+        {
+          "titulo": "cliente tiene su espacio y no consulta endpoints administrativos",
+          "ok": true
+        },
+        {
+          "titulo": "sin sesión se redirige a ingresar sin cargar datos privados",
+          "ok": true
+        },
+        {
+          "titulo": "administrador tiene resumen y agenda con filtros",
+          "ok": true
+        },
+        {
+          "titulo": "catálogo convierte soles a céntimos y tiene formularios independientes",
+          "ok": true
+        },
+        {
+          "titulo": "bloqueos se crean y retiran desde su propio formulario",
+          "ok": true
+        },
+        {
+          "titulo": "selección sobrevive al acceso y el cliente completa pago",
+          "ok": true
+        },
+        {
+          "titulo": "cierre de sesión retira el panel y su acceso directo",
+          "ok": true
+        },
+        {
+          "titulo": "panel y menú administrativo se adaptan a móvil",
+          "ok": true
+        },
+        {
+          "titulo": "retorno externo se ignora al ingresar y se dirige por rol",
+          "ok": true
+        },
+        {
+          "titulo": "cliente cancela desde el detalle con confirmación y motivo",
+          "ok": true
+        },
+        {
+          "titulo": "pagos y comprobantes usan sus pantallas y contratos",
+          "ok": true
+        },
+        {
+          "titulo": "error al verificar sesión no carga ni muestra datos administrativos",
+          "ok": true
+        },
+        {
+          "titulo": "catálogo permite abrir y cerrar el formulario con teclado y recupera el foco",
+          "ok": true
+        },
+        {
+          "titulo": "músico encuentra pestañas e instrucciones sin consultar administración",
+          "ok": true
+        },
+        {
+          "titulo": "agenda diaria conserva listado y filtros sobre las reservas devueltas",
+          "ok": true
+        },
+        {
+          "titulo": "pestañas de pagos y comprobantes utilizan los datos de API",
+          "ok": true
+        },
+        {
+          "titulo": "móvil tiene tarjetas, navegación del músico y resumen desplegable",
+          "ok": true
+        },
+        {
+          "titulo": "409 con datos antiguos recupera el intento y nunca vuelve a ofrecer cobro",
+          "ok": true
+        },
+        {
+          "titulo": "respuesta perdida se consulta por GET y no duplica el POST",
+          "ok": true
+        },
+        {
+          "titulo": "doble clic genera un intento y la consulta automática termina al minuto",
+          "ok": true
+        },
+        {
+          "titulo": "inicio musical y reserva pública conservada al ir a ingresar",
+          "ok": true
+        },
+        {
+          "titulo": "sitio y reserva móvil sin desbordamiento",
+          "ok": true
+        },
+        {
+          "titulo": "Swagger conserva las 44 operaciones",
+          "ok": true
+        },
+        {
+          "titulo": "tema oscuro: público y autenticación en escritorio, tableta y móvil",
+          "ok": true
+        },
+        {
+          "titulo": "tema oscuro: páginas de CLIENTE y contraste a tres anchos",
+          "ok": true
+        },
+        {
+          "titulo": "tema oscuro: páginas de ADMIN y contraste a tres anchos",
+          "ok": true
+        },
+        {
+          "titulo": "tema oscuro: modal, confirmación, vacío y error mantienen legibilidad",
+          "ok": true
+        },
+        {
+          "titulo": "tema oscuro: carga, pago pendiente, vencimiento y cancelación tienen estados legibles",
+          "ok": true
+        },
+        {
+          "titulo": "Swagger conserva esquema claro independiente del tema oscuro",
+          "ok": true
+        }
+      ]
+    },
+    "e2e.json": {
+      "sha256": "f08873d749e7f84673ef4e758dfe405706c37e1e5bdafb7ebd0329b67e403114",
+      "stats": {
+        "startTime": "2026-12-11T02:55:28.631Z",
+        "duration": 6858.973,
+        "expected": 5,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "pruebas": [
+        {
+          "titulo": "cliente accede, reserva, paga, reprograma y cancela con persistencia real",
+          "ok": true
+        },
+        {
+          "titulo": "alquiler real conserva stock, permisos e historial durante el ciclo completo",
+          "ok": true
+        },
+        {
+          "titulo": "pago incierto se recupera tras conciliación aprobada",
+          "ok": true
+        },
+        {
+          "titulo": "pago incierto se recupera tras conciliación rechazada",
+          "ok": true
+        },
+        {
+          "titulo": "dos procesos HTTP coordinan recursos, pagos, NOTIFY y workers sin duplicar operaciones",
+          "ok": true
+        }
+      ]
+    },
+    "jest-integral.json": {
+      "sha256": "67c8b64fec7cdfdec0ffc1801f9ca6230260b13074bf5853729b39587f26ec59",
+      "numPassedTests": 167,
+      "numFailedTests": 0,
+      "numPendingTests": 0,
+      "success": true
+    }
+  },
+  "limites": "Interfaz usa fixtures identificados y lecturas públicas. Las sesiones humanas no se realizaron.",
+  "cobertura": {
+    "lines": {
+      "total": 599,
+      "covered": 591,
+      "skipped": 0,
+      "pct": 98.66
+    },
+    "statements": {
+      "total": 829,
+      "covered": 798,
+      "skipped": 0,
+      "pct": 96.26
+    },
+    "functions": {
+      "total": 178,
+      "covered": 170,
+      "skipped": 0,
+      "pct": 95.5
+    },
+    "branches": {
+      "total": 479,
+      "covered": 444,
+      "skipped": 0,
+      "pct": 92.69
+    },
+    "branchesTrue": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  }
+}

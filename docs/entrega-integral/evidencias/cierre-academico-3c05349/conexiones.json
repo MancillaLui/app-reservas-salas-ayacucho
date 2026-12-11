@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-11T02:53:24.451Z",
+  "poolPorProceso": 10,
+  "colaPorProceso": 100,
+  "usaPooler": true,
+  "max_conexiones_servidor": 60,
+  "version": "17.12",
+  "conexiones_base": 10,
+  "limite": "Instantánea de solo lectura. max_connections del servidor no es el cupo disponible del proyecto ni el límite de clientes del pooler."
+}
