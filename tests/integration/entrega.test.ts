@@ -99,3 +99,15 @@ test('operaciones administrativas recorren más de 200 registros y filtran en SQ
  expect(paginaNotificaciones.safeParse({reservaId:'abc'}).success).toBe(false);
  expect(paginaNotificaciones.safeParse({desde:'2026-02-01',hasta:'2026-01-01'}).success).toBe(false);
 });
+
+test('catálogo recupera LISTEN tras perder su conexión y vuelve a invalidar antes del TTL',async()=>{
+ const local=new Database(process.env.TEST_DATABASE_URL,process.env.TEST_DATABASE_SSL);local.pool.options.application_name='ensayaya-reconexion-test';
+ const servicio=crearServicios(local,true);
+ try{
+  await servicio.catalogo.listar('salas');
+  let pid=0;for(let n=0;n<30&&!pid;n++){pid=(await db.query("SELECT pid FROM pg_stat_activity WHERE application_name='ensayaya-reconexion-test' AND query LIKE 'LISTEN%ensayaya_catalogo%' LIMIT 1")).rows[0]?.pid??0;if(!pid)await new Promise(r=>setTimeout(r,50));}
+  expect(pid).toBeGreaterThan(0);await db.query('SELECT pg_terminate_backend($1)',[pid]);
+  await db.query('UPDATE salas SET precio_centimos=4321 WHERE id=$1',[sala]);
+  let precio=0;for(let n=0;n<60;n++){precio=(await servicio.catalogo.listar('salas')).find(x=>x.id===sala)!.precio_centimos;if(precio===4321)break;await new Promise(r=>setTimeout(r,50));}expect(precio).toBe(4321);
+ }finally{servicio.detenerCache();await local.pool.end();}
+});
