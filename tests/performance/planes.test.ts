@@ -37,7 +37,15 @@ test('registra planes reales de listados en un dataset grande sin modificar sus 
     const antes=await planesAplicacion(db.pool,actor.id);
     await esquemaPruebas(db);
     await db.query('ANALYZE reservas');await db.query('ANALYZE alquileres');
-    expect(await paginas()).toEqual(paginasAntes);
+    // La migración añade una marca opcional, sin atribuir ausencias a reservas históricas.
+    const conMarcaVacia=(pagina:typeof paginasAntes.reservas)=>({
+      ...pagina,items:pagina.items.map(r=>({...r,inasistencia_en:null}))
+    });
+    expect(await paginas()).toEqual({
+      ...paginasAntes,
+      reservas:conMarcaVacia(paginasAntes.reservas),
+      segundaReservas:conMarcaVacia(paginasAntes.segundaReservas)
+    });
     expect(new Set([...paginasAntes.reservas.items,...paginasAntes.segundaReservas.items].map(x=>x.id)).size).toBe(50);
     expect(new Set([...paginasAntes.alquileres.items,...paginasAntes.segundaAlquileres.items].map(x=>x.id)).size).toBe(50);
     await planesAplicacion(db.pool,actor.id);
