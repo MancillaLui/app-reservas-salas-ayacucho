@@ -1,6 +1,6 @@
 # Informe final de la entrega integral de EnsayaYa
 
-Actualización vigente: [pago Yape con revisión manual](PAGOS-MANUALES.md), revisión publicada `ea2d5ec`, con 183 Jest, 46 pruebas de interfaz y 6 E2E aprobadas. El [cierre académico](CIERRE-ACADEMICO.md) conserva las mediciones sostenidas realizadas sobre `3c05349`. Los resultados históricos que siguen se conservan como antecedentes; no describen automáticamente la publicación actual.
+Actualización vigente: [cierre de mejoras autónomas](MEJORAS-AUTONOMAS.md), revisión publicada `f7e34e2`, con 192 Jest, 47 pruebas de interfaz y 7 E2E aprobadas. Carga 20/50 VUs y mezcla de roles aprobadas sobre código de aplicación equivalente, con SHA y hashes separados. Los resultados históricos siguientes son antecedentes y no describen automáticamente la publicación actual.
 
 ## Problema y alcance
 

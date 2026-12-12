@@ -1,11 +1,11 @@
 {
   "fecha": "2026-12-11",
-  "shaPublicado": "ea2d5ec63aaec9b7740b6097424eb29df2fd953c",
-  "directorio": "docs/entrega-integral/evidencias/yape-ea2d5ec",
-  "procedencia": "yape-ea2d5ec/procedencia.json",
-  "carga": "cierre-academico-3c05349/carga",
+  "shaPublicado": "f7e34e251d0c71adc0dfed363a7df31d5cd9ff52",
+  "directorio": "docs/entrega-integral/evidencias/autonomas-92bc",
+  "procedencia": "autonomas-92bc/procedencia.json",
+  "carga": "autonomas-92bc/carga",
   "comparacion": "cierre-academico-3c05349/planes-ci.json",
-  "validacionDosProcesos": "yape-ea2d5ec/ci-resumen.json",
+  "validacionDosProcesos": "autonomas-92bc/ci-resumen.json",
   "limites": "Alcance académico validado en runner. Correo confirmado por el propietario y acceso autenticado observado. Pendientes validación de requisitos con interesados y cinco sesiones de usabilidad humana. No acredita capacidad del hosting.",
   "anterior": {
     "fecha": "2026-12-06",
@@ -18,7 +18,7 @@
     "presentacionActualizada": "comparacion-90ff7d7/procedencia.json",
     "validacionDosProcesos": "multi-instancia-dfe83eb/procedencia.json"
   },
-  "shaCargaSostenida": "3c05349b8b2b8e18143f9e983b17c4901fcdd537",
-  "cargaBreve": "yape-ea2d5ec/carga-smoke.json",
+  "shaCargaSostenida": "92bc0122f65e743fdbb812b589abdeb9a8acc0ff",
+  "cargaBreve": "autonomas-92bc/smoke.json",
   "pagos": "Yape con revisión manual; envío de mensajes simulado; no se ha realizado transferencia real durante las pruebas."
 }

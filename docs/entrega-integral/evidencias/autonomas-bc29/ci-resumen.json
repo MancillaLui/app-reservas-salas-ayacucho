@@ -1,0 +1,32 @@
+{
+  "sha": "bc29b44b178f4e5e3b8bd47da04be448664503eb",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48919918336",
+  "publicacion": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48920706212",
+  "monitor": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48921088116",
+  "jest": {
+    "numPassedTests": 186,
+    "numFailedTests": 0,
+    "numPendingTests": 0
+  },
+  "browser": {
+    "startTime": "2026-12-12T02:36:01.219Z",
+    "duration": 53116.51,
+    "expected": 47,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "e2e": {
+    "startTime": "2026-12-12T02:37:54.987Z",
+    "duration": 9453.77,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "hashesReportes": {
+    "jest-integral.json": "3272e880ff2f0ec66e7194583b3c2b70caade5ce66c44e678063356d75f071fb",
+    "browser.json": "131141194a6eb3ee0d4aa9247141a480ef95ad816cb2f90bdb7ea973fde56b53",
+    "e2e.json": "d60adea3634a4750d0de4247da907c0348776a8241add6f138da485e96f3753e"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "fecha": "2026-12-12T03:00:06.546Z",
+  "perfiles": [
+    {
+      "nombre": "20",
+      "vus": 20,
+      "duracion": "10m",
+      "script": "tests/load/negocio.js",
+      "modo": "stable"
+    },
+    {
+      "nombre": "50",
+      "vus": 50,
+      "duracion": "10m",
+      "script": "tests/load/negocio.js",
+      "modo": "stable"
+    },
+    {
+      "nombre": "admin",
+      "vus": 1,
+      "duracion": "60s",
+      "script": "tests/load/administracion.js",
+      "modo": "admin"
+    },
+    {
+      "nombre": "mixto",
+      "vus": 20,
+      "duracion": "60s",
+      "script": "tests/load/mixto.js",
+      "modo": "mixed"
+    }
+  ],
+  "umbrales": {
+    "p95Ms": 3000,
+    "erroresInesperados": 0.01,
+    "violacionesIntegridad": 0
+  }
+}

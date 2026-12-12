@@ -1,0 +1,84 @@
+{
+  "cifrado": "ENSAYAYA1 / AES-256-GCM",
+  "rechazaClave": true,
+  "rechazaAlteracion": true,
+  "alcance": "Todas las tablas public; pagos, notificaciones e historiales con datos sintéticos. No incluye recuperación del servicio Auth gestionado.",
+  "fecha": "2026-12-12T04:44:59.753Z",
+  "entorno": "PostgreSQL 17 en contenedor efímero local; datos sintéticos",
+  "backupMs": 388.8503789999995,
+  "restoreMs": 2496.385882999999,
+  "coinciden": true,
+  "tablas": [
+    {
+      "tabla": "alquiler_historial",
+      "cantidad": 2,
+      "hash": "10cca368ea846a0132a9227d73214043"
+    },
+    {
+      "tabla": "alquiler_items",
+      "cantidad": 10001,
+      "hash": "896d2a487c5467b52df17e3602e10bcb"
+    },
+    {
+      "tabla": "alquileres",
+      "cantidad": 10001,
+      "hash": "6af3d6b52d4e4e75a52c929890501e8b"
+    },
+    {
+      "tabla": "equipos",
+      "cantidad": 100,
+      "hash": "c1e3ed558383cafb924a28dce96bf352"
+    },
+    {
+      "tabla": "notificaciones",
+      "cantidad": 3,
+      "hash": "bb3145ae5e459896690d55dce35750b9"
+    },
+    {
+      "tabla": "operacion_worker",
+      "cantidad": 0,
+      "hash": null
+    },
+    {
+      "tabla": "pagos",
+      "cantidad": 2,
+      "hash": "9fe544913fccc6930bb8c7e40b2a6a90"
+    },
+    {
+      "tabla": "pagos_manuales",
+      "cantidad": 1,
+      "hash": "916e1fa425703a36af70b5c8e0a4ef59"
+    },
+    {
+      "tabla": "perfiles",
+      "cantidad": 200,
+      "hash": "a7c1142d3fdad43692051a41db94b05a"
+    },
+    {
+      "tabla": "reserva_equipos",
+      "cantidad": 0,
+      "hash": null
+    },
+    {
+      "tabla": "reserva_historial",
+      "cantidad": 1,
+      "hash": "bacda6793497ce4220705bbec23f66df"
+    },
+    {
+      "tabla": "reservas",
+      "cantidad": 100002,
+      "hash": "eec339756291c726f127326c7ea1a434"
+    },
+    {
+      "tabla": "salas",
+      "cantidad": 20,
+      "hash": "3d53b6d401e3a65c96850322db6ae357"
+    },
+    {
+      "tabla": "schema_migrations",
+      "cantidad": 8,
+      "hash": "95f4702c988c2559c7f814294ccf55bb"
+    }
+  ],
+  "limite": "Tiempo de restauración técnico; no acredita RTO/RPO de producción."
+}

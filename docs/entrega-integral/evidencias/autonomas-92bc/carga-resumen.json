@@ -1,0 +1,62 @@
+{
+  "shaCarga": "92bc0122f65e743fdbb812b589abdeb9a8acc0ff",
+  "shaCorreccionPrueba": "f7e34e251d0c71adc0dfed363a7df31d5cd9ff52",
+  "carga": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48922342665",
+  "metricas": [
+    {
+      "perfil": "k6-20",
+      "solicitudes": 43415,
+      "p95Ms": 88.13295629999995,
+      "errores": 0,
+      "violaciones": 0
+    },
+    {
+      "perfil": "k6-50",
+      "solicitudes": 52166,
+      "p95Ms": 1015.335918,
+      "errores": 0,
+      "violaciones": 0
+    },
+    {
+      "perfil": "k6-admin",
+      "solicitudes": 457,
+      "p95Ms": 8.9931098,
+      "errores": 0,
+      "violaciones": 0
+    },
+    {
+      "perfil": "k6-mixto",
+      "solicitudes": 3655,
+      "p95Ms": 617.1025946999997,
+      "errores": 0,
+      "violaciones": 0
+    }
+  ],
+  "equivalencia": {
+    "src": {
+      "carga": "977a7a3e6932390dcbb9c1710353c800b4f5bacc",
+      "actual": "977a7a3e6932390dcbb9c1710353c800b4f5bacc"
+    },
+    "scripts": {
+      "carga": "45a9658ddb8152b8b7813e10bd8120ff94c183d8",
+      "actual": "45a9658ddb8152b8b7813e10bd8120ff94c183d8"
+    },
+    "supabase": {
+      "carga": "5e254ab6fe2cf92d8b1e1b0478d14de97403bc83",
+      "actual": "5e254ab6fe2cf92d8b1e1b0478d14de97403bc83"
+    },
+    "package-lock.json": {
+      "carga": "07b0849ac6462b5fc7e30f3fc9072da8deed1cee",
+      "actual": "07b0849ac6462b5fc7e30f3fc9072da8deed1cee"
+    },
+    "package.json": {
+      "carga": "3d1cd8d64feb9d03cbec4d81f04c9befbe894339",
+      "actual": "3d1cd8d64feb9d03cbec4d81f04c9befbe894339"
+    },
+    "next.config.ts": {
+      "carga": "7f7695807dce1e0dee683df0ae4135a7cba42d8e",
+      "actual": "7f7695807dce1e0dee683df0ae4135a7cba42d8e"
+    }
+  },
+  "limite": "Carga en runner, no capacidad del hosting. Perfil mixto: 20 clientes y 1 administrador durante 60 segundos. Corrección posterior solo en fixtures de prueba."
+}

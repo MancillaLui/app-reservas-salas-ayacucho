@@ -1,0 +1,15 @@
+{
+  "shaPublicado": "bc29b44b178f4e5e3b8bd47da04be448664503eb",
+  "estado": "Antecedente aprobado del primer bloque; no es la versión publicada actual.",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48919918336",
+  "publicacion": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48920706212",
+  "hashes": {
+    "assets.json": "e8d4d7005018656ac4b51c3f3af1361dda5445f54a0779993aae746c0a4e6bf6",
+    "ci-resumen.json": "334cd5a54ad166ae487b2f99e161e033a63dbf58a7d0d2c0e2fcf2d5d103f637",
+    "despliegue.json": "fecf9576dfe8e1365ae9188b04d0a07c6b6bf88ecec9c8e85be666e4752afc49",
+    "monitor.json": "aafccbab733c8a6dc6867657e8c0089647b25c446f587337602657889a8ae561",
+    "restauracion.json": "337a585dd9744f5e18cdc73363e377dbbfd88bc98991d925c466167a9b1b06b3",
+    "rutas-publicas.json": "14effc62a64f79268a738a2c199e77e4381f1344704d59e156ff51c7705d91d0",
+    "smoke.json": "460c52e9cfec49ae451e1e158cfbbed3c3b2bb2eb5de78351b9d750eddc87903"
+  }
+}

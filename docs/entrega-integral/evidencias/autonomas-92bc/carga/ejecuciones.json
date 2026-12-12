@@ -1,0 +1,26 @@
+[
+  {
+    "perfil": "20",
+    "exitCode": 0,
+    "vus": 20,
+    "duracion": "10m"
+  },
+  {
+    "perfil": "50",
+    "exitCode": 0,
+    "vus": 50,
+    "duracion": "10m"
+  },
+  {
+    "perfil": "admin",
+    "exitCode": 0,
+    "vus": 1,
+    "duracion": "60s"
+  },
+  {
+    "perfil": "mixto",
+    "exitCode": 0,
+    "vus": 20,
+    "duracion": "60s"
+  }
+]

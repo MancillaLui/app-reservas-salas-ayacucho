@@ -1,0 +1,8 @@
+{
+  "version": "ea2d5ec63aaec9b7740b6097424eb29df2fd953c",
+  "lectura": true,
+  "revision": true,
+  "cancelacion": true,
+  "devolucionPendiente": true,
+  "limite": "Backend anterior con esquema vigente y datos sintéticos; no reversión de producción ni ensayo del navegador anterior."
+}

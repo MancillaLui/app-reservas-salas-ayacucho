@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-12T04:50:12.503Z",
+  "ok": true,
+  "sha": "f7e34e251d0c71adc0dfed363a7df31d5cd9ff52",
+  "checks": [
+    {
+      "url": "https://ensaya-web.onrender.com/api/v1/health",
+      "status": 200,
+      "ms": 279.58000000000004,
+      "ok": true
+    },
+    {
+      "url": "https://ensaya-web.onrender.com/release-manifest.json",
+      "status": 200,
+      "ms": 137.122,
+      "ok": true
+    },
+    {
+      "url": "https://ensayaya-assets.onrender.com/release-manifest.json",
+      "status": 200,
+      "ms": 290.56710000000004,
+      "ok": true
+    }
+  ],
+  "alerta": "deshabilitada",
+  "limite": "Comprobación puntual; no acredita uptime ni vigilancia continua."
+}

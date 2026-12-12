@@ -1,0 +1,115 @@
+{
+  "inicio": {
+    "started": "2026-12-12T03:02:02.837Z",
+    "poolWait": {
+      "count": 2,
+      "errors": 0,
+      "totalMs": 27.126531999999997,
+      "maxMs": 14.218258999999989,
+      "buckets": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sql": {
+      "count": 2,
+      "errors": 0,
+      "totalMs": 1.982167000000345,
+      "maxMs": 1.1257810000001882,
+      "buckets": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "maxWaiting": 0,
+    "maxConnections": 2,
+    "bucketUpperMs": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      3000,
+      15000,
+      null
+    ],
+    "pid": 9256,
+    "updated": "2026-12-12T03:02:04.860Z",
+    "scope": "Proceso Next instrumentado; incluye inicio y todas sus consultas, sin SQL ni datos personales."
+  },
+  "fin": {
+    "started": "2026-12-12T03:02:02.837Z",
+    "poolWait": {
+      "count": 81094,
+      "errors": 0,
+      "totalMs": 12479.824661998757,
+      "maxMs": 340.17406199999823,
+      "buckets": [
+        80533,
+        144,
+        160,
+        215,
+        15,
+        27,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sql": {
+      "count": 194746,
+      "errors": 0,
+      "totalMs": 1016510.4568470131,
+      "maxMs": 697.1923940000124,
+      "buckets": [
+        146506,
+        34970,
+        1948,
+        519,
+        9790,
+        991,
+        22,
+        0,
+        0,
+        0
+      ]
+    },
+    "maxWaiting": 11,
+    "maxConnections": 10,
+    "bucketUpperMs": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      3000,
+      15000,
+      null
+    ],
+    "pid": 9256,
+    "updated": "2026-12-12T03:12:22.018Z",
+    "scope": "Proceso Next instrumentado; incluye inicio y todas sus consultas, sin SQL ni datos personales."
+  },
+  "limite": "Diferencias entre instantáneas de 1 s; tiempos SQL excluyen espera del pool. Instrumentación igual en ambas versiones."
+}

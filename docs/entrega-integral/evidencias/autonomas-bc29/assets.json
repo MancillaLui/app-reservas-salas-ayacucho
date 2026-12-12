@@ -1,0 +1,84 @@
+{
+  "fecha": "2026-12-12T02:36:54.422Z",
+  "archivos": 56,
+  "bytes": 1420505,
+  "gzip": 437461,
+  "mayores": [
+    {
+      "archivo": ".next/static/chunks/framework-7db505987826b98f.js",
+      "bytes": 218917,
+      "gzip": 68867
+    },
+    {
+      "archivo": ".next/static/chunks/3794-5f961eeeccc20c84.js",
+      "bytes": 241745,
+      "gzip": 67231
+    },
+    {
+      "archivo": ".next/static/chunks/4bd1b696-e199e788e58acf79.js",
+      "bytes": 203722,
+      "gzip": 64058
+    },
+    {
+      "archivo": ".next/static/chunks/3953-f5c6d08eaeaa6038.js",
+      "bytes": 182746,
+      "gzip": 51199
+    },
+    {
+      "archivo": ".next/static/chunks/main-5df86ae32c67f907.js",
+      "bytes": 137366,
+      "gzip": 40425
+    },
+    {
+      "archivo": ".next/static/chunks/polyfills-42372ed130431b0a.js",
+      "bytes": 112594,
+      "gzip": 39627
+    },
+    {
+      "archivo": ".next/static/chunks/44530001-f89b4e82f73c8d3e.js",
+      "bytes": 67557,
+      "gzip": 14366
+    },
+    {
+      "archivo": ".next/static/css/2c6844a4f45ac4c4.css",
+      "bytes": 49109,
+      "gzip": 11112
+    },
+    {
+      "archivo": ".next/static/chunks/9457-8830a4e5d5ded79d.js",
+      "bytes": 20069,
+      "gzip": 6931
+    },
+    {
+      "archivo": ".next/static/chunks/7607-51e4e63699f09d04.js",
+      "bytes": 18601,
+      "gzip": 6179
+    },
+    {
+      "archivo": ".next/static/chunks/7965-1977bbb89ba23bc2.js",
+      "bytes": 16567,
+      "gzip": 6062
+    },
+    {
+      "archivo": ".next/static/chunks/app/admin/catalogo/page-7271ef8e6a984160.js",
+      "bytes": 13876,
+      "gzip": 5203
+    },
+    {
+      "archivo": ".next/static/chunks/1056-348d8341e40901fe.js",
+      "bytes": 13042,
+      "gzip": 4982
+    },
+    {
+      "archivo": ".next/static/chunks/2067-c2707b9844fc7b19.js",
+      "bytes": 13494,
+      "gzip": 4295
+    },
+    {
+      "archivo": ".next/static/chunks/app/admin/reportes/page-af51b0c2eb4b8b3b.js",
+      "bytes": 10376,
+      "gzip": 4220
+    }
+  ],
+  "limite": "Inventario total del build, no descarga de una ruta ni Core Web Vitals del hosting."
+}

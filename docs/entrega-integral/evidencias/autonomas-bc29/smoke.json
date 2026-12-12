@@ -1,0 +1,20 @@
+[
+  {
+    "perfil": "smoke",
+    "exitCode": 0,
+    "vus": 2,
+    "duracion": "15s"
+  },
+  {
+    "perfil": "admin-smoke",
+    "exitCode": 0,
+    "vus": 1,
+    "duracion": "5s"
+  },
+  {
+    "perfil": "mixto-smoke",
+    "exitCode": 0,
+    "vus": 2,
+    "duracion": "5s"
+  }
+]

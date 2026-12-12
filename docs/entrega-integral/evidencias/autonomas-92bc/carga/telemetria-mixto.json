@@ -1,0 +1,115 @@
+{
+  "inicio": {
+    "started": "2026-12-12T03:02:02.837Z",
+    "poolWait": {
+      "count": 179980,
+      "errors": 0,
+      "totalMs": 11566978.53048597,
+      "maxMs": 2135.6270749999676,
+      "buckets": [
+        89903,
+        2133,
+        3407,
+        29060,
+        23514,
+        28317,
+        2814,
+        832,
+        0,
+        0
+      ]
+    },
+    "sql": {
+      "count": 430342,
+      "errors": 0,
+      "totalMs": 6158442.258737979,
+      "maxMs": 1021.7887120000087,
+      "buckets": [
+        223541,
+        163281,
+        15286,
+        4442,
+        10357,
+        9453,
+        3981,
+        1,
+        0,
+        0
+      ]
+    },
+    "maxWaiting": 41,
+    "maxConnections": 10,
+    "bucketUpperMs": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      3000,
+      15000,
+      null
+    ],
+    "pid": 9256,
+    "updated": "2026-12-12T03:23:43.239Z",
+    "scope": "Proceso Next instrumentado; incluye inicio y todas sus consultas, sin SQL ni datos personales."
+  },
+  "fin": {
+    "started": "2026-12-12T03:02:02.837Z",
+    "poolWait": {
+      "count": 186934,
+      "errors": 0,
+      "totalMs": 11629881.804993957,
+      "maxMs": 2135.6270749999676,
+      "buckets": [
+        94801,
+        2774,
+        3852,
+        29762,
+        23640,
+        28447,
+        2826,
+        832,
+        0,
+        0
+      ]
+    },
+    "sql": {
+      "count": 445696,
+      "errors": 0,
+      "totalMs": 6534833.587213954,
+      "maxMs": 1021.7887120000087,
+      "buckets": [
+        230027,
+        170567,
+        15897,
+        4651,
+        10357,
+        9912,
+        4284,
+        1,
+        0,
+        0
+      ]
+    },
+    "maxWaiting": 41,
+    "maxConnections": 10,
+    "bucketUpperMs": [
+      1,
+      5,
+      10,
+      50,
+      100,
+      500,
+      1000,
+      3000,
+      15000,
+      null
+    ],
+    "pid": 9256,
+    "updated": "2026-12-12T03:25:01.264Z",
+    "scope": "Proceso Next instrumentado; incluye inicio y todas sus consultas, sin SQL ni datos personales."
+  },
+  "limite": "Diferencias entre instantáneas de 1 s; tiempos SQL excluyen espera del pool. Instrumentación igual en ambas versiones."
+}
