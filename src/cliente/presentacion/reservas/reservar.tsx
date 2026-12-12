@@ -1,6 +1,7 @@
 'use client';
 import { APERTURA, CIERRE, horarioEnsayo, horarioValido } from '../../../compartido/dominio/ensayo';
 import Link from 'next/link';
+import {Icono} from '../compartido/icono';
 import {useRouter} from 'next/navigation';
 import {useEffect,useRef,useState} from 'react';
 import type {Recurso,Reserva} from '../../../compartido/contratos/tipos';
@@ -18,7 +19,13 @@ const pasos=['Fecha y horario','Sala','Revisar','Pago'];
 export function Reservar(){
   const {actor,estado}=useSesion();const router=useRouter(),a=useAccion();
   const [resumenAbierto,setResumenAbierto]=useState(true);
-  useEffect(()=>setResumenAbierto(window.matchMedia('(min-width:801px)').matches),[]);
+  useEffect(()=>{
+    const pantalla=window.matchMedia('(min-width:801px)');
+    const sincronizar=()=>setResumenAbierto(pantalla.matches);
+    sincronizar();
+    pantalla.addEventListener('change',sincronizar);
+    return ()=>pantalla.removeEventListener('change',sincronizar);
+  },[]);
   const salas=useRecurso<Recurso[]>('salas');
   const [inicio,setInicio]=useState(''),[fin,setFin]=useState(''),[salaId,setSala]=useState(''),[paso,setPaso]=useState(0);
   const [listo,setListo]=useState(false),[disponibilidad,setDisponibilidad]=useState<Disponibilidad|null>(null),[ocupados,setOcupados]=useState<{inicio:string;fin:string}[]|null>(null),[pendiente,setPendiente]=useState<Reserva|null>(null),[errorCalendario,setErrorCalendario]=useState('');
@@ -76,5 +83,5 @@ export function Reservar(){
       {paso===2&&<><p className="ceja">ANTES DE SUBIR EL VOLUMEN</p><h2>Todo listo para tu ensayo.</h2><div className="revision-sala"><span aria-hidden="true">♫</span><div><h3>{sala?.nombre}</h3><p>{fecha(localISO(inicio))}<br/>hasta {fecha(localISO(fin))}</p></div></div><p>Reserva exclusiva de la sala. Los instrumentos para llevar fuera del local se solicitan por separado.</p><Link className="enlace" href="/instrumentos">Consultar alquiler de instrumentos →</Link><div className="ayuda-reserva"><p>Al reservar protegemos la sala durante diez minutos. El servidor comprobará la disponibilidad y calculará el importe definitivo.</p></div><p className="nota">Para confirmar, paga el importe completo. Puedes cancelar o reprogramar con al menos dos horas de anticipación. Los reembolsos se gestionan manualmente.</p>{!actor&&<p className="aviso informativo">Inicia sesión para confirmar. Conservaremos tu selección.</p>}</>}
       {paso===3&&pendiente&&<PagoReserva reserva={pendiente} completado={pagado}/>}
       {paso<3&&<div className="acciones navegacion-pasos">{paso>0&&<button className="boton secundario" disabled={a.ocupado} onClick={()=>setPaso(p=>p-1)}>Anterior</button>}<button className="boton" disabled={a.ocupado||!salas.datos?.length||estado==='cargando'} onClick={()=>void(paso===2?crear():continuar())}>{a.ocupado?'Comprobando…':paso===2?(actor?'Reservar mi horario':'Iniciar sesión y continuar'):'Continuar'}</button></div>}
-    </section><details className="tarjeta resumen-reserva" open={resumenAbierto} onToggle={e=>setResumenAbierto(e.currentTarget.open)}><summary>Resumen de tu ensayo</summary><div className="contenido-resumen"><p className="ceja">TU SESIÓN</p><h2>Suena a buen plan.</h2><span className="resumen-icono" aria-hidden="true">♬</span><div className="fila-resumen"><span>Sala</span><strong>{sala?.nombre??'Por elegir'}</strong></div><p>{inicio&&fecha(localISO(inicio))}<br/>{Number.isFinite(duracion)&&duracion>0?`${duracion} horas de ensayo`:''}</p><div className="total-reserva"><span>{pendiente?'Total confirmado':'Total estimado'}</span><strong>{dinero(pendiente?.total_centimos??estimado)}</strong></div><p className="nota">Sala por duración real, sin cargos por instrumentos. Tarifa definitiva validada en el servidor.</p>{pendiente&&<Link className="enlace" href={`${actor?.role==='ADMIN'?'/admin':'/cliente'}/reservas/${pendiente.id}`}>Ver estado de mi reserva</Link>}</div></details></div>}</div></Publico>;
+    </section><details className="tarjeta resumen-reserva" open={resumenAbierto} onToggle={e=>setResumenAbierto(e.currentTarget.open)}><summary>Resumen de tu ensayo</summary><div className="contenido-resumen"><p className="ceja">TU SESIÓN</p><h2>Tu reserva</h2><span className="resumen-icono" aria-hidden="true"><Icono tipo="onda"/></span><div className="fila-resumen"><span>Sala</span><strong>{sala?.nombre??'Por elegir'}</strong></div><p>{inicio&&fecha(localISO(inicio))}<br/>{Number.isFinite(duracion)&&duracion>0?`${duracion} horas de ensayo`:''}</p><div className="total-reserva"><span>{pendiente?'Total confirmado':'Total estimado'}</span><strong>{dinero(pendiente?.total_centimos??estimado)}</strong></div><p className="nota">El importe cubre solo la sala. Los instrumentos externos se alquilan aparte.</p>{pendiente&&<Link className="enlace" href={`${actor?.role==='ADMIN'?'/admin':'/cliente'}/reservas/${pendiente.id}`}>Ver estado de mi reserva</Link>}</div></details></div>}</div></Publico>;
 }

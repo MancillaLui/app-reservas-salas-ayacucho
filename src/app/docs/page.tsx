@@ -1,2 +1,3 @@
 import Swagger from '../../cliente/presentacion/documentacion/swagger';
-export default function Docs() { return <main className="documentacion-api"><div className="docs-cabecera"><a href="/">Volver a Ensaya</a><h1>API de Reservas · Sprint 2</h1><p>Pagos y mensajería simulados. Usa un token de Supabase en Authorize.</p></div><Swagger/></main>; }
+export const metadata={title:'EnsayaYa | Referencia de la API',robots:{index:false,follow:false}};
+export default function Docs() { return <main className="documentacion-api"><div className="docs-cabecera"><a href="/">Volver a EnsayaYa</a><h1>EnsayaYa · Referencia de la API</h1><p>Las operaciones privadas requieren autenticación.</p></div><Swagger/></main>; }
