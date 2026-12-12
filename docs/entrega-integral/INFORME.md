@@ -4,7 +4,7 @@ Actualización vigente: [cierre de mejoras autónomas](MEJORAS-AUTONOMAS.md), re
 
 ## Revisión del 12 de diciembre de 2026
 
-La revisión usa la [matriz del proyecto](MATRIZ.md). Los criterios 1 a 13 recogen los puntos solicitados y los tres últimos amplían la evaluación. Falta cotejar esta matriz con la versión definitiva del docente.
+La [matriz de la rúbrica final](MATRIZ.md) vincula cada uno de los 16 criterios del docente con su evidencia y sus límites. Los 16 forman parte de la evaluación. La lista recibida no indica puntajes ni ponderaciones.
 
 | Criterios | Resultado y evidencia |
 |---|---|

@@ -1,25 +1,28 @@
-# Matriz de los 16 criterios
+# Matriz de la rúbrica final de EnsayaYa
 
-Preparación original: 6 de diciembre de 2026, Lima. Estado actualizado: [cierre académico](CIERRE-ACADEMICO.md), revisión publicada f7e34e2 ([cierre autónomo](MEJORAS-AUTONOMAS.md)); carga 48922342665 medida sobre 92bc012, con equivalencia de código registrada. Los primeros 13 criterios corresponden a los puntos solicitados; 14–16 conservan la rúbrica ampliada. La referencia ejecutable se conserva en los manifests de evidencias. SHA base y hashes del árbol permiten distinguir resultados locales de CI remoto. Una definición de workflow no cuenta como ejecución aprobada.
+Revisión del 12 de diciembre de 2026. Los 16 criterios corresponden a la rúbrica del docente. La lista recibida no especifica puntajes ni ponderaciones. Los estados indican qué se puede demostrar y qué queda pendiente.
 
-| N.º | Criterio | Evidencia y reproducción | Estado / límite |
+La [versión publicada](MEJORAS-AUTONOMAS.md) es `f7e34e2`. La [procedencia](evidencias/autonomas-92bc/procedencia.json) documenta la equivalencia del código de aplicación con `92bc012`, usado en las pruebas de carga.
+
+| N.º | Criterio | Evidencia | Resultado y límites |
 |---|---|---|---|
-| 1 | Problema y requisitos | README, historias y SDD RF01–RF16 | Alcance documentado; validación con participantes pendiente |
-| 2 | Análisis y diseño | Arquitectura, decisiones y modelo de datos | Implementado; revisar cambios mediante Git |
-| 3 | Alto y bajo nivel | C4 en docs/arquitectura y secuencia transaccional | Cinco módulos y coordinación por recurso |
-| 4 | Desarrollo SDD | ESPECIFICACION.md y commit previo a mejoras | Secuencia comprobable; sin atribuir metodología al pasado |
-| 5 | Unitarias e integración | CI 48931651348 y resumen de mejoras autónomas | 192/192 Jest; 99,19 % líneas del backend medido; excluye React/scripts |
-| 6 | E2E | CI 48931651348 y resumen E2E | 7/7 con Auth/API/BD locales reales; incluye Yape con datos sintéticos, dos procesos y workers; sin transferencia real |
-| 7 | Interfaz y UX | 47/47 interfaz, capturas y USABILIDAD.md | Parcial: revisión técnica aprobada; cero sesiones humanas, cinco pendientes |
-| 8 | Escalabilidad frontend/backend | E2E, DNS/CDN, pool configurable y carga 48922342665 | Cubierto en alcance académico: 20/50 VUs aprobados en runner; no capacidad del hosting |
-| 9 | Escalabilidad BD | Índices, planes antes/después, telemetría y restauración | Cubierto para dataset 100k/10k y perfiles medidos; sin atribuir mejora causal ni capacidad ilimitada |
-| 10 | DNS y CDN | Publicación 48932467567 y evidencias/autonomas-92bc | Cubierto: DNS/HTTPS/CDN, Site URL y retorno configurado; correo confirmado por el propietario y acceso autenticado observado (auth-config.json) |
-| 11 | Caché | cache.unit y entrega.integration | TTL 30 s, single-flight, NOTIFY y fallback por TTL |
-| 12 | CI/CD | validacion.yml/publicar.yml y ejecuciones enlazadas en cierre autónomo | Cubierto: publicación iniciada manualmente y despliegue Render automatizado por API, respaldo y verificación aprobados |
-| 13 | k6 | load:objetivo y corrida 48922342665 | Aprobado: 20/50 VUs durante 10 min y ADMIN 1 VU/60 s y mixto 20+1 VUs/60 s; estrés 2.000 separado y fallos históricos conservados |
-| 14 | Código y BD en GitHub | main, migraciones, seed y manifests | Esquema reproducible; sin datos/credenciales de operación |
-| 15 | Informe final | INFORME.md y manifests | Resultados disponibles separados de pendientes |
-| 16 | Presentación y dominio | Presentación breve y DEFENSA.md | Material preparado; defensa oral por observar |
+| 1 | Identificación del problema y requerimientos | [Problema y alcance](INFORME.md) y [trazabilidad RF01–RF16](../sprint-2/TRAZABILIDAD.md) | Reglas documentadas. Queda pendiente la [validación con participantes](VALIDACION-REQUISITOS.md). |
+| 2 | Análisis y diseño del sistema | [Análisis](../arquitectura/01-analisis-de-sistema) y [diseño](../sprint-2/ARQUITECTURA.md) | Se describen actores, responsabilidades y modelo de datos. |
+| 3 | Arquitectura de bajo y alto nivel | [Modelo C4](../arquitectura/04-modelo-c4) y [composición de servicios](../../src/servidor/composicion.ts) | El diseño general se concreta en cinco módulos y coordinación transaccional por recurso. |
+| 4 | Desarrollo basado en SDD | [SDD](../sprint-2/SDD.md) y [especificación de mejoras](ESPECIFICACION.md) | Hay especificación previa para las mejoras. No se atribuye esa secuencia a todo el historial. |
+| 5 | Pruebas unitarias e integración | [Unitarias](../../tests/unit), [integración](../../tests/integration) y [resultados del CI](evidencias/autonomas-92bc/ci-resumen.json) | 192/192 pruebas Jest. Cobertura del 99,19 % de líneas del backend medido, excluidos React y scripts. |
+| 6 | Pruebas End to End | [Escenarios E2E](../../tests/e2e) y [resultados](MEJORAS-AUTONOMAS.md) | 7/7 con autenticación, API y base local reales. Yape usa datos sintéticos sin transferencia bancaria. |
+| 7 | Interfaz y experiencia de usuario | [Pruebas de interfaz](../../tests/browser) y [registro de usabilidad](registro-usabilidad.json) | 47/47 pruebas automatizadas. El plan de usabilidad del proyecto registra 0 de 5 sesiones humanas. |
+| 8 | Escalabilidad del frontend y backend | [Despliegue](../guia/03-despliegue.md) y [pruebas con dos procesos y carga](MEJORAS-AUTONOMAS.md) | CDN para recursos estáticos y backend con conexiones configurables. La carga de 20 y 50 usuarios virtuales se midió en pruebas, sin establecer el límite del alojamiento público. |
+| 9 | Escalabilidad de base de datos | [Planes de ejecución](evidencias/cierre-academico-3c05349/planes-ci.json) y [pruebas](../../tests/performance) | Se analizaron consultas e índices sobre el conjunto sintético 100k/10k. El resultado se limita a ese volumen. |
+| 10 | Configuración de dominio y/o subdominio DNS y CDN | [DNS y HTTP](evidencias/publica-2026-12-12/resumen.json) y [rutas y recursos](evidencias/publica-2026-12-12/rutas-publicas.json) | Web y CDN en subdominios de Render con HTTPS. Se verificaron 12 recursos y la coincidencia de versión el 12 de diciembre. |
+| 11 | Implementación de caché | [Caché](../../src/servidor/infraestructura/cache/cache.ts) y [sincronización](../../src/servidor/infraestructura/cache/sincronizacion.ts) | Las solicitudes concurrentes comparten la carga. NOTIFY invalida entradas y el vencimiento de 30 segundos limita su duración. |
+| 12 | CI/CD | [Validación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48931651348) y [publicación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48932467567) | CI aprobado. El flujo de publicación se inicia manualmente y automatiza el despliegue en Render y su comprobación. |
+| 13 | Pruebas de carga k6 | [Resultados por perfil](evidencias/autonomas-92bc/carga) y [resumen](MEJORAS-AUTONOMAS.md) | 20 y 50 usuarios virtuales durante 10 minutos por perfil, con p95 de 88,13 y 1.015,34 ms respectivamente. El estrés histórico de 2.000 incumplió su umbral. |
+| 14 | Código fuente y base de datos en GitHub | [Código](../../src), [migraciones SQL](../../supabase/migrations) y [datos iniciales](../../scripts/base-datos/seed.ts) | El repositorio permite reconstruir el esquema sin publicar datos de producción ni credenciales. |
+| 15 | Informe final | [Informe](INFORME.md) e [índice de evidencias](evidencias/actual.json) | El informe cubre los 16 criterios y distingue las mediciones vigentes de los antecedentes. |
+| 16 | Presentación y dominio del tema | [Diapositivas](presentacion/EnsayaYa-entrega-integral.pptx), [guía](../guia/05-exposicion.md) y [defensa](DEFENSA.md) | Material preparado. El dominio del tema se evalúa durante la exposición oral. |
+
 
 ## Lectura de resultados
 
