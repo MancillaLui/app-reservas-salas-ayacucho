@@ -12,7 +12,10 @@ jest.mock('../../src/servidor/composicion',()=>{const a=jest.requireActual('../.
 import {GET,POST,PUT} from '../../src/app/api/v1/[...ruta]/route';
 const cliente:Actor={id:'30000000-0000-4000-8000-000000000001',role:'CLIENTE'},admin:Actor={id:'30000000-0000-4000-8000-000000000002',role:'ADMIN'},otro:Actor={id:'30000000-0000-4000-8000-000000000003',role:'CLIENTE'};
 const eq='20000000-0000-4000-8000-000000000001',sala='10000000-0000-4000-8000-000000000001';
-function solicitud(){const t=Date.now()+3*86400000;return {retiro:new Date(t).toISOString(),devolucion:new Date(t+6*3600000).toISOString(),instrumentos:[{equipoId:eq,cantidad:1}]};}
+function solicitud(){
+  // El escenario de reprogramación comparte este intervalo con una sala (10:00–16:00 en Lima).
+  const t=new Date(Date.now()+3*86400000).setUTCHours(15,0,0,0);
+  return {retiro:new Date(t).toISOString(),devolucion:new Date(t+6*3600000).toISOString(),instrumentos:[{equipoId:eq,cantidad:1}]};}
 async function peticion(path:string,method='GET',data?:unknown,token?:string){const req=new NextRequest('http://localhost/api/v1/'+path,{method,headers:token?{Authorization:'Bearer '+token}:{},...(data?{body:JSON.stringify(data)}:{})});return ({GET,POST,PUT}[method as 'GET'])(req,{params:Promise.resolve({ruta:path.split('?')[0].split('/')})});}
 beforeAll(async()=>{const url=process.env.TEST_DATABASE_URL;if(!url||!new URL(url).pathname.endsWith('_test'))throw new Error('Base temporal _test requerida');db=new Database(url,process.env.TEST_DATABASE_SSL);await esquemaPruebas(db);});
 beforeEach(async()=>{await db.query('TRUNCATE alquiler_historial,alquiler_items,alquileres,reserva_historial,notificaciones,pagos,reserva_equipos,reservas,equipos,salas,perfiles CASCADE');for(const a of [cliente,admin,otro])await db.query('INSERT INTO perfiles(id,rol) VALUES($1,$2)',[a.id,a.role]);await db.query("INSERT INTO salas(id,nombre,precio_centimos) VALUES($1,'Sala principal',2000)",[sala]);await db.query("INSERT INTO equipos(id,nombre,categoria,precio_centimos,stock,precio_evento_centimos,alquiler_habilitado) VALUES($1,'Guitarra','Cuerdas',1000,1,5000,true)",[eq]);servicios=crearServicios(db);servicios.usuarios=new UsuariosService({autenticar:async t=>{const a={cliente,admin,otro}[t as 'cliente'];if(!a)throw new AppError(401,'TOKEN_INVALIDO','Sesión inválida');return a;}});});
