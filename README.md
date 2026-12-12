@@ -2,6 +2,18 @@
 
 Aplicación académica con Next.js, TypeScript, Supabase Auth y PostgreSQL. Reserva de sala por duración real y alquiler externo independiente, con aprobación, pago manual, entrega y devolución. Pago de sala por Yape con revisión manual (simulador configurable para pruebas); mensajería simulada.
 
+## Empieza aquí
+
+| Necesitas | Abrir |
+|---|---|
+| Entender carpetas, funcionalidades y arquitectura | [1. Proyecto actual](docs/guia/01-proyecto.md) |
+| Encontrar API, Jest, E2E, k6 y cobertura | [2. Pruebas y evidencias](docs/guia/02-pruebas.md) |
+| Revisar Render, Supabase, CDN y worker | [3. Despliegue y operación](docs/guia/03-despliegue.md) |
+| Distinguir entregas y cifras anteriores | [4. Histórico y versiones](docs/guia/04-historico.md) |
+| Preparar qué decir, abrir y ejecutar | [5. Guía única de exposición](docs/guia/05-exposicion.md) |
+
+[Índice completo de documentación](docs/README.md). Las fuentes y evidencias originales conservan sus rutas y procedencia.
+
 [Abrir EnsayaYa](https://ensaya-web.onrender.com). Consultar el [cierre académico vigente](docs/entrega-integral/CIERRE-ACADEMICO.md) para versión publicada, pruebas, carga, HTTPS, DNS y CDN. Correo de prueba confirmado por el propietario y acceso autenticado verificado; detalles y límites en el cierre académico.
 
 La documentación vigente está en [la entrega integral](docs/entrega-integral/INFORME.md), su [matriz de 16 criterios](docs/entrega-integral/MATRIZ.md) y la [especificación previa a las mejoras](docs/entrega-integral/ESPECIFICACION.md). Las evidencias de Sprint 1 y Sprint 2 conservan fecha, alcance y resultados históricos; no certifican automáticamente esta revisión.

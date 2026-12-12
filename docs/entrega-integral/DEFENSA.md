@@ -1,5 +1,7 @@
 # Demostración y defensa técnica
 
+Para preparar el recorrido completo por carpetas, archivos, comandos y resultados, usar la [guía única de exposición](../guia/05-exposicion.md). Este documento conserva el resumen de doce minutos y las preguntas de defensa.
+
 ## Recorrido principal de doce minutos
 
 | Minutos | Demostración |
