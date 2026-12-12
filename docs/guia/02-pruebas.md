@@ -59,7 +59,8 @@ El estrés no cumplió el criterio de errores. La carga corresponde a un runner 
 
 | Referencia | Resultado y procedencia |
 |---|---|
-| [Versión vigente f7e34e2](../entrega-integral/MEJORAS-AUTONOMAS.md) | 192 Jest, 47 interfaz y 7 E2E aprobadas. Cobertura de líneas del backend medido del 99,19 %. |
+| [Versión vigente 0da4942](../entrega-integral/evidencias/publica-0da4942/procedencia.json) | 202 Jest, 2 planes, 47 interfaz y 7 E2E aprobadas. Cobertura de líneas del backend medido del 99,22 %. |
+| [Versión anterior f7e34e2](../entrega-integral/MEJORAS-AUTONOMAS.md) | 192 Jest, 47 interfaz y 7 E2E aprobadas. Cobertura de líneas del backend medido del 99,19 %. |
 | [Publicación histórica 4b6882b](../entrega-integral/evidencias/publicacion-4b6882b/procedencia.json) | CI: 137 Jest, 38 interfaz y 2 E2E; cobertura de líneas backend 98,63 %. |
 | [Validación adicional dfe83eb](../entrega-integral/evidencias/multi-instancia-dfe83eb/procedencia.json) | 137 Jest, 38 interfaz y 3 E2E; dos procesos HTTP y workers concurrentes. Fuentes de aplicación coincidentes con 4b6882b. |
 | `test-results` y `coverage` | Salidas locales regenerables e ignoradas por Git; no son automáticamente la evidencia de la publicación. |

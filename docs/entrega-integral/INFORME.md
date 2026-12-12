@@ -1,6 +1,6 @@
 # Informe final de la entrega integral de EnsayaYa
 
-Actualización vigente: [cierre de mejoras autónomas](MEJORAS-AUTONOMAS.md), revisión publicada `f7e34e2`, con 192 Jest, 47 pruebas de interfaz y 7 E2E aprobadas. Carga 20/50 VUs y mezcla de roles aprobadas sobre código de aplicación equivalente, con SHA y hashes separados. Los resultados históricos siguientes son antecedentes y no describen automáticamente la publicación actual.
+La [versión publicada 0da4942](evidencias/publica-0da4942/procedencia.json) incorpora las siete decisiones del propietario. El [CI de main](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49022618807) aprobó 202 pruebas Jest, 2 de planes de consulta, 47 de interfaz y 7 E2E. La cobertura de líneas del backend medido fue del 99,22 %. Se aprobaron la carga breve de k6 y la restauración. Las mediciones sostenidas corresponden a una [versión anterior](MEJORAS-AUTONOMAS.md).
 
 ## Revisión del 12 de diciembre de 2026
 
@@ -9,11 +9,13 @@ La [matriz de la rúbrica final](MATRIZ.md) vincula cada uno de los 16 criterios
 | Criterios | Resultado y evidencia |
 |---|---|
 | 1 a 4. Requisitos, diseño y SDD | La [trazabilidad](../sprint-2/TRAZABILIDAD.md) relaciona requisitos y pruebas. La [entrevista al propietario](ENTREVISTA-PROPIETARIO.md) documenta la operación real. El propietario definió siete reglas. Falta recoger la perspectiva de músicos y verificar los cambios pendientes. |
-| 5 a 7. Pruebas y experiencia de usuario | El [CI](MEJORAS-AUTONOMAS.md) cubre escenarios automatizados. El registro contiene 0 de 5 sesiones humanas. Las [plantillas](PLANTILLAS-USABILIDAD.md) permiten registrar tareas, errores y tiempos. |
+| 5 a 7. Pruebas y experiencia de usuario | El [CI](evidencias/publica-0da4942/procedencia.json) cubre escenarios automatizados. El registro contiene 0 de 5 sesiones humanas. Las [plantillas](PLANTILLAS-USABILIDAD.md) permiten registrar tareas, errores y tiempos. |
 | 8 a 13. Escalabilidad y operación | Los [resultados de carga](MEJORAS-AUTONOMAS.md) respaldan los perfiles de 20 y 50 usuarios virtuales en el entorno medido. El estrés histórico de 2.000 incumplió el objetivo. La [guía de operación](../guia/03-despliegue.md) describe publicación y verificación. |
 | 14 a 16. Repositorio, informe y defensa | El repositorio incluye [migraciones](../../supabase/migrations), este informe y una [guía de exposición](../guia/05-exposicion.md). La defensa oral queda por evaluar. |
 
-El 12 de diciembre se verificó que la web y el CDN servían la revisión f7e34e2. El [registro de DNS y HTTP](evidencias/publica-2026-12-12/resumen.json) y la [comprobación de rutas](evidencias/publica-2026-12-12/rutas-publicas.json) documentan inicio HTTP 200, 12 recursos del CDN, 9 rutas con los estados esperados y 51 operaciones descritas en OpenAPI. Las consultas fueron de solo lectura y sin sesión. No se ejecutaron las 51 operaciones ni se midió disponibilidad mensual.
+Después de la [publicación en Render](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49023457196) se verificaron [DNS y HTTP](evidencias/publica-0da4942/resumen.json), [9 rutas, 12 recursos y 52 operaciones documentadas](evidencias/publica-0da4942/rutas-publicas.json). Se consultó la disponibilidad para el domingo 20 de diciembre. Se ofrecieron 06:00–07:00 y 21:00–22:00. Quedaron fuera 05:30–06:30, 10:00–10:59 y 21:00–22:01. Las comprobaciones públicas no crearon reservas ni cobros.
+
+Como antecedente, el 12 de diciembre se verificó que la web y el CDN servían la revisión f7e34e2. El [registro de DNS y HTTP](evidencias/publica-2026-12-12/resumen.json) y la [comprobación de rutas](evidencias/publica-2026-12-12/rutas-publicas.json) documentan inicio HTTP 200, 12 recursos del CDN, 9 rutas con los estados esperados y 51 operaciones descritas en OpenAPI. Las consultas fueron de solo lectura y sin sesión. No se ejecutaron las 51 operaciones ni se midió disponibilidad mensual.
 
 ## Problema y alcance
 

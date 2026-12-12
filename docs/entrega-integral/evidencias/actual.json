@@ -1,24 +1,31 @@
 {
-  "fecha": "2026-12-11",
-  "shaPublicado": "f7e34e251d0c71adc0dfed363a7df31d5cd9ff52",
-  "directorio": "docs/entrega-integral/evidencias/autonomas-92bc",
-  "procedencia": "autonomas-92bc/procedencia.json",
-  "carga": "autonomas-92bc/carga",
-  "comparacion": "cierre-academico-3c05349/planes-ci.json",
-  "validacionDosProcesos": "autonomas-92bc/ci-resumen.json",
-  "limites": "Alcance académico validado en runner. Correo confirmado por el propietario y acceso autenticado observado. Pendientes validación de requisitos con interesados y cinco sesiones de usabilidad humana. No acredita capacidad del hosting.",
+  "fecha": "2026-12-12",
+  "shaPublicado": "0da49420120f71878437dc970b530c8f13691389",
+  "directorio": "docs/entrega-integral/evidencias/publica-0da4942",
+  "procedencia": "publica-0da4942/procedencia.json",
+  "limites": "Prueba breve de carga en CI. Los perfiles sostenidos corresponden a la revisión anterior. Pendientes sesiones humanas y defensa.",
   "anterior": {
-    "fecha": "2026-12-06",
-    "shaPublicado": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
-    "directorio": "docs/entrega-integral/evidencias/publicacion-4b6882b",
-    "procedencia": "publicacion-4b6882b/procedencia.json",
-    "carga": "remoto-20261206/carga",
-    "limites": "Datos de carga corresponden al runner, no al hosting. Usabilidad, defensa oral y redirects de Auth requieren validación adicional.",
-    "comparacion": "comparacion-90ff7d7/procedencia.json",
-    "presentacionActualizada": "comparacion-90ff7d7/procedencia.json",
-    "validacionDosProcesos": "multi-instancia-dfe83eb/procedencia.json"
-  },
-  "shaCargaSostenida": "92bc0122f65e743fdbb812b589abdeb9a8acc0ff",
-  "cargaBreve": "autonomas-92bc/smoke.json",
-  "pagos": "Yape con revisión manual; envío de mensajes simulado; no se ha realizado transferencia real durante las pruebas."
+    "fecha": "2026-12-11",
+    "shaPublicado": "f7e34e251d0c71adc0dfed363a7df31d5cd9ff52",
+    "directorio": "docs/entrega-integral/evidencias/autonomas-92bc",
+    "procedencia": "autonomas-92bc/procedencia.json",
+    "carga": "autonomas-92bc/carga",
+    "comparacion": "cierre-academico-3c05349/planes-ci.json",
+    "validacionDosProcesos": "autonomas-92bc/ci-resumen.json",
+    "limites": "Alcance académico validado en runner. Correo confirmado por el propietario y acceso autenticado observado. Pendientes validación de requisitos con interesados y cinco sesiones de usabilidad humana. No acredita capacidad del hosting.",
+    "anterior": {
+      "fecha": "2026-12-06",
+      "shaPublicado": "4b6882b7c20fce1697041feaecb5f1ac1fbf7360",
+      "directorio": "docs/entrega-integral/evidencias/publicacion-4b6882b",
+      "procedencia": "publicacion-4b6882b/procedencia.json",
+      "carga": "remoto-20261206/carga",
+      "limites": "Datos de carga corresponden al runner, no al hosting. Usabilidad, defensa oral y redirects de Auth requieren validación adicional.",
+      "comparacion": "comparacion-90ff7d7/procedencia.json",
+      "presentacionActualizada": "comparacion-90ff7d7/procedencia.json",
+      "validacionDosProcesos": "multi-instancia-dfe83eb/procedencia.json"
+    },
+    "shaCargaSostenida": "92bc0122f65e743fdbb812b589abdeb9a8acc0ff",
+    "cargaBreve": "autonomas-92bc/smoke.json",
+    "pagos": "Yape con revisión manual; envío de mensajes simulado; no se ha realizado transferencia real durante las pruebas."
+  }
 }

@@ -31,7 +31,7 @@ Node 24 y dependencias instaladas con `npm ci`. Docker funcionando para E2E, rec
 | 9 · 1 min | [Interfaz](../../tests/browser), [E2E](../../tests/e2e) y reportes | Diferenciar fixtures de Auth/API/PostgreSQL reales locales. |
 | 10 · 2 min | [k6 actual](../../tests/load/negocio.js) y [resultados](../entrega-integral/evidencias/remoto-20261206/carga) | Patrón, VUs, p95, errores y estrés que no alcanzó su umbral. |
 | 11 · 1 min | [Worker](../../scripts/operacion/worker.ts) y restauración sintética | Procesamiento diferido, heartbeat, fallos y recuperación probada. |
-| 12 · 2 min | [Workflows](../../.github/workflows), [render.yaml](../../render.yaml), Render y [publicación](../entrega-integral/evidencias/autonomas-92bc/procedencia.json) | CI aprobado, mismo build web/CDN y comprobación de revisión. |
+| 12 · 2 min | [Workflows](../../.github/workflows), [render.yaml](../../render.yaml), Render y [publicación](../entrega-integral/evidencias/publica-0da4942/procedencia.json) | CI aprobado, mismo build web/CDN y comprobación de revisión. |
 | 13 · 1 min | [Matriz](../entrega-integral/MATRIZ.md) | Qué se demostró, qué falló y qué permanece pendiente. |
 
 ## Qué decir y demostrar
@@ -96,9 +96,9 @@ Para mostrar una comprobación breve en vivo puede ejecutarse `npm run api:valid
 
 ## Qué resultados puedes citar
 
-- CI de `f7e34e2`: 192 Jest, 47 interfaz y 7 E2E; 99,19 % de líneas backend medidas.
-- El perfil mixto de 20 clientes y un administrador registró un p95 de 617,10 ms en 60 segundos en el entorno de pruebas.
-- Carga sostenida: 20 VUs, p95 88,13 ms; 50 VUs, p95 1.015,34 ms; cero errores inesperados en esas corridas.
+- CI de `0da4942`: 202 Jest, 47 interfaz y 7 E2E; 99,22 % de líneas backend medidas.
+- La versión vigente aprobó la carga breve. En la revisión anterior, el perfil mixto de 20 clientes y un administrador registró un p95 de 617,10 ms en 60 segundos en el entorno de pruebas.
+- Carga sostenida de la revisión anterior: 20 VUs, p95 88,13 ms; 50 VUs, p95 1.015,34 ms; cero errores inesperados en esas corridas.
 - Estrés: hasta 2.000 VUs, 65,14 % de errores inesperados; objetivo no cumplido en esa corrida.
 - Publicación comprobada el 12 de diciembre de 2026. Una corrida nueva debe presentarse con su fecha y entorno propios.
 

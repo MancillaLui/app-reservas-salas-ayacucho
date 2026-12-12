@@ -33,8 +33,8 @@ El modo manual del workflow prepara paquetes, respaldo y migraciones; Render se 
 
 - [Web pública](https://ensaya-web.onrender.com) y [Swagger](https://ensaya-web.onrender.com/docs).
 - [CDN](https://ensayaya-assets.onrender.com).
-- Revisión publicada: `f7e34e251d0c71adc0dfed363a7df31d5cd9ff52`, comprobación del 12 de diciembre de 2026.
-- [Procedencia](../entrega-integral/evidencias/autonomas-92bc/procedencia.json), [CI](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48931651348) y [publicación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/48932467567).
+- Revisión publicada: `0da49420120f71878437dc970b530c8f13691389`, comprobación del 12 de diciembre de 2026.
+- [Procedencia](../entrega-integral/evidencias/publica-0da4942/procedencia.json), [CI](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49022618807) y [publicación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49023457196).
 
 Son referencias registradas; abrir esta guía no verifica disponibilidad actual ni publica cambios locales.
 
@@ -45,7 +45,7 @@ Ejecutar desde la raíz, utilizando el SHA que se desea comprobar. Para la publi
 ```powershell
 $env:DEPLOY_URL="https://ensaya-web.onrender.com"
 $env:ASSET_PREFIX="https://ensayaya-assets.onrender.com"
-$env:RELEASE_SHA="f7e34e251d0c71adc0dfed363a7df31d5cd9ff52"
+$env:RELEASE_SHA="0da49420120f71878437dc970b530c8f13691389"
 node --import tsx scripts/despliegue/verificar.ts
 node scripts/despliegue/comprobar-publico.mjs
 ```

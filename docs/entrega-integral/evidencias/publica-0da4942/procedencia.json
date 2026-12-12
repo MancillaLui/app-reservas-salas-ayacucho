@@ -1,0 +1,27 @@
+{
+  "sha": "0da49420120f71878437dc970b530c8f13691389",
+  "fecha": "2026-12-12",
+  "ci": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49022618807",
+  "publicacion": "https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49023457196",
+  "jest": 202,
+  "planes": 2,
+  "interfaz": 47,
+  "e2e": 7,
+  "coberturaLineasBackend": 99.22,
+  "k6": "smoke",
+  "http": [
+    "resumen.json",
+    "rutas-publicas.json"
+  ],
+  "disponibilidad": {
+    "fechaLima": "2026-12-20",
+    "intervalos": {
+      "05:30-06:30": false,
+      "06:00-07:00": true,
+      "10:00-10:59": false,
+      "21:00-22:00": true,
+      "21:00-22:01": false
+    },
+    "alcance": "Consulta pública sin escrituras. La disponibilidad varía con las reservas."
+  }
+}
