@@ -5,9 +5,9 @@ import {Database} from '../../src/servidor/infraestructura/persistencia/database
 import {esquemaPruebas} from './esquema';
 import {crearServicios} from '../../src/servidor/composicion';
 test('backend anterior conserva revisión y devolución manual con esquema vigente',async()=>{
- const url=process.env.TEST_DATABASE_URL;if(!url||!new URL(url).pathname.endsWith('_test'))throw Error('Base _test requerida');
+ const url=process.env.TEST_DATABASE_URL;if(!url||!new URL(url).pathname.endsWith('_test')||!['127.0.0.1','localhost'].includes(new URL(url).hostname))throw Error('Base _test requerida');
  const db=new Database(url,process.env.TEST_DATABASE_SSL);try{
- await esquemaPruebas(db);
+ await esquemaPruebas(db);await db.query('TRUNCATE perfiles,salas,equipos CASCADE');
  await db.query("INSERT INTO perfiles(id,rol) VALUES('30000000-0000-4000-8000-000000000001','CLIENTE'),('30000000-0000-4000-8000-000000000002','ADMIN')");
  await db.query("INSERT INTO salas(id,nombre,precio_centimos) VALUES('10000000-0000-4000-8000-000000000001','Ensayo',2000)");
  const s=crearServicios(db),actor={id:'30000000-0000-4000-8000-000000000001',role:'CLIENTE' as const};const inicio=new Date(Date.now()+86400000),fin=new Date(inicio.getTime()+3600000);
