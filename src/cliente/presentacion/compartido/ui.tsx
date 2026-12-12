@@ -3,7 +3,11 @@ import Link from 'next/link';
 import {useRecurso} from './hooks';
 import type {ConfiguracionPagos} from '../../../compartido/contratos/tipos';
 import type {Reserva} from '../../../compartido/contratos/tipos';
-export function Marca(){return <Link href="/" className="marca" aria-label="EnsayaYa, inicio"><span className="marca-signo" aria-hidden="true">≋</span><span>EnsayaYa<small>AYACUCHO</small></span></Link>;}
+export function OndaMarca(){
+  return <svg viewBox="0 0 38 36" width="36" aria-hidden="true"><path d="M3 16v6m6-13v19m6-24v28m6-20v13m6-18v21m6-13v6" stroke="currentColor" strokeWidth="4" strokeLinecap="round"/></svg>;
+}
+
+export function Marca(){return <Link href="/" className="marca" aria-label="EnsayaYa, inicio"><span className="marca-signo" aria-hidden="true"><OndaMarca/></span><span>EnsayaYa<small>AYACUCHO</small></span></Link>;}
 export function Avisos({error,mensaje}:{error?:string;mensaje?:string}){return <div className="avisos" aria-live="polite">{error&&<p className="aviso error" role="alert">{error}</p>}{mensaje&&<p className="aviso exito" role="status">{mensaje}</p>}</div>;}
 export function Cargando({texto='Cargando tu espacio…'}:{texto?:string}){return <div className="cargando" role="status"><span className="pulso"/>{texto}</div>;}
 export function Vacio({titulo,descripcion,href,accion}:{titulo:string;descripcion:string;href?:string;accion?:string}){return <div className="vacio"><span aria-hidden="true">♬</span><h3>{titulo}</h3><p>{descripcion}</p>{href&&<Link className="boton" href={href}>{accion??'Reservar un ensayo'}</Link>}</div>;}

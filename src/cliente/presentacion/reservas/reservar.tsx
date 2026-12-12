@@ -14,7 +14,7 @@ import {PagoReserva} from './pago';
 type Disponibilidad={salas:{id:string;disponible:boolean}[];equipos:{id:string;disponible:number}[]};
 type Seleccion={inicio:string;fin:string;salaId:string;paso:number;pendienteId?:string;propietario?:string;guardado:number};
 const CLAVE='ensayaya.reserva.v3';
-const pasos=['Fecha y horario','Sala','Revisar','Pago simulado'];
+const pasos=['Fecha y horario','Sala','Revisar','Pago'];
 export function Reservar(){
   const {actor,estado}=useSesion();const router=useRouter(),a=useAccion();
   const [resumenAbierto,setResumenAbierto]=useState(true);

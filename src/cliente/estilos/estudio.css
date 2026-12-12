@@ -1,3 +1,60 @@
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../../../prototipos/interfaz-ensaya/fuentes/DM-Sans-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../../../prototipos/interfaz-ensaya/fuentes/DM-Sans-500.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../../../prototipos/interfaz-ensaya/fuentes/DM-Sans-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../../../prototipos/interfaz-ensaya/fuentes/DM-Sans-700.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../../../prototipos/interfaz-ensaya/fuentes/Space-Grotesk-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(../../../prototipos/interfaz-ensaya/fuentes/Space-Grotesk-500.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(../../../prototipos/interfaz-ensaya/fuentes/Space-Grotesk-600.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(../../../prototipos/interfaz-ensaya/fuentes/Space-Grotesk-700.ttf) format('truetype');
+}
+
 /* Evolución visual: el tema original se conserva como referencia del Sprint 2. */
 .instrumentos-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;margin:24px 0}.instrumento-card{min-width:0}.instrumento-card h2{font-size:1.4rem}.instrumento-simbolo{font-size:3rem;color:var(--lima)}.instrumento-precio{display:block;margin:18px 0;font-size:1.6rem}.alquiler-total,.alquiler-fila{display:flex;justify-content:space-between;align-items:center;gap:24px}.alquiler-total>div{max-width:60ch}.alquiler-lista{display:grid;gap:20px;margin-top:24px}.alquiler-fila{border-top:1px solid var(--borde);padding-top:24px;align-items:flex-start}.alquiler-fila h2{margin-top:16px;font-size:1.25rem}.alquiler-fila>div{min-width:0}.historial-alquiler{list-style:none;padding:0}.historial-alquiler li{border-left:2px solid var(--azul);padding:0 0 20px 20px;margin-top:22px}.estado-solicitado{background:var(--info-fondo);color:var(--info-texto)}.estado-aprobado,.estado-devuelto{background:var(--exito-fondo);color:var(--exito-texto)}.estado-entregado{background:var(--aviso-fondo);color:var(--aviso-texto)}.estado-rechazado{background:var(--error-fondo);color:var(--error-texto)}
 @media(max-width:800px){.navegacion-inferior{grid-template-columns:repeat(5,minmax(0,1fr))}.navegacion-inferior a{font-size:.63rem}.cabecera-publica nav{flex-wrap:wrap;justify-content:flex-end;gap:12px}.alquiler-total,.alquiler-fila{flex-direction:column;align-items:stretch}.instrumentos-grid{grid-template-columns:1fr}}
@@ -81,3 +138,43 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .centro-operativo .accesos-admin a{min-width:0;align-items:center;font-size:1rem}
 .centro-operativo .accesos-admin span{min-width:0;overflow-wrap:normal}
 @media(max-width:600px){.centro-operativo .accesos-admin{grid-template-columns:1fr}}
+
+/* Identidad del estudio en las vistas públicas, de cliente y administración. */
+:root{--lima:#d2ff50;--lima-hover:#e1ff90;--superficie:#121928;--elevada:#1a253b;--borde:#344057}
+.marca .marca-signo{background:transparent;color:var(--lima);display:flex;align-items:center}
+.marca-signo svg{max-width:100%}
+.cabecera-publica,.panel-app .barra-panel{background:#090e1bee;backdrop-filter:blur(18px)}
+.panel-app .lateral{background:linear-gradient(168deg,#141e33,#080c16 70%)}
+.panel-app .lateral nav>a{border-radius:13px}
+.panel-app .lateral nav>a.activo,.boton:not(.secundario,.peligro,.texto,.oscuro){background:var(--lima);color:#0a101b}
+.panel-app .lateral nav>a.activo{box-shadow:0 4px 20px #caff500e}
+.boton:not(.texto){border-radius:32px}
+.panel-app .area-panel{background:radial-gradient(ellipse at 95% 0%,#18285180,transparent 620px)}
+.panel-app .tarjeta,.instrumento-card,.reserva-paso,.resumen-reserva{box-shadow:0 15px 40px #0002}
+.panel-app .ceja,.cabecera-pagina .ceja{color:var(--lima)}
+.panel-app .contenido-panel h1{letter-spacing:-.05em}
+.panel-app .lateral .marca-signo{background:transparent}
+@media(prefers-reduced-motion:no-preference){
+ .boton,.lateral nav a,.instrumento-card,.sala-presentacion{transition:transform .2s,box-shadow .2s,border-color .2s,background-color .2s}
+ .boton:enabled:hover,a.boton:hover,.instrumento-card:hover,.sala-presentacion:hover{transform:translateY(-2px)}
+ .panel-app .lateral nav>a:hover{transform:translateX(3px)}
+ .instrumento-card:hover,.sala-presentacion:hover{border-color:#a8ca51}
+}
+
+.pagina-reserva .cabecera-pagina{margin:0 0 18px;padding:0}
+.pagina-reserva .pasos-reserva{margin:12px 0}
+.pagina-reserva .simulacion{margin:10px 0 16px}
+.pagina-reserva .horario-contexto{padding:12px 18px;margin-bottom:16px}
+.pagina-reserva .horario-contexto h3{margin:3px 0}
+@media(max-width:680px){
+ .contenedor.pagina-reserva{padding-top:22px}
+ .pagina-reserva .cabecera-pagina h1{font-size:1.85rem;line-height:1.08}
+ .pagina-reserva .cabecera-pagina .ceja,.pagina-reserva .reserva-paso>.ceja{display:none}
+ .pagina-reserva .resumen-reserva:not([open]){padding-block:12px}
+ .pagina-reserva .reserva-layout{gap:14px}
+ .pagina-reserva .horario-contexto{padding:10px 12px}
+ .pagina-reserva .horario-contexto p{margin:0}
+}
+@media(prefers-reduced-motion:no-preference){
+ #salas .titulo-seccion>p span{transition:color .28s}
+}

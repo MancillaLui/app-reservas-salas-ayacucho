@@ -1,0 +1,35 @@
+import {expect,test} from '@playwright/test';
+import {preparar} from './fixtures';
+
+test('EnsayaYa Live permite tocar, editar y detener el patrón sin perder la navegación', async ({page})=>{
+  const errores:string[]=[];
+  page.on('pageerror',error=>errores.push(error.message));
+  await preparar(page,'CLIENTE',false);
+  await page.goto('/');
+  await expect(page.locator('.pads button')).toHaveCount(4);
+  await expect(page.locator('.grid [aria-pressed]')).toHaveCount(32);
+  await expect(page.locator('.beat')).toHaveAttribute('aria-pressed','false');
+  await page.mouse.move(300,250);
+  await expect.poll(()=>page.locator('.hero').evaluate(el=>(el as HTMLElement).style.getPropertyValue('--shift'))).not.toBe('');
+  for(const tecla of ['a','s','d','f'])await page.keyboard.press(tecla);
+  await page.locator('.beat').click();
+  await expect(page.locator('.grid .now')).toHaveCount(4);
+  await page.locator('.bar a').click();
+  await page.getByRole('button',{name:'Detener',exact:true}).click();
+  await expect(page.locator('.grid .now')).toHaveCount(0);
+  const paso=page.getByRole('button',{name:'Bombo · paso 2'});
+  await paso.click();
+  await expect(paso).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('slider').press('ArrowRight');
+  await expect(page.locator('output')).toHaveText('109 BPM');
+  await page.getByRole('button',{name:'Restablecer'}).click();
+  await expect(paso).toHaveAttribute('aria-pressed','false');
+  await expect(page.locator('output')).toHaveText('108 BPM');
+  await page.locator('.start').click();
+  await page.locator('.intro .cta').click();
+  await expect(page.getByLabel('Inicio',{exact:true})).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.pads button')).toHaveCount(4);
+  await expect(page.locator('.beat')).toHaveAttribute('aria-pressed','false');
+  expect(errores).toEqual([]);
+});
