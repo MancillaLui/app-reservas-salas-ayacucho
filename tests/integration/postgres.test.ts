@@ -239,3 +239,11 @@ test('revisión manual concurrente registra un único resultado y rechaza report
  await expect(mockServices.pagosManuales.reportar(otro,otra.id,'manual-'+otra.id,{...claim,referencia:'YAPE-888888'},destino)).rejects.toMatchObject({status:409});
  expect((await db.query('SELECT * FROM pagos WHERE reserva_id=$1',[otra.id])).rowCount).toBe(0);
 });
+
+test('REST listados secundarios exige ADMIN y valida opciones antes de consultar',async()=>{
+ for(const path of ['admin/catalogo/salas','admin/catalogo/equipos','admin/bloqueos/pagina']){
+  expect((await request(path,'GET',undefined,'cliente')).status).toBe(403);
+  const r=await request(path+'?limit=1','GET',undefined,'admin');expect(r.status).toBe(200);const p=await r.json();expect(Array.isArray(p.items)).toBe(true);expect(p.items.length).toBeLessThanOrEqual(1);
+  expect((await request(path+'?limit=101','GET',undefined,'admin')).status).toBe(400);
+ }
+});

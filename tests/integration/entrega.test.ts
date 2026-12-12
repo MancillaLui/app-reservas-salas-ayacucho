@@ -111,3 +111,32 @@ test('catálogo recupera LISTEN tras perder su conexión y vuelve a invalidar an
   let precio=0;for(let n=0;n<60;n++){precio=(await servicio.catalogo.listar('salas')).find(x=>x.id===sala)!.precio_centimos;if(precio===4321)break;await new Promise(r=>setTimeout(r,50));}expect(precio).toBe(4321);
  }finally{servicio.detenerCache();await local.pool.end();}
 });
+
+test('catálogos y bloqueos paginan sin duplicados y vinculan el cursor a los filtros',async()=>{
+ const admin={...cliente,role:'ADMIN' as const},s=crearServicios(db);
+ await db.query("INSERT INTO salas(id,nombre,precio_centimos) SELECT gen_random_uuid(),'Recurso paginado',2000 FROM generate_series(1,61)");
+ let cursor:string|undefined;const ids:string[]=[];
+ do{const p=await s.listadosAdmin.pagina<{id:string}>(admin,'salas',{limit:25,busqueda:'paginado',cursor});ids.push(...p.items.map(x=>x.id));cursor=p.nextCursor??undefined;}while(cursor);
+ expect(ids).toHaveLength(61);expect(new Set(ids).size).toBe(61);
+ const primera=await s.listadosAdmin.pagina(admin,'salas',{limit:25,busqueda:'paginado'});
+ await expect(s.listadosAdmin.pagina(admin,'equipos',{cursor:primera.nextCursor!})).rejects.toMatchObject({status:400});
+ await expect(s.listadosAdmin.pagina(cliente,'salas',{})).rejects.toMatchObject({status:403});
+ expect((await s.listadosAdmin.pagina(admin,'salas',{busqueda:'%'})).items).toHaveLength(0);
+ await db.query("INSERT INTO reservas(id,sala_id,inicio,fin,estado,tipo,total_centimos) SELECT gen_random_uuid(),$1,now()+g*interval '2 hours',now()+g*interval '2 hours'+interval '1 hour','CONFIRMADA','BLOQUEO',0 FROM generate_series(1,31) g",[sala]);
+ const b=await s.listadosAdmin.pagina<{id:string}>(admin,'bloqueos',{limit:25});const siguiente=await s.listadosAdmin.pagina<{id:string}>(admin,'bloqueos',{limit:25,cursor:b.nextCursor!});expect(b.items).toHaveLength(25);expect(siguiente.items).toHaveLength(6);expect(new Set([...b.items,...siguiente.items].map(x=>x.id)).size).toBe(31);
+});
+
+test('pool real rechaza exceso de cola y vuelve a responder cuando se libera capacidad',async()=>{
+ const prevMax=process.env.DATABASE_POOL_MAX,prevWait=process.env.DATABASE_POOL_MAX_WAITING;
+ process.env.DATABASE_POOL_MAX='2';process.env.DATABASE_POOL_MAX_WAITING='1';
+ const local=new Database(process.env.TEST_DATABASE_URL,process.env.TEST_DATABASE_SSL);
+ if(prevMax===undefined)delete process.env.DATABASE_POOL_MAX;else process.env.DATABASE_POOL_MAX=prevMax;
+ if(prevWait===undefined)delete process.env.DATABASE_POOL_MAX_WAITING;else process.env.DATABASE_POOL_MAX_WAITING=prevWait;
+ let a:import('pg').PoolClient|undefined,b:import('pg').PoolClient|undefined;let pendiente:Promise<unknown>|undefined;
+ try{
+  a=await local.pool.connect();b=await local.pool.connect();pendiente=local.query('SELECT 1');
+  for(let n=0;n<20&&local.pool.waitingCount!==1;n++)await new Promise(r=>setTimeout(r,10));
+  expect(local.pool.waitingCount).toBe(1);expect(()=>local.query('SELECT 2')).toThrow('El servidor está ocupado.');
+  a.release();a=undefined;await pendiente;expect((await local.query('SELECT 3 AS valor')).rows[0].valor).toBe(3);
+ }finally{a?.release();b?.release();await pendiente?.catch(()=>{});await local.pool.end();}
+});

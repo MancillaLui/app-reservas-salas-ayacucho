@@ -5,7 +5,7 @@ import {registrarErrorApi} from '../../../../servidor/infraestructura/observabil
 import { ZodError,z } from 'zod';
 import { servicios } from '../../../../servidor/composicion';
 import { AppError,exigir } from '../../../../compartido/dominio/errores';
-import { intervalo,reservaSchema,recursoSchema,pagoSchema,motivoSchema,bloqueoSchema,reprogramacionSchema,reporteSchema,paginaReservas,paginaAlquileres,paginaPagos,paginaNotificaciones,reportePagoManualSchema,revisionPagoManualSchema,uuid } from '../../../../servidor/modulos/reservas/presentacion/schemas';
+import { intervalo,reservaSchema,recursoSchema,pagoSchema,motivoSchema,bloqueoSchema,reprogramacionSchema,reporteSchema,paginaReservas,paginaAlquileres,paginaPagos,paginaNotificaciones,paginaCatalogo,paginaBloqueos,reportePagoManualSchema,revisionPagoManualSchema,uuid } from '../../../../servidor/modulos/reservas/presentacion/schemas';
 import { openapi } from '../../../../servidor/documentacion/openapi';
 import {solicitudAlquilerSchema,accionAlquilerSchema,observacionesSchema} from '../../../../servidor/modulos/alquileres/presentacion/schemas';
 export const runtime='nodejs';
@@ -67,6 +67,8 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
     }
     if(ruta[0]==='admin') {
       exigir(actor.role==='ADMIN',403,'PROHIBIDO','Se requiere administrador.');
+      if(ruta[1]==='catalogo'&&ruta.length===3&&method==='GET')return ok(await s.listadosAdmin.pagina(actor,z.enum(['salas','equipos']).parse(ruta[2]),paginaCatalogo.parse(Object.fromEntries(req.nextUrl.searchParams))));
+      if(path==='admin/bloqueos/pagina'&&method==='GET')return ok(await s.listadosAdmin.pagina(actor,'bloqueos',paginaBloqueos.parse(Object.fromEntries(req.nextUrl.searchParams))));
       if(path==='admin/operacion'&&method==='GET') {
         const worker=(await s.db.query('SELECT ultimo_inicio,ultimo_exito,tareas FROM operacion_worker WHERE nombre=$1',['principal'])).rows[0]??null;
         return ok({worker,pool:{total:s.db.pool.totalCount,libres:s.db.pool.idleCount,esperando:s.db.pool.waitingCount,maximo:s.db.maxConexiones},fecha:new Date().toISOString()});
