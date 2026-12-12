@@ -1,0 +1,5 @@
+import {readdir,readFile,mkdir,writeFile} from 'node:fs/promises';
+import {gzipSync} from 'node:zlib';
+async function listar(dir){const out=[];for(const e of await readdir(dir,{withFileTypes:true})){const file=dir+'/'+e.name;if(e.isDirectory())out.push(...await listar(file));else if(/\.(js|css)$/.test(file)){const bytes=await readFile(file);out.push({archivo:file,bytes:bytes.length,gzip:gzipSync(bytes).length});}}return out;}
+const archivos=await listar('.next/static');archivos.sort((a,b)=>b.gzip-a.gzip);await mkdir('test-results/rendimiento',{recursive:true});
+const resumen={fecha:new Date().toISOString(),archivos:archivos.length,bytes:archivos.reduce((s,a)=>s+a.bytes,0),gzip:archivos.reduce((s,a)=>s+a.gzip,0),mayores:archivos.slice(0,15),limite:'Inventario total del build, no descarga de una ruta ni Core Web Vitals del hosting.'};await writeFile('test-results/rendimiento/assets.json',JSON.stringify(resumen,null,2));console.log(JSON.stringify({archivos:resumen.archivos,gzip:resumen.gzip}));

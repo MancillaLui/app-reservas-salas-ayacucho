@@ -1,3 +1,4 @@
+import {leerJsonLimitado,limitarEscritura} from '../../../../servidor/infraestructura/solicitudes/proteccion';
 import {configuracionPagos} from '../../../../servidor/modulos/pagos/infraestructura/configuracion';
 import { NextRequest,NextResponse } from 'next/server';
 import {registrarErrorApi} from '../../../../servidor/infraestructura/observabilidad/errores';
@@ -9,11 +10,7 @@ import { openapi } from '../../../../servidor/documentacion/openapi';
 import {solicitudAlquilerSchema,accionAlquilerSchema,observacionesSchema} from '../../../../servidor/modulos/alquileres/presentacion/schemas';
 export const runtime='nodejs';
 export const dynamic='force-dynamic';
-async function body(req:NextRequest) {
-  const text=await req.text();
-  exigir(text.length<=32768,413,'CUERPO_GRANDE','La solicitud excede 32 KB.');
-  try { return JSON.parse(text); } catch { throw new AppError(400,'JSON_INVALIDO','El cuerpo debe ser JSON válido.'); }
-}
+const body=leerJsonLimitado;
 async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>}) {
   try {
     const {ruta}=await context.params; const path=ruta.join('/'),method=req.method;
@@ -37,6 +34,7 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
     if(method==='GET'&&path==='instrumentos')return ok(await s.alquileres.instrumentos());
     if(method==='GET'&&path==='instrumentos/disponibilidad'){const i=intervalo.parse(Object.fromEntries(req.nextUrl.searchParams));return ok(await s.alquileres.disponibilidad(i.inicio,i.fin));}
     const actor=await s.usuarios.autenticar(req.headers.get('authorization'));
+    if(method!=='GET')limitarEscritura(actor.id);
     if(method==='GET'&&path==='yo') return ok(actor);
     if(path==='alquileres'&&method==='GET')return ok(await s.alquileres.pagina(actor,paginaAlquileres.parse(Object.fromEntries(req.nextUrl.searchParams))));
     if(path==='alquileres'&&method==='POST')return ok(await s.alquileres.crear(actor,solicitudAlquilerSchema.parse(await body(req))),201);

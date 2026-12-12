@@ -13,7 +13,7 @@ export class SupabaseIdentidad implements IdentidadPort {
     exigir(!error&&data.user,401,'TOKEN_INVALIDO','La sesión es inválida o ha expirado.');
     const user=data.user;
     // Roles come from server-controlled SQL, never editable user_metadata.
-    await this.db.query('INSERT INTO perfiles(id,email) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET email=EXCLUDED.email',[user.id,user.email??'']);
+    await this.db.query('INSERT INTO perfiles(id,email) VALUES($1,$2) ON CONFLICT(id) DO UPDATE SET email=EXCLUDED.email WHERE perfiles.email IS DISTINCT FROM EXCLUDED.email',[user.id,user.email??'']);
     const {rows}=await this.db.query('SELECT rol FROM perfiles WHERE id=$1',[user.id]);
     return {id:user.id,role:rows[0].rol,email:user.email};
   }

@@ -3,7 +3,7 @@ const json=(schema:unknown)=>({'application/json':{schema}});
 const uuid={type:'string',format:'uuid'};
 const fecha={type:'string',format:'date-time',example:'2090-01-01T18:00:00-05:00'};
 const parametroId={name:'id',in:'path',required:true,schema:uuid};
-const errores={400:{description:'Datos o JSON inválidos',content:json(ref('Error'))},401:{description:'Token ausente o inválido',content:json(ref('Error'))},403:{description:'Rol o propiedad insuficiente',content:json(ref('Error'))},404:{description:'Recurso no encontrado',content:json(ref('Error'))},409:{description:'Conflicto de stock, horario, estado o idempotencia',content:json(ref('Error'))},503:{description:'Servicio no configurado, no disponible o pago incierto',content:json(ref('Error'))}};
+const errores={413:{description:'Cuerpo superior a 32 KiB',content:json(ref('Error'))},429:{description:'Demasiadas escrituras por usuario en esta instancia',content:json(ref('Error'))},400:{description:'Datos o JSON inválidos',content:json(ref('Error'))},401:{description:'Token ausente o inválido',content:json(ref('Error'))},403:{description:'Rol o propiedad insuficiente',content:json(ref('Error'))},404:{description:'Recurso no encontrado',content:json(ref('Error'))},409:{description:'Conflicto de stock, horario, estado o idempotencia',content:json(ref('Error'))},503:{description:'Servicio no configurado, no disponible o pago incierto',content:json(ref('Error'))}};
 function operacion(summary:string,schema:unknown,options:{body?:unknown;status?:number;public?:boolean;parameters?:unknown[];tag?:string}={}) {
   return {summary,tags:[options.tag??'Reservas'],security:options.public?[]:[{BearerAuth:[]}],
     ...(options.parameters?{parameters:options.parameters}:{}),

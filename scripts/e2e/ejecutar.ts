@@ -23,7 +23,7 @@ async function main(){
   const local=JSON.parse(await sb(['status','-o','json'],true));
   if(!['localhost','127.0.0.1'].includes(new URL(local.API_URL).hostname)||!['localhost','127.0.0.1'].includes(new URL(local.DB_URL).hostname))throw new Error('Supabase E2E debe ser local.');
   await sb(['db','reset','--local']);
-  Object.assign(env,{NEXT_PUBLIC_SUPABASE_URL:local.API_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY:local.ANON_KEY,DATABASE_URL:local.DB_URL,DATABASE_SSL:'disable',ASSET_PREFIX:'',E2E_PASSWORD:'Ensaya-local-2026!',DEMO_ESCENARIOS:'true',NEXT_PUBLIC_DEMO_ESCENARIOS:'true'});
+  Object.assign(env,{E2E_SERVICE_ROLE_KEY:local.SERVICE_ROLE_KEY,NEXT_PUBLIC_SUPABASE_URL:local.API_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY:local.ANON_KEY,DATABASE_URL:local.DB_URL,DATABASE_SSL:'disable',ASSET_PREFIX:'',E2E_PASSWORD:'Ensaya-local-2026!',DEMO_ESCENARIOS:'true',NEXT_PUBLIC_DEMO_ESCENARIOS:'true'});
   const auth=createClient(local.API_URL,local.SERVICE_ROLE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
   const db=new Pool({connectionString:local.DB_URL});
   try{

@@ -83,3 +83,10 @@ test('ADMIN debe confirmar verificación del ingreso antes de aprobar Yape',asyn
  await expect(page.getByRole('button',{name:'Guardar revisión manual'})).toBeDisabled();await page.getByLabel('Motivo de revisión').fill('Ingreso verificado en la cuenta receptora');await page.getByRole('checkbox',{name:/Verifiqué el ingreso real/}).check();await page.getByRole('button',{name:'Guardar revisión manual'}).click();
  await expect.poll(()=>aprobado).toBe(true);expect(enviado).toEqual({aprobado:true,motivo:'Ingreso verificado en la cuenta receptora',requiereReembolso:false});
 });
+
+test('recuperación y reenvío usan destino fijo y mensaje que no revela cuentas',async({page})=>{
+ await preparar(page,'CLIENTE',false);const solicitudes:{url:string;body:unknown}[]=[];
+ await page.route('**/auth/v1/recover**',async r=>{solicitudes.push({url:r.request().url(),body:r.request().postDataJSON()});await r.fulfill({json:{}});});
+ await page.goto('/recuperar');await page.getByLabel('Correo electrónico').fill('musico@example.test');await page.getByRole('button',{name:'Solicitar correo'}).click();await expect(page.getByRole('status').filter({hasText:'Si la cuenta'})).toBeVisible();expect(solicitudes).toHaveLength(1);expect(solicitudes[0].url).toContain(encodeURIComponent('/ingresar'));
+ await page.getByRole('button',{name:'Solicitar correo'}).click();await expect(page.locator('.aviso.error')).toContainText('Espera un minuto');expect(solicitudes).toHaveLength(1);
+});

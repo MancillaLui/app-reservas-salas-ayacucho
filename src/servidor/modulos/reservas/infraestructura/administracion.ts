@@ -52,6 +52,7 @@ export class AdministracionReservas {
   paginaNotificaciones(actor:Actor,q:ConsultaOperacion) {this.admin(actor);return this.paginaOperacion<NotificacionRegistro>('notificaciones','creada_en',q);}
   private async paginaOperacion<T>(tabla:'pagos'|'notificaciones',fecha:'creado_en'|'creada_en',q:ConsultaOperacion):Promise<import('../../../../compartido/contratos/tipos').Pagina<T>> {
     const args:unknown[]=[],where:string[]=[];
+    const asc=tabla==='pagos'&&q.estado==='EN_REVISION',direction=asc?'ASC':'DESC',comparison=asc?'>':'<';
     const bind=(v:unknown)=>{args.push(v);return '$'+args.length;};
     if(q.estado==='REEMBOLSO'&&tabla==='pagos')where.push('reembolso_pendiente=true');
     else if(q.estado)where.push('estado='+bind(q.estado));
@@ -62,12 +63,12 @@ export class AdministracionReservas {
       let x:{fecha:string;id:string};
       try{x=JSON.parse(Buffer.from(q.cursor,'base64url').toString('utf8'));if(!x||typeof x.fecha!=='string'||!Number.isFinite(Date.parse(x.fecha))||typeof x.id!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x.id))throw new Error();}
       catch{throw new AppError(400,'CURSOR_INVALIDO','El cursor de paginación no es válido.');}
-      where.push('('+fecha+',id)<('+bind(x.fecha)+'::timestamptz,'+bind(x.id)+'::uuid)');
+      where.push('('+fecha+',id)'+comparison+'('+bind(x.fecha)+'::timestamptz,'+bind(x.id)+'::uuid)');
     }
     const limit=q.limit??25;
     const select=tabla==='pagos'?"SELECT p.*,to_jsonb(m)-'pago_id' AS manual, ":'SELECT *, ';
     const from=tabla==='pagos'?'pagos p LEFT JOIN pagos_manuales m ON m.pago_id=p.id':tabla;
-    const result=await this.db.query(select+fecha+'::text AS "__cursorFecha" FROM '+from+(where.length?' WHERE '+where.join(' AND '):'')+' ORDER BY '+fecha+' DESC,id DESC LIMIT '+bind(limit+1),args);
+    const result=await this.db.query(select+fecha+'::text AS "__cursorFecha" FROM '+from+(where.length?' WHERE '+where.join(' AND '):'')+' ORDER BY '+fecha+' '+direction+',id '+direction+' LIMIT '+bind(limit+1),args);
     const rows=result.rows.slice(0,limit),last=rows.at(-1);
     return {items:normalizar(rows.map(({__cursorFecha,...row})=>row)) as T[],nextCursor:result.rows.length>limit&&last?Buffer.from(JSON.stringify({fecha:last.__cursorFecha,id:last.id})).toString('base64url'):null};
   }
