@@ -10,6 +10,7 @@ import type { Actor, Reserva, EscenarioMensaje } from '../../../../compartido/co
 import { calcularTotal, puedeVer, validarCancelacion, validarPendiente, validarIntervalo, validarEquipos } from '../dominio/reglas';
 import type { CrearReserva, ReservaRepository } from '../dominio/puertos';
 
+import { exigirHorario, permiteCambios } from '../../../../compartido/dominio/ensayo';
 export const normalizar = <T>(value: T): T => JSON.parse(JSON.stringify(value));
 export async function leerReserva(client: PoolClient, id: string): Promise<Reserva> {
   const { rows } = await client.query(`SELECT r.*,CASE WHEN r.estado='PENDIENTE' AND r.vence_en<=now() THEN 'EXPIRADA' ELSE r.estado END AS estado,s.nombre AS sala_nombre,
@@ -39,7 +40,8 @@ export class PgReservaRepository implements ReservaRepository {
       const ahora=(await client.query('SELECT clock_timestamp() AS ahora')).rows[0].ahora.getTime();
       exigir(r.tipo==='RESERVA'&&r.estado==='CONFIRMADA',409,'NO_REPROGRAMABLE','Solo pueden reprogramarse reservas confirmadas.');
       exigir(Date.parse(r.inicio)>ahora,409,'ENSAYO_INICIADO','El ensayo ya comenzó.');
-      validarIntervalo(input.inicio,input.fin);
+      validarIntervalo(input.inicio,input.fin); exigirHorario(input.inicio,input.fin);
+      exigir(permiteCambios(r.inicio,ahora),409,'REPROGRAMACION_TARDIA','Reprograma con al menos dos horas de anticipación.');
       exigir(Date.parse(input.inicio)>ahora,400,'INTERVALO_INVALIDO','El nuevo horario debe ser futuro.');
       exigir(Date.parse(input.fin)-Date.parse(input.inicio)===Date.parse(r.fin)-Date.parse(r.inicio),400,'DURACION_DISTINTA','Conserva la duración del ensayo.');
       exigir(Date.parse(input.inicio)!==Date.parse(r.inicio),400,'SIN_CAMBIO','Elige un horario diferente.');
@@ -60,7 +62,7 @@ export class PgReservaRepository implements ReservaRepository {
     return this.db.transaction(async client => {
       await bloquearRecursos(client,['sala:'+input.salaId]);
       await expirar(client);
-      validarIntervalo(input.inicio,input.fin); validarEquipos(input.equipos);exigir(input.equipos.length===0,400,'ALQUILER_SEPARADO','Los instrumentos se alquilan por separado.');
+      validarIntervalo(input.inicio,input.fin); exigirHorario(input.inicio,input.fin); validarEquipos(input.equipos);exigir(input.equipos.length===0,400,'ALQUILER_SEPARADO','Los instrumentos se alquilan por separado.');
       const sala = (await client.query('SELECT * FROM salas WHERE id=$1 AND activo=true',[input.salaId])).rows[0];
       exigir(sala,404,'SALA_NO_ENCONTRADA','Sala no disponible.');
       const cruce = await client.query("SELECT 1 FROM reservas WHERE sala_id=$1 AND estado IN ('PENDIENTE','PROCESANDO','CONFIRMADA') AND inicio<$3 AND fin>$2",[input.salaId,input.inicio,input.fin]);
@@ -79,6 +81,19 @@ export class PgReservaRepository implements ReservaRepository {
     });
   }
   obtener(id: string) { return this.db.transaction(async c => { return leerReserva(c,id); }); }
+  registrarInasistencia(actor:Actor,id:string) {
+    exigir(actor.role==='ADMIN',403,'PROHIBIDO','Solo administración puede registrar inasistencias.');
+    return this.db.transaction(async client=>{
+      await bloquearReserva(client,id);
+      const reserva=await leerReserva(client,id);
+      if(reserva.inasistencia_en) return reserva;
+      const result=await client.query(
+        `UPDATE reservas SET inasistencia_en=clock_timestamp()
+         WHERE id=$1 AND tipo='RESERVA' AND estado='CONFIRMADA' AND fin<=clock_timestamp()`,[id]);
+      exigir(result.rowCount===1,409,'INASISTENCIA_INVALIDA','Solo puedes registrar inasistencias de ensayos confirmados que ya terminaron.');
+      return leerReserva(client,id);
+    });
+  }
   cancelar(actor: Actor,id: string,motivo: string) {
     return this.db.transaction(async client => {
       await bloquearReserva(client,id);

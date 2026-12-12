@@ -14,7 +14,7 @@ import { GET,POST,DELETE,PUT } from '../../src/app/api/v1/[...ruta]/route';
 const cliente:Actor={id:'30000000-0000-4000-8000-000000000001',role:'CLIENTE'},otro:Actor={id:'30000000-0000-4000-8000-000000000002',role:'CLIENTE'},admin:Actor={id:'30000000-0000-4000-8000-000000000003',role:'ADMIN'};
 const s1='10000000-0000-4000-8000-000000000001',s2='10000000-0000-4000-8000-000000000002',eq='20000000-0000-4000-8000-000000000001';
 let db:Database;
-function input(salaId=s1,equipos:{equipoId:string;cantidad:number}[]=[]) {const start=new Date(Date.now()+86400000*2);start.setUTCMinutes(0,0,0);return {salaId,inicio:start.toISOString(),fin:new Date(start.getTime()+3600000).toISOString(),equipos};}
+function input(salaId=s1,equipos:{equipoId:string;cantidad:number}[]=[]) {const start=new Date(Date.now()+86400000*2);start.setUTCHours(15,0,0,0);return {salaId,inicio:start.toISOString(),fin:new Date(start.getTime()+3600000).toISOString(),equipos};}
 async function request(path:string,method='GET',data?:unknown,token?:string,headers:Record<string,string>={}) {
   const req=new NextRequest(`http://localhost/api/v1/${path}`,{method,headers:{...(token?{Authorization:`Bearer ${token}`} :{}),...(data?{'Content-Type':'application/json'}:{}),...headers},...(data?{body:JSON.stringify(data)}:{})});
   const route={GET,POST,DELETE,PUT}[method as 'GET'];
@@ -246,4 +246,29 @@ test('REST listados secundarios exige ADMIN y valida opciones antes de consultar
   const r=await request(path+'?limit=1','GET',undefined,'admin');expect(r.status).toBe(200);const p=await r.json();expect(Array.isArray(p.items)).toBe(true);expect(p.items.length).toBeLessThanOrEqual(1);
   expect((await request(path+'?limit=101','GET',undefined,'admin')).status).toBe(400);
  }
+});
+
+test('solo ADMIN registra una inasistencia después del ensayo, sin duplicarla ni alterar el pago',async()=>{
+  const s=mockServices.reservas;
+  const r=await s.crear(cliente,input());
+  await s.pagar(cliente,r.id,'inasistencia-001','aprobado','normal');
+  await expect(s.registrarInasistencia(cliente,r.id)).rejects.toMatchObject({status:403});
+  await expect(s.registrarInasistencia(admin,r.id)).rejects.toMatchObject({status:409});
+  await db.query("UPDATE reservas SET inicio=now()-interval '2 hours', fin=now()-interval '1 hour' WHERE id=$1",[r.id]);
+  const [a,b]=await Promise.all([s.registrarInasistencia(admin,r.id),s.registrarInasistencia(admin,r.id)]);
+  expect(a.inasistencia_en).toBeTruthy();
+  expect(b.inasistencia_en).toBe(a.inasistencia_en);
+  expect(b.estado).toBe('CONFIRMADA');
+  expect((await s.estadoPago(cliente,r.id)).pago?.estado).toBe('APROBADO');
+});
+
+test('los cambios del cliente respetan las dos horas y los límites de la jornada',async()=>{
+  const s=mockServices.reservas;
+  const datos=input();
+  expect(()=>s.crear(cliente,{...datos,fin:new Date(Date.parse(datos.inicio)+3599000).toISOString()})).toThrow();
+  const r=await s.crear(cliente,datos);
+  await s.pagar(cliente,r.id,'plazo-cambios-001','aprobado','normal');
+  await db.query("UPDATE reservas SET inicio=now()+interval '1 hour',fin=now()+interval '2 hours' WHERE id=$1",[r.id]);
+  await expect(s.cancelar(cliente,r.id,'Cambio de planes')).rejects.toMatchObject({code:'CANCELACION_TARDIA'});
+  await expect(s.reprogramar(cliente,r.id,{...datos,motivo:'Cambio de planes'})).rejects.toMatchObject({code:'REPROGRAMACION_TARDIA'});
 });

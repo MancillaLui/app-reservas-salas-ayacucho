@@ -6,7 +6,7 @@ La [versión publicada](MEJORAS-AUTONOMAS.md) es `f7e34e2`. La [procedencia](evi
 
 | N.º | Criterio | Evidencia | Resultado y límites |
 |---|---|---|---|
-| 1 | Identificación del problema y requerimientos | [Problema y alcance](INFORME.md) y [trazabilidad RF01–RF16](../sprint-2/TRAZABILIDAD.md) | Reglas documentadas. Queda pendiente la [validación con participantes](VALIDACION-REQUISITOS.md). |
+| 1 | Identificación del problema y requerimientos | [Problema y alcance](INFORME.md) y [trazabilidad RF01–RF16](../sprint-2/TRAZABILIDAD.md) | [Propietario entrevistado](ENTREVISTA-PROPIETARIO.md). Siete decisiones registradas. Pendientes la perspectiva de músicos y los puntos abiertos del acta. |
 | 2 | Análisis y diseño del sistema | [Análisis](../arquitectura/01-analisis-de-sistema) y [diseño](../sprint-2/ARQUITECTURA.md) | Se describen actores, responsabilidades y modelo de datos. |
 | 3 | Arquitectura de bajo y alto nivel | [Modelo C4](../arquitectura/04-modelo-c4) y [composición de servicios](../../src/servidor/composicion.ts) | El diseño general se concreta en cinco módulos y coordinación transaccional por recurso. |
 | 4 | Desarrollo basado en SDD | [SDD](../sprint-2/SDD.md) y [especificación de mejoras](ESPECIFICACION.md) | Hay especificación previa para las mejoras. No se atribuye esa secuencia a todo el historial. |

@@ -21,7 +21,7 @@ function call(method,path,body,headers,expected=[200]){
 export default function(tokens){
  const headers={Authorization:'Bearer '+tokens[(__VU-1)%tokens.length]};
  call('GET','salas',undefined,{});call('GET','reservas?limit=25',undefined,headers);
- const inicio=new Date(Date.now()+3*86400000+__VU*7200000).toISOString(),fin=new Date(Date.parse(inicio)+3600000).toISOString();
+ const inicio=new Date(new Date(Date.now()+(3+Math.floor(__VU/8))*86400000).setUTCHours(11+(__VU%8)*2,0,0,0)).toISOString(),fin=new Date(Date.parse(inicio)+3600000).toISOString();
  call('GET','disponibilidad?'+`inicio=${encodeURIComponent(inicio)}&fin=${encodeURIComponent(fin)}`,undefined,{});
  if(__ITER%4===0){
   const created=call('POST','reservas',{salaId:'10000000-0000-4000-8000-'+String(1+__VU%20).padStart(12,'0'),inicio,fin,equipos:[]},headers,[201,409]);

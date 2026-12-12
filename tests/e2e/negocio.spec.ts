@@ -43,7 +43,7 @@ test('alquiler real conserva stock, permisos e historial durante el ciclo comple
 
 for(const [i,aprobado] of [true,false].entries())test(`pago incierto se recupera tras conciliación ${aprobado?'aprobada':'rechazada'}`,async({page,request})=>{
  const headers={Authorization:'Bearer '+await token(request,'cliente')},admin={Authorization:'Bearer '+await token(request,'admin')};
- const t=Date.now()+(15+i)*86400000;const c=await request.post('/api/v1/reservas',{headers,data:{salaId:SALA,inicio:new Date(t).toISOString(),fin:new Date(t+3600000).toISOString(),equipos:[]}});expect(c.status()).toBe(201);const id=(await c.json()).id;
+ const t=new Date(Date.now()+(15+i)*86400000).setUTCHours(15,0,0,0);const c=await request.post('/api/v1/reservas',{headers,data:{salaId:SALA,inicio:new Date(t).toISOString(),fin:new Date(t+3600000).toISOString(),equipos:[]}});expect(c.status()).toBe(201);const id=(await c.json()).id;
  expect((await request.post(`/api/v1/reservas/${id}/pago`,{headers:{...headers,'Idempotency-Key':'web-'+id},data:{escenario:'fallo',mensaje:'normal'}})).status()).toBe(503);
  await page.goto('/ingresar');await page.getByLabel('Correo electrónico').fill('cliente@ensayaya.test');await page.getByLabel('Contraseña',{exact:true}).fill(process.env.E2E_PASSWORD!);await page.getByRole('button',{name:'Iniciar sesión',exact:true}).click();await expect(page).toHaveURL('/cliente');await page.goto('/cliente/reservas/'+id);
  await expect(page.getByText('El resultado del pago requiere conciliación del administrador.',{exact:false})).toBeVisible();await expect(page.getByRole('timer')).toHaveCount(0);await expect(page.getByRole('button',{name:'Confirmar pago simulado'})).toHaveCount(0);

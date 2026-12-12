@@ -11,6 +11,7 @@ export type Reprogramacion = {inicio:string;fin:string;motivo:string};
 export type CambioHorario = {id:string;actor_id:string;inicio_anterior:string;fin_anterior:string;inicio_nuevo:string;fin_nuevo:string;motivo:string;creada_en:string};
 export type ReporteReservas = {desde:string;hasta:string;total:number;por_estado:{estado:EstadoReserva;cantidad:number}[];horas_confirmadas:number;pagos_aprobados_centimos:number;por_sala:{sala_id:string;nombre:string;reservas:number;horas_confirmadas:number}[]};
 export type Reserva = {
+  inasistencia_en?: string | null;
   id: string; cliente_id: string | null; sala_id: string; inicio: string; fin: string;
   estado: EstadoReserva; tipo: 'RESERVA' | 'BLOQUEO'; total_centimos: number;
   vence_en: string | null; motivo: string | null; creada_en: string;

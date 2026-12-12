@@ -1,6 +1,6 @@
 # Cuestionario y acta de validación de requisitos
 
-Estado: plantilla sin completar. No acredita entrevistas realizadas. Usar junto con la [SDD vigente](../sprint-2/SDD.md). Los RF identifican reglas actuales para contrastar, no respuestas que el participante deba aceptar.
+Plantilla reutilizable. La [entrevista E01 al propietario](ENTREVISTA-PROPIETARIO.md) se documenta por separado. E01 confirmó siete decisiones por escrito. Las filas vacías permiten registrar acuerdos adicionales. Usar junto con la [SDD vigente](../sprint-2/SDD.md). Los RF identifican reglas actuales para contrastar, no respuestas que el participante deba aceptar.
 
 ## 1. Datos de la entrevista
 

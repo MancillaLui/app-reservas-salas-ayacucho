@@ -18,7 +18,7 @@ beforeEach(async()=>{
  for(const a of [cliente,otro])await db.query('INSERT INTO perfiles(id) VALUES($1)',[a.id]);
  await db.query("INSERT INTO salas(id,nombre,precio_centimos) VALUES($1,'Principal',2000),($2,'Segunda',2500)",[sala,segunda]);
 });
-function entrada(salaId=sala){const t=Date.now()+3*86400000;return {salaId,inicio:new Date(t).toISOString(),fin:new Date(t+3600000).toISOString(),equipos:[]};}
+function entrada(salaId=sala){const t=new Date(Date.now()+3*86400000).setUTCHours(15,0,0,0);return {salaId,inicio:new Date(t).toISOString(),fin:new Date(t+3600000).toISOString(),equipos:[]};}
 test('dos instancias asignan una sola sala e idempotencia evita duplicar el pago',async()=>{
  const a=crearServicios(db),b=crearServicios(db),input=entrada();
  const rs=await Promise.allSettled([a.reservas.crear(cliente,input),b.reservas.crear(otro,input)]);

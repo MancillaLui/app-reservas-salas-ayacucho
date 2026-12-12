@@ -1,3 +1,4 @@
+import { permiteCambios } from '../../../../compartido/dominio/ensayo';
 import { exigir } from '../../../../compartido/dominio/errores';
 import type { Actor, EquipoSolicitado, Reserva } from '../../../../compartido/contratos/tipos';
 
@@ -17,7 +18,7 @@ export function validarCancelacion(actor: Actor, reserva: Reserva, now = Date.no
   puedeVer(actor, reserva);
   exigir(reserva.tipo === 'RESERVA', 400, 'TIPO_INVALIDO', 'Los bloqueos se eliminan desde administración.');
   exigir(['PENDIENTE', 'CONFIRMADA'].includes(reserva.estado), 409, 'ESTADO_INVALIDO', 'La reserva no puede cancelarse en su estado actual.');
-  exigir(actor.role === 'ADMIN' || Date.parse(reserva.inicio) > now, 409, 'CANCELACION_TARDIA', 'Solo puedes cancelar antes del inicio.');
+  exigir(!reserva.inasistencia_en && (actor.role === 'ADMIN' || permiteCambios(reserva.inicio, now)), 409, 'CANCELACION_TARDIA', 'Cancela con al menos dos horas de anticipación.');
 }
 export function validarPendiente(reserva: Reserva, now = Date.now()) {
   exigir(reserva.estado === 'PENDIENTE' && !!reserva.vence_en && Date.parse(reserva.vence_en) > now, 409, 'RESERVA_NO_PAGABLE', 'La reserva ya no está pendiente o venció.');

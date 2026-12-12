@@ -1,3 +1,4 @@
+import { horarioValido } from '../../../../compartido/dominio/ensayo';
 import type { CachePort } from '../dominio/cache-port';
 import { exigir } from '../../../../compartido/dominio/errores';
 import type { Actor, Recurso } from '../../../../compartido/contratos/tipos';
@@ -17,6 +18,10 @@ export class CatalogoService {
     exigir(actor.role==='ADMIN',403,'PROHIBIDO','Se requiere administrador.');
     try { await this.repo.eliminar(tipo,id); } finally { this.caches[tipo].invalidate(); }
   }
-  disponibilidad(inicio:string,fin:string) { validarIntervalo(inicio,fin); return this.repo.disponibilidad(inicio,fin); }
+  disponibilidad(inicio:string,fin:string) { validarIntervalo(inicio,fin); return this.repo.disponibilidad(inicio,fin).then(datos=>{
+    // Los alquileres externos comparten la consulta y conservan su propio horario.
+    if(horarioValido(inicio,fin))return datos;
+    return {...datos,salas:datos.salas.map(s=>({...s,disponible:false}))};
+  }); }
   calendario(salaId:string,fecha:string) {return this.repo.calendario(salaId,fecha);}
 }

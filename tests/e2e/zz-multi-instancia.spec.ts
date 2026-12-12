@@ -32,7 +32,7 @@ test('dos procesos HTTP coordinan recursos, pagos, NOTIFY y workers sin duplicar
   const actualizado=nombreAnterior+' · dos procesos';await db.query('UPDATE salas SET nombre=$2 WHERE id=$1',[sala,actualizado]);
   for(const base of bases)await expect.poll(()=>nombre(base),{timeout:5000}).toBe(actualizado);
 
-  const t=Date.now()+9*86400000,inicio=new Date(t).toISOString(),fin=new Date(t+3600000).toISOString();
+  const t=new Date(Date.now()+9*86400000).setUTCHours(15,0,0,0),inicio=new Date(t).toISOString(),fin=new Date(t+3600000).toISOString();
   const creadas=await Promise.all(bases.map(base=>request.post(base+'/api/v1/reservas',{headers,data:{salaId:sala,inicio,fin,equipos:[]}})));
   expect(creadas.map(r=>r.status()).sort()).toEqual([201,409]);
   const id=(await creadas.find(r=>r.status()===201)!.json()).id;reservas.push(id);

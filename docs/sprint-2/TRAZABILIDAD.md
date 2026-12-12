@@ -1,5 +1,7 @@
 # Trazabilidad vigente
 
+La [entrevista al propietario](../entrega-integral/ENTREVISTA-PROPIETARIO.md) contrasta RF01–RF16 con la operación real y distingue cambios propuestos de funciones implementadas.
+
 La [SDD](SDD.md) define RF01–RF16 y la [especificación previa](../entrega-integral/ESPECIFICACION.md) registra aceptación y secuencia de mejoras. Las siguientes evidencias son ejecutables; resultados y procedencia se consultan en [la matriz de entrega](../entrega-integral/MATRIZ.md).
 
 | Requisitos | Implementación | Pruebas |

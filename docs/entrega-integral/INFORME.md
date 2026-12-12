@@ -8,7 +8,7 @@ La [matriz de la rúbrica final](MATRIZ.md) vincula cada uno de los 16 criterios
 
 | Criterios | Resultado y evidencia |
 |---|---|
-| 1 a 4. Requisitos, diseño y SDD | La [trazabilidad](../sprint-2/TRAZABILIDAD.md) relaciona requisitos y pruebas. Falta contrastar las reglas con usuarios mediante el [acta de validación](VALIDACION-REQUISITOS.md). |
+| 1 a 4. Requisitos, diseño y SDD | La [trazabilidad](../sprint-2/TRAZABILIDAD.md) relaciona requisitos y pruebas. La [entrevista al propietario](ENTREVISTA-PROPIETARIO.md) documenta la operación real. El propietario definió siete reglas. Falta recoger la perspectiva de músicos y verificar los cambios pendientes. |
 | 5 a 7. Pruebas y experiencia de usuario | El [CI](MEJORAS-AUTONOMAS.md) cubre escenarios automatizados. El registro contiene 0 de 5 sesiones humanas. Las [plantillas](PLANTILLAS-USABILIDAD.md) permiten registrar tareas, errores y tiempos. |
 | 8 a 13. Escalabilidad y operación | Los [resultados de carga](MEJORAS-AUTONOMAS.md) respaldan los perfiles de 20 y 50 usuarios virtuales en el entorno medido. El estrés histórico de 2.000 incumplió el objetivo. La [guía de operación](../guia/03-despliegue.md) describe publicación y verificación. |
 | 14 a 16. Repositorio, informe y defensa | El repositorio incluye [migraciones](../../supabase/migrations), este informe y una [guía de exposición](../guia/05-exposicion.md). La defensa oral queda por evaluar. |
@@ -17,7 +17,9 @@ El 12 de diciembre se verificó que la web y el CDN servían la revisión f7e34e
 
 ## Problema y alcance
 
-La coordinación manual de ensayos y equipos dificulta conocer horarios y existencias. EnsayaYa centraliza reservas de sala por duración real y alquileres externos independientes para un local de Ayacucho. CLIENTE opera sus pedidos; ADMIN configura recursos, bloqueos y operaciones. La necesidad se deriva del caso académico; el protocolo con participantes está preparado y no se presenta como investigación ya realizada.
+Salas de ensayo Joe lleva siete años operando con una sala. Según el propietario, la gestión en cuaderno genera cruces frecuentes de reservas. Las inasistencias dejan turnos vacíos y los pagos atrasados son su principal dificultad. EnsayaYa busca facilitar las reservas y centralizar la agenda y los alquileres externos. El propietario prevé ampliar el negocio. La ubicación exacta está por precisar.
+
+El negocio atiende de 06:00 a 22:00 y cobra al terminar el ensayo mediante Yape, Plin o efectivo. La versión académica confirma con pago simulado y deja vencer las solicitudes pendientes a los diez minutos. Para reducir los atrasos, el propietario eligió el pago completo antes de confirmar el ensayo. Mantendrá el nombre EnsayaYa. Los alquileres se cobrarán al recoger los instrumentos. El código actualizado limita los ensayos a 06:00–22:00 todos los días, exige como mínimo una hora y permite al cliente cancelar o reprogramar con al menos dos horas de anticipación. Administración registra las inasistencias después del ensayo sin sanciones automáticas. La nueva API incorpora POST /reservas/{id}/inasistencia. Las mediciones de 51 operaciones corresponden a la versión previa. El [acta de acuerdos](ENTREVISTA-PROPIETARIO.md) separa estas decisiones de las capacidades comprobadas.
 
 Sala inicial S/20/h, con posibilidad de configurar más salas. Alquiler por unidad/evento de hasta 24 h, con tarifa configurada por ADMIN. Pago de sala y mensajería simulados. Alquiler registra el pago presencial/manual, sin cobro bancario automático.
 

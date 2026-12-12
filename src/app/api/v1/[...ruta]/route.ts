@@ -48,6 +48,7 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       const id=uuid.parse(ruta[1]);
       if(ruta.length===2&&method==='GET') return ok(await s.reservas.obtener(actor,id));
       if(ruta.length===3&&ruta[2]==='reprogramacion'&&method==='POST') return ok(await s.reservas.reprogramar(actor,id,reprogramacionSchema.parse(await body(req))));
+      if(ruta.length===3&&ruta[2]==='inasistencia'&&method==='POST') return ok(await s.reservas.registrarInasistencia(actor,id));
       if(ruta.length===3&&ruta[2]==='cancelacion'&&method==='POST') return ok(await s.reservas.cancelar(actor,id,motivoSchema.parse(await body(req)).motivo));
       if(ruta.length===3&&ruta[2]==='pago'&&method==='GET')return ok(await s.reservas.estadoPago(actor,id));
       if(ruta.length===3&&ruta[2]==='pago-manual'&&method==='POST'){
