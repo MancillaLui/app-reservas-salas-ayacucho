@@ -73,5 +73,5 @@ test('tema oscuro: carga, pago pendiente, vencimiento y cancelación tienen esta
 });
 
 test('Swagger conserva esquema claro independiente del tema oscuro',async({page})=>{
-  await page.goto('/docs');await expect(page.locator('.swagger-ui .opblock')).toHaveCount(52);await expect(page.locator('.documentacion-api')).toHaveCSS('background-color','rgb(255, 255, 255)');await expect(page.locator('.documentacion-api')).toHaveCSS('color-scheme','light');
+  await page.goto('/docs');await expect(page.locator('.swagger-ui .opblock')).toHaveCount(53);await expect(page.locator('.documentacion-api')).toHaveCSS('background-color','rgb(255, 255, 255)');await expect(page.locator('.documentacion-api')).toHaveCSS('color-scheme','light');
 });

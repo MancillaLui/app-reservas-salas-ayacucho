@@ -185,10 +185,13 @@ test('Yape manual requiere revisión ADMIN y rechaza el simulador en modo manual
  Object.assign(process.env,{PAGOS_MODO:'manual',YAPE_TELEFONO:'999999999',YAPE_TITULAR:'Titular sintético',PAGO_REVISION_MINUTOS:'120'});
  try{
   const r=await mockServices.reservas.crear(cliente,input());
-  const body={referencia:'YAPE-123456',operadoEn:new Date(Date.now()-60000).toISOString(),nombrePagador:'Pagador sintético'};
+  const sharp=(await import('sharp')).default;
+  const comprobante=(await sharp({create:{width:10,height:10,channels:3,background:'red'}}).png().toBuffer()).toString('base64');
+  const body={comprobante,referencia:'YAPE-123456',operadoEn:new Date(Date.now()-60000).toISOString(),nombrePagador:'Pagador sintético'};
   const headers={'Idempotency-Key':'manual-'+r.id};
   expect((await request(`reservas/${r.id}/pago`,'POST',{},'cliente',headers)).status).toBe(403);
   expect((await request(`reservas/${r.id}/pago-manual`,'POST',body,'otro',headers)).status).toBe(403);
+  expect((await request(`reservas/${r.id}/pago-manual`,'POST',{...body,comprobante:'aaaaaaaaaaaaaaaa'},'cliente',headers)).status).toBe(400);
   const reportar=()=>request(`reservas/${r.id}/pago-manual`,'POST',body,'cliente',headers);
   expect((await reportar()).status).toBe(200);expect((await reportar()).status).toBe(200);
   const pago=(await db.query('SELECT * FROM pagos WHERE reserva_id=$1',[r.id])).rows[0];expect(pago.estado).toBe('EN_REVISION');expect(pago.origen).toBe('MANUAL');
@@ -197,6 +200,12 @@ test('Yape manual requiere revisión ADMIN y rechaza el simulador en modo manual
   await db.query("UPDATE pagos_manuales SET reportado_en=now()-interval '3 hours',revision_hasta=now()-interval '1 hour' WHERE pago_id=$1",[pago.id]);
   await tick(db);expect((await mockServices.reservas.obtener(cliente,r.id)).estado).toBe('PROCESANDO');
   const decision={aprobado:true,motivo:'Ingreso verificado en cuenta receptora',requiereReembolso:false};
+  const imagen=()=>request(`admin/pagos/${pago.id}/comprobante`,'GET',undefined,'admin');
+  expect((await request(`admin/pagos/${pago.id}/comprobante`,'GET',undefined,'cliente')).status).toBe(403);
+  const foto=await imagen();
+  expect(foto.headers.get('cache-control')).toContain('no-store');
+  expect((await foto.json()).imagen).toMatch(/^\/9j/);
+  expect(JSON.stringify(status)).not.toContain('/9j');
   const path=`admin/pagos/${pago.id}/revision-manual`;
   expect((await request(path,'POST',decision,'cliente')).status).toBe(403);
   expect((await request(`admin/pagos/${pago.id}/conciliacion`,'POST',{aprobado:true},'admin')).status).toBe(409);
@@ -204,6 +213,7 @@ test('Yape manual requiere revisión ADMIN y rechaza el simulador en modo manual
   expect((await request(path,'POST',decision,'admin')).status).toBe(200);
   expect((await request(path,'POST',{...decision,aprobado:false},'admin')).status).toBe(409);
   const final=await mockServices.reservas.obtener(cliente,r.id);expect(final.estado).toBe('CONFIRMADA');
+  expect((await (await imagen()).json()).imagen).toBeNull();
   const audit=(await db.query('SELECT * FROM pagos_manuales WHERE pago_id=$1',[pago.id])).rows[0];expect(audit.revisado_por).toBe(admin.id);expect(audit.motivo_revision).toBe(decision.motivo);
   const aviso=(await db.query("SELECT comprobante FROM notificaciones WHERE reserva_id=$1 AND tipo='CONFIRMACION'",[r.id])).rows[0];expect(aviso.comprobante.simulado).toBe(false);
   await mockServices.reservas.cancelar(cliente,r.id,'Cancelación después de pago manual');

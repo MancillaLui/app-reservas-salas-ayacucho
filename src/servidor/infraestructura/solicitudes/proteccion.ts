@@ -2,7 +2,7 @@ import {AppError} from '../../../compartido/dominio/errores';
 export async function leerJsonLimitado(req:Request,max=32768){
  const reader=req.body?.getReader();if(!reader)throw new AppError(400,'JSON_INVALIDO','El cuerpo debe ser JSON válido.');
  const partes:Uint8Array[]=[];let bytes=0;
- try{while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>max){await reader.cancel();throw new AppError(413,'CUERPO_GRANDE','La solicitud excede 32 KB.');}partes.push(value);}}
+ try{while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>max){await reader.cancel();throw new AppError(413,'CUERPO_GRANDE',max===32768?'La solicitud excede 32 KB.':'La solicitud excede el tamaño permitido.');}partes.push(value);}}
  finally{reader.releaseLock();}
  const buffer=new Uint8Array(bytes);let offset=0;for(const parte of partes){buffer.set(parte,offset);offset+=parte.length;}
  try{return JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(buffer));}catch{throw new AppError(400,'JSON_INVALIDO','El cuerpo debe ser JSON válido.');}

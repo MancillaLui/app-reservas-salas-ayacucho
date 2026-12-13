@@ -15,7 +15,7 @@ export const paginaAlquileres=paginaBase.extend({estado:z.enum(['SOLICITADO','AP
 export const paginaPagos=paginaBase.extend({estado:z.enum(['APROBADO','RECHAZADO','PROCESANDO','INCIERTO','EN_REVISION','REEMBOLSO']).optional()}).strict().refine(x=>!x.desde||!x.hasta||x.desde<=x.hasta,{message:'Rango de fechas inválido.'});
 export const paginaNotificaciones=paginaBase.extend({estado:z.enum(['PENDIENTE','ENVIANDO','ENVIADA','FALLIDA']).optional(),reservaId:uuid.optional()}).strict().refine(x=>!x.desde||!x.hasta||x.desde<=x.hasta,{message:'Rango de fechas inválido.'});
 
-export const reportePagoManualSchema=z.object({referencia:z.string().trim().min(6).max(80).regex(/^[a-zA-Z0-9-]+$/).transform(s=>s.toUpperCase()),operadoEn:z.iso.datetime({offset:true}),nombrePagador:z.string().trim().min(2).max(100)}).strict();
+export const reportePagoManualSchema=z.object({comprobante:z.string().min(12).max(4194304).optional(),referencia:z.string().trim().min(6).max(80).regex(/^[a-zA-Z0-9-]+$/).transform(s=>s.toUpperCase()),operadoEn:z.iso.datetime({offset:true}),nombrePagador:z.string().trim().min(2).max(100)}).strict();
 export const revisionPagoManualSchema=z.object({aprobado:z.boolean(),motivo:z.string().trim().min(3).max(300),requiereReembolso:z.boolean().default(false)}).strict().refine(x=>!x.aprobado||!x.requiereReembolso,{message:'Un pago aprobado no requiere devolución en esta revisión.'});
 
 export const paginaCatalogo=paginaBase.pick({limit:true,cursor:true}).extend({cursor:z.string().regex(/^[A-Za-z0-9_-]+$/).max(2048).optional(),busqueda:z.string().trim().max(100).optional()}).strict();

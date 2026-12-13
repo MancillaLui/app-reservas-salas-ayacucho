@@ -54,7 +54,7 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       if(ruta.length===3&&ruta[2]==='pago-manual'&&method==='POST'){
         const config=configuracionPagos();exigir(config.modo==='manual',403,'PAGO_MANUAL_NO_HABILITADO','El pago manual no está habilitado.');
         const clave=z.string().min(8).max(120).parse(req.headers.get('idempotency-key'));
-        return ok(await s.pagosManuales.reportar(actor,id,clave,reportePagoManualSchema.parse(await body(req)),config));
+        return ok(await s.pagosManuales.reportar(actor,id,clave,reportePagoManualSchema.parse(await body(req,4200000)),config));
       }
       if(ruta.length===3&&ruta[2]==='pago'&&method==='POST') {
         exigir(configuracionPagos().modo==='simulado',403,'SIMULADOR_DESHABILITADO','Utiliza el reporte de pago manual.');
@@ -91,6 +91,7 @@ async function dispatch(req:NextRequest,context:{params:Promise<{ruta:string[]}>
       if(path==='admin/bloqueos'&&method==='GET') return ok(await s.admin.bloqueos(actor));
       if(path==='admin/bloqueos'&&method==='POST') return ok(await s.admin.crearBloqueo(actor,bloqueoSchema.parse(await body(req))),201);
       if(ruta[1]==='bloqueos'&&ruta.length===3&&method==='DELETE') { await s.admin.desbloquear(actor,uuid.parse(ruta[2])); return new NextResponse(null,{status:204}); }
+      if(ruta[1]==='pagos'&&ruta.length===4&&ruta[3]==='comprobante'&&method==='GET')return ok({imagen:await s.pagosManuales.comprobante(actor,uuid.parse(ruta[2]))});
       if(ruta[1]==='pagos'&&ruta.length===4&&ruta[3]==='revision-manual'&&method==='POST')return ok(await s.pagosManuales.revisar(actor,uuid.parse(ruta[2]),revisionPagoManualSchema.parse(await body(req))));
       if(path==='admin/pagos/pagina'&&method==='GET')return ok(await s.admin.paginaPagos(actor,paginaPagos.parse(Object.fromEntries(req.nextUrl.searchParams))));
       if(path==='admin/notificaciones/pagina'&&method==='GET')return ok(await s.admin.paginaNotificaciones(actor,paginaNotificaciones.parse(Object.fromEntries(req.nextUrl.searchParams))));
