@@ -13,7 +13,15 @@
 | Validación CI | [validacion.yml](../../.github/workflows/validacion.yml) | Comprobaciones ante push y pull request. |
 | Publicación | [publicar.yml](../../.github/workflows/publicar.yml) y [scripts](../../scripts/despliegue) | Empaquetado, respaldo, migraciones y publicación. |
 
+## DNS, HTTPS y caché
+
+Render gestiona los subdominios de la web y la CDN. El navegador resuelve el nombre de la web y obtiene la página por HTTPS. El prefijo de recursos dirige los archivos estáticos al segundo subdominio. Si la página carga sin estilos, compara el identificador de ambas compilaciones y comprueba el estado de los recursos.
+
+El catálogo usa caché local con vencimiento de 30 segundos. [LISTEN y NOTIFY](../../src/servidor/infraestructura/cache/sincronizacion.ts) propagan invalidaciones entre procesos. La revisión de un comprobante se sirve con `no-store`. Las páginas privadas y el estado de pago no son archivos de la CDN.
+
 ## Instalación local de operación
+
+Sigue el [inicio desde la raíz](../../README.md) y la [guía de variables](08-datos-seguridad.md). Para [Yape](../entrega-integral/PAGOS-MANUALES.md), elige expresamente el modo manual y configura el destino del establecimiento. En una demostración usa datos de prueba.
 
 Configurar `.env.local` a partir de `.env.example` de forma privada. Node 24 y `npm ci`. Revisar respaldo y compromisos antes de aplicar `npm run db:migrate`; una instalación nueva puede preparar catálogo con `npm run db:seed`. Estos comandos modifican la base configurada y no forman parte de la demostración de pruebas aisladas.
 
@@ -33,8 +41,8 @@ El modo manual del workflow prepara paquetes, respaldo y migraciones; Render se 
 
 - [Web pública](https://ensaya-web.onrender.com) y [Swagger](https://ensaya-web.onrender.com/docs).
 - [CDN](https://ensayaya-assets.onrender.com).
-- Revisión publicada: `0da49420120f71878437dc970b530c8f13691389`, comprobación del 12 de diciembre de 2026.
-- [Procedencia](../entrega-integral/evidencias/publica-0da4942/procedencia.json), [CI](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49022618807) y [publicación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49023457196).
+- Revisión publicada: `fd0a1d1762f46c6e8a3825f1cd99833a7c5d0633`, comprobación del 12 de diciembre de 2026.
+- [Validación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49063096356) y [publicación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49063780510). Se verificaron 9 rutas públicas, 14 recursos de la compilación y 53 operaciones OpenAPI.
 
 Son referencias registradas; abrir esta guía no verifica disponibilidad actual ni publica cambios locales.
 
@@ -45,7 +53,7 @@ Ejecutar desde la raíz, utilizando el SHA que se desea comprobar. Para la publi
 ```powershell
 $env:DEPLOY_URL="https://ensaya-web.onrender.com"
 $env:ASSET_PREFIX="https://ensayaya-assets.onrender.com"
-$env:RELEASE_SHA="0da49420120f71878437dc970b530c8f13691389"
+$env:RELEASE_SHA="fd0a1d1762f46c6e8a3825f1cd99833a7c5d0633"
 node --import tsx scripts/despliegue/verificar.ts
 node scripts/despliegue/comprobar-publico.mjs
 ```

@@ -6,6 +6,10 @@ Guion de 20–25 minutos, desde Sprint 2 hasta publicación. El [resumen de defe
 
 ## Antes de comenzar
 
+Para mostrar Yape, utiliza solo una reserva sintética en modo manual local. Adjunta una imagen de prueba, comprueba que el turno sigue en revisión y abre el comprobante con una sesión ADMIN separada. Explica por qué la captura no confirma un depósito. En modo simulado, identifica la decisión del simulador como un escenario distinto. [Flujo de verificación](../entrega-integral/PAGOS-MANUALES.md).
+
+Usa la [matriz técnica](../entrega-integral/MATRIZ.md) para respaldar las cifras. Las diapositivas de cortes anteriores pueden conservar resultados históricos.
+
 En VS Code, abrir la raíz del proyecto. Los comandos siguientes se ejecutan allí:
 
 ```powershell
@@ -31,7 +35,7 @@ Node 24 y dependencias instaladas con `npm ci`. Docker funcionando para E2E, rec
 | 9 · 1 min | [Interfaz](../../tests/browser), [E2E](../../tests/e2e) y reportes | Diferenciar fixtures de Auth/API/PostgreSQL reales locales. |
 | 10 · 2 min | [k6 actual](../../tests/load/negocio.js) y [resultados](../entrega-integral/evidencias/remoto-20261206/carga) | Patrón, VUs, p95, errores y estrés que no alcanzó su umbral. |
 | 11 · 1 min | [Worker](../../scripts/operacion/worker.ts) y restauración sintética | Procesamiento diferido, heartbeat, fallos y recuperación probada. |
-| 12 · 2 min | [Workflows](../../.github/workflows), [render.yaml](../../render.yaml), Render y [publicación](../entrega-integral/evidencias/publica-0da4942/procedencia.json) | CI aprobado, mismo build web/CDN y comprobación de revisión. |
+| 12 · 2 min | [Workflows](../../.github/workflows), [render.yaml](../../render.yaml), Render y [publicación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49063780510) | CI aprobado, mismo build web/CDN y comprobación de revisión. |
 | 13 · 1 min | [Matriz](../entrega-integral/MATRIZ.md) | Qué se demostró, qué falló y qué permanece pendiente. |
 
 ## Qué decir y demostrar
@@ -96,12 +100,12 @@ Para mostrar una comprobación breve en vivo puede ejecutarse `npm run api:valid
 
 ## Qué resultados puedes citar
 
-- CI de `0da4942`: 202 Jest, 47 interfaz y 7 E2E; 99,22 % de líneas backend medidas.
-- La versión vigente aprobó la carga breve. En la revisión anterior, el perfil mixto de 20 clientes y un administrador registró un p95 de 617,10 ms en 60 segundos en el entorno de pruebas.
-- Carga sostenida de la revisión anterior: 20 VUs, p95 88,13 ms; 50 VUs, p95 1.015,34 ms; cero errores inesperados en esas corridas.
+- La validación de `fd0a1d1` aprobó 202 Jest, 2 planes SQL, 50 pruebas de interfaz y 7 E2E.
+- La versión vigente aprobó la carga breve. En la revisión f7e34e2, el perfil mixto de 20 clientes y un administrador registró un p95 de 617,10 ms en 60 segundos en el entorno de pruebas.
+- Carga sostenida de f7e34e2: 20 VUs, p95 88,13 ms; 50 VUs, p95 1.015,34 ms; cero errores inesperados en esas corridas.
 - Estrés: hasta 2.000 VUs, 65,14 % de errores inesperados; objetivo no cumplido en esa corrida.
 - Publicación comprobada el 12 de diciembre de 2026. Una corrida nueva debe presentarse con su fecha y entorno propios.
 
-Fuentes: [pruebas](02-pruebas.md), [informe](../entrega-integral/INFORME.md) y [matriz](../entrega-integral/MATRIZ.md). Para diapositivas usar la [presentación integral](../entrega-integral/presentacion/EnsayaYa-entrega-integral.pptx).
+Fuentes: [pruebas](02-pruebas.md), [arquitectura](06-arquitectura.md) y [matriz](../entrega-integral/MATRIZ.md). Para diapositivas usar la [presentación integral](../entrega-integral/presentacion/EnsayaYa-entrega-integral.pptx).
 
 **Cierre:** “La entrega conecta requisito, implementación, prueba y resultado. Se reconocen el estrés fallido y los pendientes de participantes y observación prolongada de disponibilidad.” Si una operación no está disponible en vivo, mostrar su evidencia identificada y explicar su procedencia.

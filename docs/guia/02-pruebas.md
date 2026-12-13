@@ -2,6 +2,14 @@
 
 [Índice](../README.md) · [Anterior: proyecto](01-proyecto.md) · [Siguiente: despliegue](03-despliegue.md)
 
+## Antes de ejecutar
+
+Configura Node 24 y ejecuta `npm ci`. Para las pruebas de navegador instala el navegador de Playwright con `npx playwright install chromium` si no está disponible. E2E y carga requieren Docker en ejecución y el entorno local de Supabase. Para carga se necesita además el ejecutable k6. Evita ejecutar simultáneamente suites que compartan el proyecto local de Supabase. Utiliza cuentas de prueba y una base desechable.
+
+## Cómo revisar los comprobantes
+
+El [formulario y la revisión administrativa](../../tests/browser/interfaces.spec.ts) se prueban con sesiones y respuestas controladas. El [test de integración](../../tests/integration/postgres.test.ts) verifica el rechazo de archivos ilegibles, la prohibición de acceso para clientes, la respuesta sin caché y la eliminación de la imagen tras aprobar. El [E2E de Yape](../../tests/e2e/manual.spec.ts) comprueba el reporte y la confirmación con servicios locales. Son pruebas complementarias.
+
 ## Qué herramienta prueba cada cosa
 
 | Tipo | Código | Ejecutar desde la raíz | Resultado nuevo |
@@ -37,7 +45,7 @@ Cobertura configurada: módulos del servidor, infraestructura, contratos compart
 
 ## Interfaz frente a E2E
 
-Interfaz utiliza fixtures en escenarios privados y lecturas públicas reales. E2E utiliza navegador/API, Supabase Auth local y PostgreSQL reales, cuentas sintéticas y dos procesos Next.js. Pagos y mensajería permanecen simulados por alcance. Ninguna de estas pruebas acredita redirects del proyecto real de Supabase ni sesiones de usabilidad con participantes.
+Interfaz utiliza fixtures en escenarios privados y lecturas públicas reales. E2E utiliza navegador/API, Supabase Auth local y PostgreSQL reales, cuentas sintéticas y dos procesos Next.js. Los escenarios de pago simulado y de Yape manual usan datos sintéticos. El administrador de prueba decide el resultado sin transferencias bancarias. La entrega de mensajes se simula. Ninguna de estas pruebas acredita redirects del proyecto real de Supabase ni sesiones de usabilidad con participantes.
 
 ## Dónde ver k6
 
@@ -53,13 +61,14 @@ Interfaz utiliza fixtures en escenarios privados y lecturas públicas reales. E2
 | 50 VUs sostenidos | 47.036 | 1.115,17 ms | 0 % |
 | Estrés hasta 2.000 | 86.029 | 2.105,35 ms | 65,14 % |
 
-El estrés no cumplió el criterio de errores. La carga corresponde a un runner con dataset sintético y no acredita capacidad del hosting gratuito. Consultar [el informe](../entrega-integral/INFORME.md) para entorno, revisiones y límites.
+El estrés no cumplió el criterio de errores. La carga corresponde a un runner con dataset sintético y no acredita capacidad del hosting gratuito. Consultar [los perfiles históricos](../entrega-integral/MEJORAS-AUTONOMAS.md) para entorno, revisiones y límites.
 
 ## Evidencia publicada y reportes nuevos
 
 | Referencia | Resultado y procedencia |
 |---|---|
-| [Versión vigente 0da4942](../entrega-integral/evidencias/publica-0da4942/procedencia.json) | 202 Jest, 2 planes, 47 interfaz y 7 E2E aprobadas. Cobertura de líneas del backend medido del 99,22 %. |
+| [Aplicación fd0a1d1](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49063096356) | 202 Jest, 2 planes SQL, 50 de interfaz y 7 E2E. Carga breve y restauración aprobadas. |
+| [Corte anterior 0da4942](../entrega-integral/evidencias/publica-0da4942/procedencia.json) | 202 Jest, 2 planes, 47 interfaz y 7 E2E aprobadas. Cobertura de líneas del backend medido del 99,22 %. |
 | [Versión anterior f7e34e2](../entrega-integral/MEJORAS-AUTONOMAS.md) | 192 Jest, 47 interfaz y 7 E2E aprobadas. Cobertura de líneas del backend medido del 99,19 %. |
 | [Publicación histórica 4b6882b](../entrega-integral/evidencias/publicacion-4b6882b/procedencia.json) | CI: 137 Jest, 38 interfaz y 2 E2E; cobertura de líneas backend 98,63 %. |
 | [Validación adicional dfe83eb](../entrega-integral/evidencias/multi-instancia-dfe83eb/procedencia.json) | 137 Jest, 38 interfaz y 3 E2E; dos procesos HTTP y workers concurrentes. Fuentes de aplicación coincidentes con 4b6882b. |

@@ -1,63 +1,96 @@
-# EnsayaYa: reservas y alquiler de instrumentos en Ayacucho
+# EnsayaYa
 
-Aplicación académica con Next.js, TypeScript, Supabase Auth y PostgreSQL. Reserva de sala por duración real y alquiler externo independiente, con aprobación, pago manual, entrega y devolución. Pago de sala por Yape con revisión manual (simulador configurable para pruebas); mensajería simulada.
+**Reservas de salas de ensayo y alquiler de instrumentos para Salas de ensayo Joe.**
 
-## Empieza aquí
+[![Validación integral](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/workflows/validacion.yml/badge.svg?branch=main)](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/workflows/validacion.yml)
+[![Publicación](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/workflows/publicar.yml/badge.svg?branch=main)](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/workflows/publicar.yml)
+![Next.js](https://img.shields.io/badge/Next.js-16-161b22)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791)
+![Pruebas](https://img.shields.io/badge/Jest_%2B_Playwright_%2B_k6-00695c)
 
-| Necesitas | Abrir |
-|---|---|
-| Entender carpetas, funcionalidades y arquitectura | [1. Proyecto actual](docs/guia/01-proyecto.md) |
-| Encontrar API, Jest, E2E, k6 y cobertura | [2. Pruebas y evidencias](docs/guia/02-pruebas.md) |
-| Revisar Render, Supabase, CDN y worker | [3. Despliegue y operación](docs/guia/03-despliegue.md) |
-| Distinguir entregas y cifras anteriores | [4. Histórico y versiones](docs/guia/04-historico.md) |
-| Preparar qué decir, abrir y ejecutar | [5. Guía única de exposición](docs/guia/05-exposicion.md) |
+[**Abrir la aplicación**](https://ensaya-web.onrender.com) · [Reservar una sala](https://ensaya-web.onrender.com/reservar) · [Alquilar instrumentos](https://ensaya-web.onrender.com/instrumentos) · [Documentación](docs/README.md)
 
-[Índice completo de documentación](docs/README.md). Las fuentes y evidencias originales conservan sus rutas y procedencia.
+![Portada de EnsayaYa con el acceso a reservas y la tarifa por hora](docs/imagenes/inicio.jpg)
 
-[Abrir EnsayaYa](https://ensaya-web.onrender.com). Consultar el [cierre académico vigente](docs/entrega-integral/CIERRE-ACADEMICO.md) para versión publicada, pruebas, carga, HTTPS, DNS y CDN. Correo de prueba confirmado por el propietario y acceso autenticado verificado; detalles y límites en el cierre académico.
+## Del cuaderno a una agenda compartida
 
-La documentación vigente está en [la entrega integral](docs/entrega-integral/INFORME.md), su [matriz de 16 criterios](docs/entrega-integral/MATRIZ.md) y la [especificación previa a las mejoras](docs/entrega-integral/ESPECIFICACION.md). Las evidencias de Sprint 1 y Sprint 2 conservan fecha, alcance y resultados históricos; no certifican automáticamente esta revisión.
+El propietario gestionaba los turnos de una sola sala en un cuaderno y cobraba al finalizar el ensayo. Dos bandas podían recibir el mismo horario y los pagos pendientes eran difíciles de seguir. EnsayaYa comprueba la disponibilidad al guardar, protege el turno durante la revisión del pago y conserva el historial de decisiones.
 
-## Inicio
+| Operación | Músico | Administración |
+| --- | --- | --- |
+| Ensayos | Consulta horarios, reserva, reprograma o cancela. | Mantiene salas, bloquea horarios, revisa la agenda y registra ausencias. |
+| Pago de sala | Reporta la operación de Yape y puede adjuntar una imagen. | Contrasta el ingreso en la cuenta receptora y aprueba o rechaza con motivo. |
+| Equipo para eventos | Selecciona unidades y fechas sin reservar una sala. | Comprueba stock, aprueba, registra el pago al retiro y controla la devolución. |
 
-Requisitos: Node 24, npm y una cuenta/proyecto Supabase para operación. Copiar `.env.example` a `.env.local` y completar la configuración privada. No versionar credenciales. `npm ci`, `npm run db:migrate`, `npm run db:seed`, `npm run dev`. Ejecutar migraciones de operación solo después de revisar backup y compromisos existentes. El seed no inventa tarifas de alquiler ni sobrescribe las configuradas.
+**Ejemplo.** Un ensayo de 18:00 a 19:30 a S/ 20 por hora cuesta S/ 30. El cliente tiene diez minutos para reportar el pago. Una vez reportado, el turno sigue protegido hasta la decisión del administrador. La imagen por sí sola no confirma el pago.
 
-Público: `/`, `/reservar`, `/instrumentos`. Acceso: `/ingresar`. Cliente: `/cliente`. Administrador: `/admin`. API REST: `/api/v1`. OpenAPI y Swagger: `/api/v1/openapi` y `/docs`. El rol ADMIN se asigna en el servidor, nunca por metadatos editables del usuario.
+| Selección del turno | Alquiler externo |
+| --- | --- |
+| [![Reserva con fecha, hora y resumen del costo](docs/imagenes/reserva.jpg)](https://ensaya-web.onrender.com/reservar) | [![Catálogo externo en preparación](docs/imagenes/instrumentos.jpg)](https://ensaya-web.onrender.com/instrumentos) |
+| El precio depende de la duración. | Solo se ofrecen equipos activos, habilitados y con tarifa por evento. |
 
-## Verificación
+Las capturas proceden de páginas públicas. El catálogo externo estaba vacío al capturarlo. [Cómo habilitar instrumentos y gestionar su entrega](docs/guia/07-alquileres.md).
 
-| Comando | Alcance |
-|---|---|
-| `npm run typecheck` | Tipos de todo el proyecto |
-| `npm run test:unit` | Unitarias con dependencias controladas |
-| `npm run test:verify -- --json --outputFile=test-results/jest-integral.json` | Unitarias e integración con PostgreSQL temporal local |
-| `npm run test:ui` | Compilación e interfaz Playwright; fixtures privados identificados |
-| `npm run test:e2e` | Supabase local en Docker, Auth/API/BD reales, datos desechables |
-| `npm run api:validate` | OpenAPI y referencias |
-| `npm run repo:validate` | Enlaces, estructura y evidencias históricas protegidas |
-| `npm run db:restore:test` | Backup/restauración en contenedor PostgreSQL desechable |
-| `npm run load:local -- --smoke` | Dataset grande y carga breve local |
-| `npm run load:objetivo` | 20/50 VUs durante diez minutos y administrador 1 VU/60 s; también es el valor predeterminado de load:local |
-| `npm run load:stress` | Estrés exploratorio independiente hasta 2.000 VUs |
-| `gh workflow run comparacion.yml --ref main` | Comparación secuencial de 5 VUs/60 s con consultas y adquisición de conexiones |
-| `npm run evidence:delivery` | Manifest con hashes y copias de reportes disponibles |
+## Arquitectura
 
-Docker debe funcionar para E2E, restauración y carga. E2E y carga comparten el proyecto local `ensayaya-e2e`: ejecutarlos secuencialmente. Los runners no cargan `.env.local` y obtienen las conexiones de la CLI local. Nunca apuntar pruebas destructivas al proyecto de operación. En Windows la interfaz usa Chrome instalado; CI instala sus navegadores.
+```mermaid
+flowchart LR
+  UI["Navegador · React"] -->|HTTPS| WEB["Next.js · Web y API"]
+  UI -->|Sesión| AUTH["Supabase Auth"]
+  UI -->|Archivos públicos| CDN["CDN en Render"]
+  WEB -->|Transacciones| DB[("PostgreSQL · Supabase")]
+  JOB["Proceso de tareas"] -->|Vencimientos y avisos| DB
+```
 
-La cobertura global de Jest mide módulos del servidor, infraestructura, contratos compartidos, API REST y OpenAPI. Excluye React, composición, adaptadores llamados `cliente.ts`, configuración y scripts; se complementa con interfaz, E2E y comprobaciones operativas. E2E arranca dos procesos Next.js y verifica también workers concurrentes sobre datos sintéticos.
+TypeScript conecta las pantallas con la API de un monolito modular. PostgreSQL impide solapamientos incluso si dos procesos intentan reservar el mismo turno. La caché acelera la lectura del catálogo. Las decisiones de autorización y disponibilidad se verifican en el servidor.
 
-## Arquitectura y operación
+| Directorio | Qué encontrarás |
+| --- | --- |
+| [src/cliente](src/cliente) y [src/app](src/app) | Interfaz, rutas web y entrada HTTP de la API. |
+| [src/servidor](src/servidor) y [src/compartido](src/compartido) | Servicios, reglas de negocio, contratos y persistencia. |
+| [supabase/migrations](supabase/migrations) | Esquema SQL, permisos, restricciones e índices. |
+| [tests](tests) y [scripts](scripts) | Pruebas, preparación de datos y herramientas de operación. |
+| [docs](docs/README.md) | Guías para desarrollo, operación y exposición. |
 
-Monolito modular: Usuarios, Catálogo, Reservas, Pagos y Alquileres. Separación de dominio, aplicación e infraestructura verificada por pruebas. Consultar [arquitectura](docs/sprint-2/ARQUITECTURA.md), [SDD](docs/sprint-2/SDD.md) y [trazabilidad](docs/sprint-2/TRAZABILIDAD.md).
+[Diagramas C4](docs/guia/06-arquitectura.md) · [Datos y seguridad](docs/guia/08-datos-seguridad.md) · [Yape manual](docs/entrega-integral/PAGOS-MANUALES.md)
 
-La coordinación de inventario bloquea recursos afectados en orden determinista. Las lecturas no toman un bloqueo global. El catálogo tiene TTL de 30 s, cargas compartidas e invalidación entre instancias por PostgreSQL NOTIFY. Disponibilidad e importes finales consultan la base.
+## Desarrollo local
 
-Listados paginados `{items,nextCursor}`: límite predeterminado 25, máximo 100, filtros antes de paginar. El historial completo queda en el detalle. Los indicadores de inicio describen una página; Reportes agrega el período completo.
+Usa Node.js 24, npm y un proyecto de Supabase de desarrollo con Auth y PostgreSQL. Los comandos siguientes se ejecutan en PowerShell.
 
-`npm run worker` ejecuta procesamiento continuo local; `npm run worker:once` permite ejecuciones periódicas remotas. Consultar [operación y publicación](docs/entrega-integral/OPERACION.md). El alojamiento gratuito y los cron de GitHub no acreditan un SLA. La revisión pública identificada y sus comprobaciones se conservan en la matriz; los commits posteriores de pruebas y documentación no cambian por sí solos el despliegue.
+```powershell
+git clone https://github.com/MancillaLui/app-reservas-salas-ayacucho.git
+cd app-reservas-salas-ayacucho
+npm ci
+Copy-Item .env.example .env.local
+```
 
-Autor: Luis Alejandro Mancilla Apcho. Curso: Arquitectura de Software.
+Completa en privado las variables de [configuración](.env.example). Usa la URL y clave pública de Supabase, la conexión de PostgreSQL del mismo proyecto y los parámetros TLS que correspondan. Conserva `PAGOS_MODO=simulado` para probar sin transferencias. Comprueba que la conexión apunte a una **base de desarrollo** antes de inicializarla.
 
-## Pago y objetivo actual
+```powershell
+npm run db:migrate
+npm run db:seed
+npm run dev
+```
 
-El objetivo del proyecto es unas 20 personas simultáneas; 2.000 VUs se conservan como estrés exploratorio. [Corrección de pago y escenarios locales](docs/entrega-integral/PAGO-RECUPERACION.md): consulta autorizada de estado, recuperación sin repetir cobro y separación del comprobante. Los escenarios avanzados no se habilitan en operación.
+Abre [localhost:3000](http://localhost:3000). Crea una cuenta de prueba en el flujo de acceso. El rol administrativo se gestiona en el servidor. En otra terminal, `npm run worker:once` procesa un ciclo de tareas en la base configurada. [Instalación, operación y publicación](docs/guia/03-despliegue.md).
+
+## Verificación y entrega
+
+| Comando | Qué comprueba |
+| --- | --- |
+| `npm run repo:validate` | Enlaces y estructura documental con Python. |
+| `npm run typecheck` y `npm run api:validate` | Tipos de TypeScript y contrato OpenAPI. |
+| `npm run test:verify` | Reglas e integración con PostgreSQL de prueba. |
+| `npm run test:ui` | Interfaz en navegador con Playwright. |
+| `npm run test:e2e` | Recorridos con Auth, API y Supabase local. |
+| `npm run load:local -- --smoke` | Perfil breve de k6 en entorno aislado. |
+
+Para E2E y carga se necesita Docker. Consulta los [requisitos y resultados de cada suite](docs/guia/02-pruebas.md) antes de ejecutarlas.
+
+La [validación de fd0a1d1](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49063096356) aprobó 202 pruebas Jest, 2 de planes SQL, 50 de interfaz y 7 E2E. La [publicación en Render](https://github.com/MancillaLui/app-reservas-salas-ayacucho/actions/runs/49063780510) incluyó respaldo cifrado y migración. Se verificaron 9 rutas, 14 recursos estáticos y 53 operaciones de API. Estos resultados identifican una versión concreta del sistema.
+
+**Autor** — Luis Alejandro Mancilla Apcho, curso de Arquitectura de Software.
+
+[Matriz de los 16 criterios](docs/entrega-integral/MATRIZ.md) · [Guía de exposición](docs/guia/05-exposicion.md) · [Historial de evidencias](docs/guia/04-historico.md)

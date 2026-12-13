@@ -10,3 +10,11 @@ test-results/
 output/
 supabase/.temp/
 supabase/.branches/
+
+# Entrega presencial privada, incluidas las copias originales y sus imágenes
+/docs/entrega-integral/INFORME*.md
+/docs/entrega-integral/*.docx
+/docs/entrega-integral/*.pdf
+/docs/entrega-integral/*.zip
+/docs/entrega-integral/figuras/
+/docs/entrega-integral/presencial/
