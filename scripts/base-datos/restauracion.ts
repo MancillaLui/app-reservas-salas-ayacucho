@@ -24,7 +24,9 @@ async function main(){
   // Non-empty payments, receipts and histories, generated through business services.
   const servicios=crearServicios(origin);
   const actor={id:'30000000-0000-4000-8000-000000000001',role:'CLIENTE' as const};
-  const inicio=new Date(Date.now()+7*86400000),fin=new Date(inicio.getTime()+3600000);
+  const inicio=new Date(Date.now()+7*86400000);
+  inicio.setUTCHours(17,0,0,0); // Mediodía en Lima, independiente de la hora de ejecución.
+  const fin=new Date(inicio.getTime()+3600000);
   const reserva=await servicios.reservas.crear(actor,{salaId:'10000000-0000-4000-8000-000000000001',inicio:inicio.toISOString(),fin:fin.toISOString(),equipos:[]});
   await servicios.reservas.pagar(actor,reserva.id,'restauracion-cifrada','aprobado','normal');
   await servicios.reservas.reprogramar(actor,reserva.id,{inicio:new Date(inicio.getTime()+86400000).toISOString(),fin:new Date(fin.getTime()+86400000).toISOString(),motivo:'Ensayo de recuperación'});
